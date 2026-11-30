@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-17",
+  "tier": "Tier 2",
+  "domain_family": "Distributed Consensus & Coordination",
+  "affected_files_count": 4,
+  "relevant_modules_count": 4,
+  "dependency_graph_characteristics": "Consensus coordination topology: election_coordinator -> (node_state, fencing_token, heartbeat_channel)",
+  "cross_boundary_contracts": "Monotonic fencing token contract, lease expiration predicate, heartbeat broadcast schema",
+  "state_concurrency_requirements": "Quorum vote validation, atomic role transitions (FOLLOWER <-> LEADER), lease deadline enforcement",
+  "expected_reasoning_horizon": "Reconciling quorum logic, monotonic token generation, and lease expiration checks across 4 interacting modules",
+  "expected_non_local_failure_modes": "Patching coordinator without monotonic token generator causes token collision; patching node state without lease check causes split-brain execution",
+  "why_int5_alone_insufficient": "INT-5 trace only highlights PermissionError or TimeoutError in coordinator, inducing local bypass that leaves fencing generator and lease checks broken",
+  "why_not_merely_more_tokens": "Distributed consensus lease semantics require synchronized invariants across state machine, timer, and token generator"
+}

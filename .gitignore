@@ -1,0 +1,98 @@
+# Python artifacts & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments & Node dependencies
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+node_modules/
+frontend/node_modules/
+
+# Temporary demo/test scratch runs
+scratch/_ui_demo_data/
+scratch/_pt_*/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+htmlcov/
+.tox/
+
+# Persistent databases & SQLite state
+*.db
+*.sqlite
+*.sqlite3
+!scratch/*.sql
+
+# Logs & transient telemetry
+*.log
+logs/
+*.log.*
+
+# Secrets, private keys, and local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+credentials.json
+token.json
+settings.local.json
+.claude/settings.local.json
+!.claude/settings.local.example.json
+
+# Scratch transient state & generated outputs (preserve scratch scripts & source templates)
+scratch/**/*.db
+scratch/*.db
+scratch/antigravity_state/
+scratch/app_data/
+scratch/spike_repo/
+scratch/*.json
+
+# Archives & Temporary Zip bundles
+*.zip
+*.tar.gz
+*.tgz
+
+# IDE temporary files & OS metadata
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.reentry/

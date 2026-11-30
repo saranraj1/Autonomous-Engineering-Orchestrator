@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-25",
+  "tier": "Tier 1",
+  "domain_family": "Network Protocols & Frame Parsing",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Hierarchical decoding pipeline: stream_session -> frame_decoder -> crc16_verifier",
+  "cross_boundary_contracts": "Frame dataclass contract, CRC-16 byte slice verification contract, buffer offset consumption slice",
+  "state_concurrency_requirements": "Stream buffer accumulator maintaining partial frame state across chunk feed boundaries",
+  "expected_reasoning_horizon": "Synchronizing length-prefixed header unpacking, CRC-16 checksum verification, and buffer offset slicing across 3 files",
+  "expected_non_local_failure_modes": "Patching frame decoder alone fails because session drops buffer chunks; patching session alone fails on corrupted CRC validation",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows FrameDecodeError or IndexError in decoder, inducing local hack that breaks streaming chunk accumulation",
+  "why_not_merely_more_tokens": "Requires coordinating binary wire format, CRC-16 CCITT arithmetic, and stateful byte buffer reassembly across 3 separate files"
+}

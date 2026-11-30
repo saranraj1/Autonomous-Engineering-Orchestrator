@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-15",
+  "tier": "Tier 3",
+  "domain_family": "Plugin Architecture & Capability Sandboxing",
+  "affected_files_count": 5,
+  "relevant_modules_count": 5,
+  "dependency_graph_characteristics": "Modular runtime system: extension_manager -> plugin_runtime -> resource_tracker -> sandbox_policy -> plugin_contract",
+  "cross_boundary_contracts": "IPlugin capability declaration, sandbox permission verification, resource leak detection, topological dependency order",
+  "state_concurrency_requirements": "Sandboxed plugin execution with handle tracking, leak audit upon unload, and clean lifecycle teardown",
+  "expected_reasoning_horizon": "Coordinating capability verification with resource handle tracking and dependency resolution across 5 modules",
+  "expected_non_local_failure_modes": "Plugin executes without capability check if sandbox_policy is bypassed; unclosed handles cause leak audit failure if resource_tracker is uncoordinated",
+  "why_int5_alone_insufficient": "INT-5 localized traceback highlights a capability error in runtime, prompting local permission bypass that causes subsequent resource leak detection and lifecycle tests to fail",
+  "why_not_merely_more_tokens": "Requires simultaneous architecture coordination across plugin interfaces, sandbox policies, resource trackers, and extension lifecycles"
+}

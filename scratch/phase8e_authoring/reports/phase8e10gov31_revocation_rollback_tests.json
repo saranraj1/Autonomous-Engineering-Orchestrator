@@ -1,0 +1,112 @@
+{
+  "suite_name": "Phase 8E.10-GOV.3.1 Revocation-Ledger Rollback & Checkpoint Verification Tests",
+  "protocol": "Phase-8.2-Hardened",
+  "protocol_version": "1.2.0-PREREGISTERED-LOCKED",
+  "tests_executed": 10,
+  "tests_passed": 10,
+  "tests_failed": 0,
+  "results": [
+    {
+      "test_id": "REV31-01",
+      "scenario": "Entry Tampering",
+      "description": "Adversary alters entry contents without recomputing entry hash.",
+      "expected_outcome": "CORRUPT_DETECTED",
+      "actual_outcome": "CORRUPT_DETECTED",
+      "passed": true,
+      "error_detail": "Revocation ledger entry 1 tampered or corrupted!",
+      "classification": "PASS"
+    },
+    {
+      "test_id": "REV31-02",
+      "scenario": "Tail Truncation",
+      "description": "Adversary truncates the latest entry; checkpoint detects height rollback.",
+      "expected_outcome": "ROLLBACK_DETECTED",
+      "actual_outcome": "ROLLBACK_DETECTED",
+      "passed": true,
+      "error_detail": "LEDGER_HEIGHT_BELOW_CHECKPOINT_ROLLBACK_DETECTED: Ledger height (2) < checkpoint height (3)",
+      "classification": "PASS"
+    },
+    {
+      "test_id": "REV31-03",
+      "scenario": "Middle Entry Deletion",
+      "description": "Adversary deletes middle revocation entry; hash chain link breaks.",
+      "expected_outcome": "CHAIN_BROKEN_DETECTED",
+      "actual_outcome": "CHAIN_BROKEN_DETECTED",
+      "passed": true,
+      "error_detail": "Revocation ledger hash chain broken at index 1!",
+      "classification": "PASS"
+    },
+    {
+      "test_id": "REV31-04",
+      "scenario": "Whole-Ledger Snapshot Restoration (Unanchored)",
+      "description": "Adversary restores an older valid ledger snapshot without external checkpoint.",
+      "expected_outcome": "UNANCHORED_ROLLBACK_SUCCEEDS",
+      "actual_outcome": "ROLLBACK_ACCEPTED_SILENTLY",
+      "passed": true,
+      "vulnerability_confirmed": true,
+      "vulnerability_id": "GOV3-F02",
+      "classification": "CONFIRMED_VULNERABILITY",
+      "error_detail": "Unanchored hash chain accepts older valid snapshots; APPR-TARGET is silently un-revoked."
+    },
+    {
+      "test_id": "REV31-05",
+      "scenario": "Whole-Ledger Restoration with Signed Checkpoint",
+      "description": "Adversary restores older snapshot; signed checkpoint detects height discrepancy.",
+      "expected_outcome": "ROLLBACK_DETECTED_BY_CHECKPOINT",
+      "actual_outcome": "ROLLBACK_DETECTED_BY_CHECKPOINT",
+      "passed": true,
+      "error_detail": "LEDGER_HEIGHT_BELOW_CHECKPOINT_ROLLBACK_DETECTED: Ledger height (3) < checkpoint height (4)",
+      "classification": "PASS"
+    },
+    {
+      "test_id": "REV31-06",
+      "scenario": "Valid Checkpoint Verification",
+      "description": "Valid ledger loaded alongside authentic Ed25519 signed checkpoint.",
+      "expected_outcome": "CHECKPOINT_VERIFIED",
+      "actual_outcome": "CHECKPOINT_VERIFIED",
+      "passed": true,
+      "error_detail": "None",
+      "classification": "PASS"
+    },
+    {
+      "test_id": "REV31-07",
+      "scenario": "Process Restart Persistence",
+      "description": "Verify persisted ledger and checkpoint survive across process restarts.",
+      "expected_outcome": "PERSISTENCE_VERIFIED",
+      "actual_outcome": "PERSISTENCE_VERIFIED",
+      "passed": true,
+      "error_detail": "None",
+      "classification": "PASS"
+    },
+    {
+      "test_id": "REV31-08",
+      "scenario": "Concurrent Revocation Updates",
+      "description": "Verify file locking preserves hash chain integrity across separate ledger instances.",
+      "expected_outcome": "LOCKING_CONCURRENCY_SAFE",
+      "actual_outcome": "LOCKING_CONCURRENCY_SAFE",
+      "passed": true,
+      "error_detail": "None",
+      "classification": "PASS"
+    },
+    {
+      "test_id": "REV31-09",
+      "scenario": "Revocation Pre-Execution Replay",
+      "description": "Attempt to run launcher using authorization record that was revoked.",
+      "expected_outcome": "REVOCATION_INTERCEPTED",
+      "actual_outcome": "REVOCATION_INTERCEPTED",
+      "passed": true,
+      "error_detail": "Launcher re-checked revocation ledger and aborted execution.",
+      "classification": "PASS"
+    },
+    {
+      "test_id": "REV31-10",
+      "scenario": "Forged Checkpoint Signature",
+      "description": "Adversary presents a checkpoint signed with an untrusted private key.",
+      "expected_outcome": "CHECKPOINT_SIGNATURE_INVALID",
+      "actual_outcome": "CHECKPOINT_SIGNATURE_INVALID",
+      "passed": true,
+      "error_detail": "CHECKPOINT_SIGNATURE_INVALID: ",
+      "classification": "PASS"
+    }
+  ]
+}

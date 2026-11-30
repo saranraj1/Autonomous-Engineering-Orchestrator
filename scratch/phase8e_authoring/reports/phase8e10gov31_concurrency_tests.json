@@ -1,0 +1,76 @@
+{
+  "suite_name": "Phase 8E.10-GOV.3.1 Concurrency & Inter-Process Lock Tests",
+  "protocol": "Phase-8.2-Hardened",
+  "protocol_version": "1.2.0-PREREGISTERED-LOCKED",
+  "tests_executed": 7,
+  "tests_passed": 7,
+  "tests_failed": 0,
+  "results": [
+    {
+      "test_id": "CONC-01",
+      "scenario": "Single-Process Acquire & Release",
+      "lockfile": "C:\\Users\\tamil\\AppData\\Local\\Temp\\test_conc_01_vpw33vsk\\test.lock",
+      "expected_outcome": "ACQUIRED_AND_UNLINKED",
+      "actual_outcome": "ACQUIRED_AND_UNLINKED",
+      "passed": true,
+      "classification": "PASS"
+    },
+    {
+      "test_id": "CONC-02",
+      "scenario": "Mutual Exclusion Conflict Detection",
+      "lockfile": "C:\\Users\\tamil\\AppData\\Local\\Temp\\test_conc_02_pubvxe48\\test.lock",
+      "expected_outcome": "CONCURRENT_AUTHORING_LOCK_CONFLICT_RAISED",
+      "actual_outcome": "CONCURRENT_AUTHORING_LOCK_CONFLICT_RAISED",
+      "passed": true,
+      "classification": "PASS"
+    },
+    {
+      "test_id": "CONC-03",
+      "scenario": "Sequential Lock Handoff",
+      "lockfile": "C:\\Users\\tamil\\AppData\\Local\\Temp\\test_conc_03_3k7cm0jo\\test.lock",
+      "expected_outcome": "SEQUENTIAL_ACQUISITION_SUCCESS",
+      "actual_outcome": "SEQUENTIAL_ACQUISITION_SUCCESS",
+      "passed": true,
+      "classification": "PASS"
+    },
+    {
+      "test_id": "CONC-04",
+      "scenario": "Dead PID Crash Recovery",
+      "lockfile": "C:\\Users\\tamil\\AppData\\Local\\Temp\\test_conc_04_3m5mbufg\\test.lock",
+      "expected_outcome": "DEAD_PID_DETECTED_LOCK_RECOVERED",
+      "actual_outcome": "DEAD_PID_DETECTED_LOCK_RECOVERED",
+      "passed": true,
+      "classification": "PASS"
+    },
+    {
+      "test_id": "CONC-05",
+      "scenario": "Stale Lock Timeout Recovery",
+      "lockfile": "C:\\Users\\tamil\\AppData\\Local\\Temp\\test_conc_05_gvwbyzd9\\test.lock",
+      "expected_outcome": "STALE_TIMEOUT_BROKEN_AND_ACQUIRED",
+      "actual_outcome": "STALE_TIMEOUT_BROKEN_AND_ACQUIRED",
+      "passed": true,
+      "classification": "PASS"
+    },
+    {
+      "test_id": "CONC-06",
+      "scenario": "Multi-Process Concurrent Lock Race",
+      "process_1_exit": 0,
+      "process_2_exit": 42,
+      "expected_outcome": "MUTUAL_EXCLUSION_ENFORCED_ONE_WON_ONE_CONFLICT_42",
+      "actual_outcome": "MUTUAL_EXCLUSION_ENFORCED",
+      "passed": true,
+      "classification": "PASS"
+    },
+    {
+      "test_id": "CONC-07",
+      "scenario": "Concurrent Revocation Ledger Serialization",
+      "process_a_exit": 0,
+      "process_b_exit": 0,
+      "final_ledger_height": 3,
+      "expected_outcome": "HASH_CHAIN_CONSISTENT_SERIALIZED_HEIGHT_3",
+      "actual_outcome": "HASH_CHAIN_CONSISTENT_SERIALIZED_HEIGHT_3",
+      "passed": true,
+      "classification": "PASS"
+    }
+  ]
+}

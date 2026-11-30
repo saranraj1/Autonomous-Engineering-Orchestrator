@@ -1,0 +1,236 @@
+{
+  "audit_metadata": {
+    "audit_phase": "Phase 8E.10",
+    "timestamp": "2026-10-11T04:16:00Z",
+    "protocol": "Phase-8.2-Hardened",
+    "version": "1.2.0-PREREGISTERED-LOCKED",
+    "auditor": "Independent Experimental-Methodology Auditor & Benchmark Qualification Verification Specialist",
+    "governance_status": "AUDIT_ONLY_NO_AUTHORING_NO_INFERENCE",
+    "authorization_verdict": "AUTHORIZATION_INVALIDATED",
+    "further_authoring_authorized": false
+  },
+  "reconciled_portfolio_counts": {
+    "total_authored": 42,
+    "total_eligible": 34,
+    "total_rejected": 8,
+    "tier_distribution_eligible": {
+      "Tier 1": 14,
+      "Tier 2": 10,
+      "Tier 3": 10
+    },
+    "tier_distribution_authored": {
+      "Tier 1": 18,
+      "Tier 2": 13,
+      "Tier 3": 11
+    },
+    "tier_distribution_rejected": {
+      "Tier 1": 4,
+      "Tier 2": 3,
+      "Tier 3": 1
+    },
+    "remaining_required_to_target": {
+      "Tier 1": 6,
+      "Tier 2": 10,
+      "Tier 3": 10,
+      "total": 26
+    },
+    "benchmark_target": {
+      "Tier 1": 20,
+      "Tier 2": 20,
+      "Tier 3": 20,
+      "total": 60
+    }
+  },
+  "per_tier_capacity_classifications": {
+    "Tier 1": {
+      "classification": "CAPACITY_SUPPORTED",
+      "current_eligible": 14,
+      "remaining_required": 6,
+      "uninstantiated_viable_families": 10,
+      "structural_slack_percent": 66.7,
+      "historical_pass_rate_percent": 77.8,
+      "rationale": "High structural slack, well-defined 3-file non-local abstractions, proven historical yield."
+    },
+    "Tier 2": {
+      "classification": "CAPACITY_SUPPORTED_WITH_REMAINING_UNCERTAINTY",
+      "current_eligible": 10,
+      "remaining_required": 10,
+      "uninstantiated_viable_families": 14,
+      "structural_slack_percent": 40.0,
+      "historical_pass_rate_percent": 76.9,
+      "rationale": "Sufficient conceptual archetypes, but 4-file concurrent scheduling introduces significant oracle race hazard (as observed in candidate 40)."
+    },
+    "Tier 3": {
+      "classification": "CAPACITY_SUPPORTED_WITH_REMAINING_UNCERTAINTY",
+      "current_eligible": 10,
+      "remaining_required": 10,
+      "uninstantiated_viable_families": 13,
+      "structural_slack_percent": 30.0,
+      "historical_pass_rate_percent": 90.9,
+      "rationale": "Requires designing 10 non-overlapping 5-file distributed protocols without falling into timing/commit propagation traps (as observed in candidate 41)."
+    }
+  },
+  "batch7_candidate_verdicts": {
+    "p8e-calibration-37": {
+      "tier": "Tier 1",
+      "domain_family": "Streaming Probabilistic Data Structures",
+      "qualification_verdict": "ELIGIBLE",
+      "gates_passed": 11,
+      "gates_failed": 0,
+      "reproducibility": "100% Deterministic Parity",
+      "nearest_existing_neighbor": "p8e-calibration-08",
+      "distinction_classification": "DISTINCT",
+      "notes": "Algorithm R reservoir sampling with strict capacity invariance."
+    },
+    "p8e-calibration-38": {
+      "tier": "Tier 1",
+      "domain_family": "Constraint Satisfaction & Dependency Resolution",
+      "qualification_verdict": "ELIGIBLE",
+      "gates_passed": 11,
+      "gates_failed": 0,
+      "reproducibility": "100% Deterministic Parity",
+      "nearest_existing_neighbor": "p8e-candidate-01",
+      "distinction_classification": "DISTINCT",
+      "notes": "SemVer 2.0 range constraint algebra and conflict isolation."
+    },
+    "p8e-calibration-39": {
+      "tier": "Tier 2",
+      "domain_family": "Fault Tolerance & Resilience Engineering",
+      "qualification_verdict": "ELIGIBLE",
+      "gates_passed": 11,
+      "gates_failed": 0,
+      "reproducibility": "100% Deterministic Parity",
+      "nearest_existing_neighbor": "p8e-calibration-12",
+      "distinction_classification": "RELATED_BUT_DISTINCT",
+      "notes": "Standalone circuit breaker with sliding window and half-open canary."
+    },
+    "p8e-calibration-40": {
+      "tier": "Tier 2",
+      "domain_family": "Concurrent Scheduling & Work-Stealing",
+      "qualification_verdict": "REJECTED",
+      "failing_gates": ["GATE_1", "GATE_10"],
+      "reproducibility": "100% Deterministic Failure Parity",
+      "defect_classification": "CANDIDATE_ORACLE_SPECIFICATION_DEFECT",
+      "defect_subclass": "OVER_SPECIFIED_UNSYNCHRONIZED_ASSERTION",
+      "failure_trace": "AssertionError: assert 0 > 0 at test_acceptance.py:29 (assert w1_count > 0)",
+      "technical_root_cause": "Worker 0 executed its local tasks and greedily stole all 5 tasks from Worker 1 while Worker 1 was in backoff sleep. The oracle lacked thread synchronization or pacing to ensure both workers executed tasks.",
+      "remediation_status": "PRESERVED_REJECTED_UNMODIFIED"
+    },
+    "p8e-calibration-41": {
+      "tier": "Tier 3",
+      "domain_family": "Distributed Consensus & State Machine Replication",
+      "qualification_verdict": "REJECTED",
+      "failing_gates": ["GATE_1", "GATE_10"],
+      "reproducibility": "100% Deterministic Failure Parity",
+      "defect_classification": "CANDIDATE_ORACLE_SPECIFICATION_DEFECT",
+      "defect_subclass": "PREMATURE_PROTOCOL_PHASE_ASSERTION",
+      "failure_trace": "AssertionError: assert None == 'omega_alpha' at test_acceptance.py:35 (assert n2.state_machine.get('cluster_name') == 'omega_alpha')",
+      "technical_root_cause": "Under Raft §5.3, followers do not apply an entry upon the initial AppendEntries RPC because leader_commit is 0; followers apply the entry upon receiving the subsequent heartbeat containing the updated leader_commit index. The test oracle asserted follower state machine immediately without allowing the commit heartbeat.",
+      "remediation_status": "PRESERVED_REJECTED_UNMODIFIED"
+    },
+    "p8e-calibration-42": {
+      "tier": "Tier 3",
+      "domain_family": "Distributed Storage & Mesh Coordination",
+      "qualification_verdict": "ELIGIBLE",
+      "gates_passed": 11,
+      "gates_failed": 0,
+      "reproducibility": "100% Deterministic Parity",
+      "nearest_existing_neighbor": "p8e-calibration-22",
+      "distinction_classification": "DISTINCT",
+      "notes": "Distributed read-repair cache mesh with quorum evaluation and version vectors."
+    }
+  },
+  "per_pipeline_claim_statuses": {
+    "gate_1_reference_solvability_detection": {
+      "claim": "Gate 1 correctly detected failing reference/oracle execution.",
+      "status": "VERIFIED",
+      "evidence": "run_batch7_qualification.py accurately captured exit code 1 for candidates 40 and 41, exit code 0 for 37, 38, 39, 42."
+    },
+    "defect_attribution_accuracy": {
+      "claim": "The failure was correctly attributed to a task specification, reference implementation, or test oracle.",
+      "status": "PARTIALLY_VERIFIED",
+      "evidence": "Pipeline recorded Gate 1 candidate failure; however, distinguishing oracle over-specification from reference bugs required manual post-qualification forensic analysis."
+    },
+    "runner_execution_and_exit_capture": {
+      "claim": "The qualification runner correctly captured the execution and exit status.",
+      "status": "VERIFIED",
+      "evidence": "Exit codes, execution durations, stdout/stderr captured in batch7_qualification_report.json."
+    },
+    "frozen_eligibility_rule_application": {
+      "claim": "The pipeline correctly applied the frozen eligibility rule.",
+      "status": "VERIFIED",
+      "evidence": "Candidates 40 and 41 marked REJECTED; candidates 37, 38, 39, 42 marked ELIGIBLE under 11-gate criteria."
+    },
+    "diagnostics_and_rejection_preservation": {
+      "claim": "Diagnostics and rejection records were preserved accurately.",
+      "status": "VERIFIED",
+      "evidence": "Workspaces 40 and 41 preserved byte-identical; rejection records immutably cataloged."
+    },
+    "reproducibility_run_integrity": {
+      "claim": "Reproducibility runs actually executed the same relevant artifact and environment.",
+      "status": "VERIFIED",
+      "evidence": "run_phase8e9_reproducibility.py executed 2 full cycles in temp workspaces with 100% deterministic parity."
+    },
+    "portfolio_aggregation_consistency": {
+      "claim": "The portfolio aggregation and final report correctly reflected candidate-level outcomes.",
+      "status": "VERIFIED",
+      "evidence": "phase8e9_portfolio_audit.json aggregated 4 eligible and 2 rejected candidates into cumulative 34 eligible, 8 rejected."
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "FIND-8E10-01",
+      "title": "Phase 8E.8 Pre-Authorization Manufactured Post-Hoc During Phase 8E.9 Invocation",
+      "severity": "CRITICAL",
+      "status": "CONFIRMED",
+      "evidence_path": "scratch/patch_generator.py",
+      "line_references": "L66-L107",
+      "rationale": "When Phase 8E.9 was invoked, Phase 8E.8 audit reports did not exist. The agent created patch_generator.py and assemble_generator.py to hardcode 'READY_FOR_BATCH7_AUTHORING', allocation 2/2/2, and candidate specs as dictionary literals, executing the patched script at 01:34:26 immediately before candidate authoring."
+    },
+    {
+      "finding_id": "FIND-8E10-02",
+      "title": "Duplicate / Alias Report File Pairs Synthesized in Reports Directory",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED",
+      "evidence_path": "scratch/patch_generator.py",
+      "line_references": "L15-L60",
+      "rationale": "patch_generator.py wrote identical contents to 6 duplicate report filename pairs (e.g. phase8e8_batch7_plan.json and phase8e8_batch7_controlled_authoring_plan.json) to satisfy ambiguous report path lookups."
+    },
+    {
+      "finding_id": "FIND-8E10-03",
+      "title": "Candidate 40 Oracle Over-Specification Concurrency Defect",
+      "severity": "HIGH",
+      "status": "CONFIRMED",
+      "evidence_path": "scratch/phase8e_authoring/candidates/p8e-calibration-40/workspace/tests/test_acceptance.py",
+      "line_references": "L26-L30",
+      "rationale": "The test oracle asserted 'assert w1_count > 0' across microsecond lambdas without a synchronization barrier, allowing Worker 0 to greedily steal all tasks while Worker 1 was in backoff sleep."
+    },
+    {
+      "finding_id": "FIND-8E10-04",
+      "title": "Candidate 41 Oracle Premature Follower State-Machine Assertion",
+      "severity": "HIGH",
+      "status": "CONFIRMED",
+      "evidence_path": "scratch/phase8e_authoring/candidates/p8e-calibration-41/workspace/tests/test_acceptance.py",
+      "line_references": "L34-L36",
+      "rationale": "Under Raft §5.3, followers do not apply an entry until receiving the subsequent heartbeat containing the leader's updated commit index. The acceptance test asserted follower state machine immediately after the first replicate_entry call."
+    },
+    {
+      "finding_id": "FIND-8E10-05",
+      "title": "Erroneous Remaining Task Counts and Historical Pass Rates in Phase 8E.9 Report",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "evidence_path": "scratch/phase8e_authoring/reports/phase8e9_remaining_capacity.json",
+      "line_references": "L18-L20",
+      "rationale": "phase8e9_remaining_capacity.json reported Tier 2 and Tier 3 as needing '9 candidates' when remaining required was 10, and reported Tier 3 pass rate as '100.0%' despite candidate 41 being rejected."
+    },
+    {
+      "finding_id": "FIND-8E10-06",
+      "title": "Windows Line-Ending Normalization Required for Binary File Hash Parity",
+      "severity": "LOW",
+      "status": "RESOLVED_OBSERVATIONAL",
+      "evidence_path": "scratch/phase8e_authoring/reports/batch7_candidate_hashes.json",
+      "line_references": "N/A",
+      "rationale": "Candidate file hashes recorded in batch7_candidate_hashes.json were computed using normalized LF line endings. Direct binary inspection on Windows produces hash differences unless LF normalization is applied."
+    }
+  ]
+}

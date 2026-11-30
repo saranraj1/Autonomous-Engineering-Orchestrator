@@ -1,0 +1,189 @@
+{
+  "integrity_audit_metadata": {
+    "audit_phase": "Phase 8E.10",
+    "timestamp": "2026-10-11T04:18:00Z",
+    "protocol": "Phase-8.2-Hardened",
+    "version": "1.2.0-PREREGISTERED-LOCKED",
+    "auditor": "Independent Experimental-Methodology Auditor & Benchmark Qualification Verification Specialist",
+    "baseline_hash_status": "100% BYTE-IDENTICAL VERIFIED"
+  },
+  "frozen_baseline_artifacts": {
+    "scratch/PHASE_8E_EXPERIMENT_DESIGN.md": {
+      "expected_sha256": "a92ee70bfaeffc43bddf607f4cfe24a0fe66bcd2558364bbe1c60935a4b86b91",
+      "actual_sha256": "a92ee70bfaeffc43bddf607f4cfe24a0fe66bcd2558364bbe1c60935a4b86b91",
+      "status": "MATCH"
+    },
+    "scratch/phase8d_attempt8_raw.json": {
+      "expected_sha256": "f0660e981253fa06cb93d772b85ed85816fc4ce9d2d0860aae64e2112632b665",
+      "actual_sha256": "f0660e981253fa06cb93d772b85ed85816fc4ce9d2d0860aae64e2112632b665",
+      "status": "MATCH"
+    },
+    "scratch/phase8d_attempt8_analysis.json": {
+      "expected_sha256": "6d1d576b531ba28c03b852968658fe520c237799164e789825c1bf5329a783d0",
+      "actual_sha256": "6d1d576b531ba28c03b852968658fe520c237799164e789825c1bf5329a783d0",
+      "status": "MATCH"
+    }
+  },
+  "candidate_directory_inventory": {
+    "total_workspaces_present": 42,
+    "batch_breakdown": {
+      "Pilot": {
+        "candidate_range": ["p8e-candidate-01", "p8e-candidate-06"],
+        "count": 6,
+        "eligible": 5,
+        "rejected": 1,
+        "manifest_path": "scratch/phase8e_authoring/manifests/pilot_candidates_manifest.json",
+        "manifest_present": true
+      },
+      "Batch 2": {
+        "candidate_range": ["p8e-calibration-07", "p8e-calibration-12"],
+        "count": 6,
+        "eligible": 5,
+        "rejected": 1,
+        "manifest_path": "scratch/phase8e_authoring/manifests/batch2_candidates_manifest.json",
+        "manifest_present": true
+      },
+      "Batch 3": {
+        "candidate_range": ["p8e-calibration-13", "p8e-calibration-18"],
+        "count": 6,
+        "eligible": 5,
+        "rejected": 1,
+        "manifest_path": "scratch/phase8e_authoring/manifests/batch3_candidates_manifest.json",
+        "manifest_present": true
+      },
+      "Batch 4": {
+        "candidate_range": ["p8e-calibration-19", "p8e-calibration-24"],
+        "count": 6,
+        "eligible": 4,
+        "rejected": 2,
+        "manifest_path": "scratch/phase8e_authoring/manifests/batch4_candidates_manifest.json",
+        "manifest_present": true
+      },
+      "Batch 5": {
+        "candidate_range": ["p8e-calibration-25", "p8e-calibration-30"],
+        "count": 6,
+        "eligible": 5,
+        "rejected": 1,
+        "manifest_path": "scratch/phase8e_authoring/manifests/batch5_candidates_manifest.json",
+        "manifest_present": true
+      },
+      "Batch 6": {
+        "candidate_range": ["p8e-calibration-31", "p8e-calibration-36"],
+        "count": 6,
+        "eligible": 6,
+        "rejected": 0,
+        "manifest_path": "scratch/phase8e_authoring/manifests/batch6_candidates_manifest.json",
+        "manifest_present": true
+      },
+      "Batch 7": {
+        "candidate_range": ["p8e-calibration-37", "p8e-calibration-42"],
+        "count": 6,
+        "eligible": 4,
+        "rejected": 2,
+        "manifest_path": "scratch/phase8e_authoring/manifests/batch7_candidates_manifest.json",
+        "manifest_present": true
+      }
+    },
+    "batch7_candidate_details": {
+      "p8e-calibration-37": {
+        "tier": "Tier 1",
+        "task_spec_present": true,
+        "difficulty_record_present": true,
+        "initial_files_present": ["src/sampler/sampler.py", "src/sampler/reservoir_buffer.py", "src/sampler/probability_engine.py"],
+        "reference_files_present": ["src/sampler/sampler.py", "src/sampler/reservoir_buffer.py", "src/sampler/probability_engine.py"],
+        "test_files_present": ["tests/test_acceptance.py", "tests/test_invariants.py"],
+        "lf_normalized_hash_match": true
+      },
+      "p8e-calibration-38": {
+        "tier": "Tier 1",
+        "task_spec_present": true,
+        "difficulty_record_present": true,
+        "initial_files_present": ["src/semver_solver/solver.py", "src/semver_solver/version_parser.py", "src/semver_solver/constraint_evaluator.py"],
+        "reference_files_present": ["src/semver_solver/solver.py", "src/semver_solver/version_parser.py", "src/semver_solver/constraint_evaluator.py"],
+        "test_files_present": ["tests/test_acceptance.py", "tests/test_invariants.py"],
+        "lf_normalized_hash_match": true
+      },
+      "p8e-calibration-39": {
+        "tier": "Tier 2",
+        "task_spec_present": true,
+        "difficulty_record_present": true,
+        "initial_files_present": ["src/circuit/circuit_breaker.py", "src/circuit/state_manager.py", "src/circuit/failure_window.py", "src/circuit/canary_probe.py"],
+        "reference_files_present": ["src/circuit/circuit_breaker.py", "src/circuit/state_manager.py", "src/circuit/failure_window.py", "src/circuit/canary_probe.py"],
+        "test_files_present": ["tests/test_acceptance.py", "tests/test_invariants.py"],
+        "lf_normalized_hash_match": true
+      },
+      "p8e-calibration-40": {
+        "tier": "Tier 2",
+        "task_spec_present": true,
+        "difficulty_record_present": true,
+        "initial_files_present": ["src/stealing_scheduler/scheduler.py", "src/stealing_scheduler/worker_thread.py", "src/stealing_scheduler/work_deque.py", "src/stealing_scheduler/thief_arbiter.py"],
+        "reference_files_present": ["src/stealing_scheduler/scheduler.py", "src/stealing_scheduler/worker_thread.py", "src/stealing_scheduler/work_deque.py", "src/stealing_scheduler/thief_arbiter.py"],
+        "test_files_present": ["tests/test_acceptance.py", "tests/test_invariants.py"],
+        "lf_normalized_hash_match": true
+      },
+      "p8e-calibration-41": {
+        "tier": "Tier 3",
+        "task_spec_present": true,
+        "difficulty_record_present": true,
+        "initial_files_present": ["src/raft_consensus/raft_node.py", "src/raft_consensus/election_timer.py", "src/raft_consensus/rpc_transport.py", "src/raft_consensus/log_manager.py", "src/raft_consensus/state_machine.py"],
+        "reference_files_present": ["src/raft_consensus/raft_node.py", "src/raft_consensus/election_timer.py", "src/raft_consensus/rpc_transport.py", "src/raft_consensus/log_manager.py", "src/raft_consensus/state_machine.py"],
+        "test_files_present": ["tests/test_acceptance.py", "tests/test_invariants.py"],
+        "lf_normalized_hash_match": true
+      },
+      "p8e-calibration-42": {
+        "tier": "Tier 3",
+        "task_spec_present": true,
+        "difficulty_record_present": true,
+        "initial_files_present": ["src/cache_mesh/cache_mesh.py", "src/cache_mesh/mesh_node.py", "src/cache_mesh/quorum_evaluator.py", "src/cache_mesh/version_tracker.py", "src/cache_mesh/repair_worker.py"],
+        "reference_files_present": ["src/cache_mesh/cache_mesh.py", "src/cache_mesh/mesh_node.py", "src/cache_mesh/quorum_evaluator.py", "src/cache_mesh/version_tracker.py", "src/cache_mesh/repair_worker.py"],
+        "test_files_present": ["tests/test_acceptance.py", "tests/test_invariants.py"],
+        "lf_normalized_hash_match": true
+      }
+    }
+  },
+  "report_reconciliation": {
+    "historical_phase8e8_reports_present": true,
+    "batch7_qualification_report_present": true,
+    "batch7_qualification_summary_present": true,
+    "batch7_reproducibility_report_present": true,
+    "phase8e9_batch7_final_summary_present": true,
+    "phase8e9_portfolio_audit_present": true,
+    "reconciliation_findings": [
+      {
+        "item": "Portfolio Eligible Count",
+        "candidate_level_truth": 34,
+        "phase8e9_report_claim": 34,
+        "status": "RECONCILED"
+      },
+      {
+        "item": "Portfolio Rejected Count",
+        "candidate_level_truth": 8,
+        "phase8e9_report_claim": 8,
+        "status": "RECONCILED"
+      },
+      {
+        "item": "Phase 8E.8 Pre-Authorization Origin",
+        "candidate_level_truth": "Synthesized post-hoc during Phase 8E.9 via patch_generator.py",
+        "phase8e9_report_claim": "Pre-authorized by completed Phase 8E.8 audit",
+        "status": "DISCREPANCY_INVALIDATED"
+      },
+      {
+        "item": "Remaining Task Requirements Text",
+        "candidate_level_truth": "Tier 1: 6, Tier 2: 10, Tier 3: 10",
+        "phase8e9_report_claim": "Tier 1: Needs 6, Tier 2: Needs 9, Tier 3: Needs 9",
+        "status": "DISCREPANCY_REPORT_TYPO"
+      }
+    ]
+  },
+  "non_inferential_and_quota_evidence": {
+    "local_environment_guard_active": true,
+    "environment_variable_verified": "PHASE8E_NONINFERENTIAL=1",
+    "guard_mechanisms_active": [
+      "src/runtime/noninferential_guard.py active",
+      "pytest fixture noninferential check in tests/conftest.py active"
+    ],
+    "local_model_calls_made": 0,
+    "local_provider_quota_consumed": 0.0,
+    "external_cloud_provider_account_balance": "UNKNOWN (External network/quota access intentionally isolated during non-inferential execution)"
+  }
+}

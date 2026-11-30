@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-18",
+  "tier": "Tier 3",
+  "domain_family": "Database Migrations & Storage Engines",
+  "affected_files_count": 5,
+  "relevant_modules_count": 5,
+  "dependency_graph_characteristics": "Online migration pipeline: migration_coordinator -> (shadow_writer, backfill_cursor, table_schema, record_codec)",
+  "cross_boundary_contracts": "Schema shadow metadata dictionary, RecordCodec transform contract, MigrationSafetyError protocol",
+  "state_concurrency_requirements": "Concurrent write mirroring, backfill idempotency, multi-phase lifecycle state machine (SHADOW_WRITE -> BACKFILL -> CUTOVER)",
+  "expected_reasoning_horizon": "Synchronizing synchronous dual-write interceptor, asynchronous batch backfill, and strict cutover gate across 5 files",
+  "expected_non_local_failure_modes": "Patching coordinator alone leaves shadow writes unmirrored on update; patching shadow writer alone fails backfill idempotency check",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows MigrationSafetyError or assertion failure in coordinator, hiding the 5-file dual-write coordination requirement",
+  "why_not_merely_more_tokens": "Requires understanding data migration lifecycles, shadow writes, and non-blocking backfill coordination across the entire storage layer"
+}

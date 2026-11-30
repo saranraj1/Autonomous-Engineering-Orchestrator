@@ -1,0 +1,212 @@
+<USER_REQUEST>
+/gstack # AEO Stage 0.3 — Independent Acceptance Audit
+
+## Role
+
+Act as an independent senior security engineer and adversarial code auditor. Audit the reported Stage 0.3 P1 safety remediations in the existing Autonomous Engineering Orchestrator (AEO) repository.
+
+Your job is to determine whether the implemented fixes are supported by source-level evidence and adversarial verification—not to trust the implementation report or accept passing tests at face value.
+
+**Audit only. Do not modify implementation code.**
+
+## 1. Preserve Repository State
+
+Before doing anything:
+
+1. Record the current branch, HEAD commit, and `git status --short`.
+2. Identify pre-existing changes and preserve them.
+3. Do not reset, checkout, clean, stash, commit, or overwrite any user changes.
+4. Do not access external APIs or require model-provider calls.
+5. Do not run unattended engineering tasks or start new implementation work.
+6. Keep audit artifacts in `scratch/` or `scratch/reports/`, without modifying source files or existing historical reports.
+
+If the working tree contains unexpected changes, document them and continue only with non-destructive inspection.
+
+## 2. Audit F-S02-P1-1 — Script Path Escape
+
+Reported changes:
+- `src/policies/confinement.py`
+- `src/verification/engine.py`
+- `src/policies/sandbox.py`
+- `tests/test_stage0_3_p1_remediation.py`
+
+Trace every relevant command-validation and subprocess-execution path from caller to process creation.
+
+### Verify the security contract
+
+- Script paths are resolved relative to the actual effective execution directory.
+- The resolved target must remain inside the authorized workspace boundary.
+- Absolute paths outside the workspace are rejected.
+- Traversal attempts are rejected, including mixed slash styles.
+- Windows drive-letter, UNC, and alternate path representations cannot escape the workspace.
+- Symlinks, junctions, and other relevant filesystem redirections cannot bypass containment.
+- Missing or ambiguous workspace boundaries fail closed.
+- Validation occurs close enough to process creation to avoid relying exclusively on an earlier check.
+- Every relevant subprocess entry point applies the policy, not just `VerificationEngine`.
+- Python module execution (`python -m ...`) remains restricted to the intended approved modules.
+- Existing legitimate in-workspace scripts and approved test commands continue to work.
+
+### Adversarial tests
+
+Inspect existing tests and run focused tests where safe. Add temporary audit-only probes under `scratch/` if necessary; do not edit production source or existing tests.
+
+Cover at least:
+
+1. Absolute script path inside the workspace.
+2. Absolute script path outside the workspace.
+3. Relative path traversal.
+4. Mixed Windows/POSIX separators.
+5. Windows drive-letter and UNC paths, where testable on the current platform.
+6. Symlink escape and junction behavior, where supported.
+7. Missing script and missing workspace.
+8. Path changes between policy validation and process creation, where the architecture permits such a race.
+9. Direct calls to each discovered subprocess entry point.
+10. Approved Python module invocation and disallowed arbitrary module invocation.
+
+Distinguish clearly between a test that merely checks a policy decision and a test that verifies the real execution path rejects the command.
+
+Do not claim cross-platform verification when tests only ran on Windows or only ran on POSIX.
+
+## 3. Audit F-S02-P1-2 — Active-Process Worktree Reconciliation
+
+Inspect `src/worktree/manager.py`, the `is_pid_alive` implementation, task/worktree metadata models, lockfile handling, and every branch in `reconcile_orphaned_worktrees()` that can quarantine, prune, or delete a directory.
+
+### Verify the recovery contract
+
+- PID liveness is invoked in the actual reconciliation decision path.
+- PID sources are parsed and validated safely.
+- A live process prevents unsafe quarantine or pruning.
+- Missing, malformed, contradictory, or ambiguous ownership metadata leads to conservative retention.
+- PID reuse and stale metadata are considered.
+- Dirty worktrees, unintegrated commits, active Git operations, and ambiguous recovery states remain preserved.
+- Unregistered directories are not destructively handled when active ownership cannot be ruled out.
+- Reconciliation is idempotent and records a meaningful reason for each retained or quarantined worktree.
+- The implementation does not equate a dead PID alone with proof that a directory is safe to delete.
+- Concurrent startup/reconciliation races are either addressed by a concrete synchronization mechanism or explicitly recorded as unresolved.
+
+Test, where feasible:
+
+1. Live PID.
+2. Dead PID with clean, verified-integrated worktree.
+3. Missing PID metadata.
+4. Malformed PID metadata.
+5. Contradictory PID sources.
+6. PID reuse or inability to establish process identity.
+7. Dead PID with dirty worktree.
+8. Dead PID with unintegrated commits.
+9. Interrupted merge or rebase.
+10. Repeated reconciliation.
+11. Concurrent reconciliation attempts, if multiple processes can invoke it.
+
+If a scenario cannot be reproduced on the current platform, mark it **NOT TESTED** rather than PASS.
+
+## 4. Verify Test and Report Claims
+
+Independently inspect the Stage 0.3 report and relevant logs.
+
+The implementation report claims:
+
+- 17/17 dedicated Stage 0.3 tests passed.
+- 34 adversarial command patterns were evaluated.
+- 271/271 tests passed across 17 test files in 307.51 seconds.
+- The two previously identified absolute-script-path escapes are blocked.
+- The two P1 findings are resolved.
+
+For each claim, record whether it is:
+
+- **VERIFIED** from inspectable evidence;
+- **PARTIALLY VERIFIED**;
+- **NOT VERIFIED**; or
+- **CONTRADICTED** by source or test evidence.
+
+Inspect the actual logs and exact commands where available. Do not infer successful execution merely because a report says it succeeded. Do not rerun the full regression suite unless it is safe, practical, and the existing evidence is insufficient; if rerun, record the exact command, exit code, duration, and result.
+
+Check whether the reported 271 tests actually represent the stated 17 test files and whether any tests were skipped, deselected, or silently excluded.
+
+## 5. Audit Scope and Classification
+
+Classify findings using:
+
+- **P0:** Critical safety flaw that makes continued development unsafe.
+- **P1:** Material boundary or recovery flaw.
+- **P2:** Important correctness, coverage, or evidence gap.
+- **INFO:** Non-blocking observation.
+
+For each finding, include:
+- Finding ID.
+- Severity.
+- Exact file and function/line references.
+- Reproduction or supporting evidence.
+- Impact and realistic failure scenario.
+- Whether it blocks Stage 0.3 acceptance.
+- The minimum recommended remediation, without implementing it.
+
+Do not claim a complete sandbox, secure isolation, race-free recovery, or production readiness unless the evidence directly supports that claim.
+
+## 6. Acceptance Criteria
+
+Issue one final verdict:
+
+- `ACCEPTED_WITHIN_TESTED_SCOPE`
+- `ACCEPTED_WITH_RESIDUAL_RISKS`
+- `REJECTED_REMEDIATION_INCOMPLETE`
+- `INCONCLUSIVE_INSUFFICIENT_EVIDENCE`
+
+Acceptance requires source-level confirmation that both P1 remediations are present in the actual execution and reconciliation paths, with meaningful adversarial test evidence.
+
+A passing unit-test suite alone is insufficient.
+
+Explicitly distinguish:
+1. Source-level implementation verified.
+2. Test behavior verified.
+3. Test execution independently reproduced.
+4. Platform-specific behavior not tested.
+5. Residual risks outside the audited scope.
+
+## 7. Deliverable
+
+Create:
+
+`scratch/reports/aeo_stage0_3_independent_acceptance_audit.md`
+
+If a report already exists, preserve it and create a versioned filename instead.
+
+The report must include:
+- Baseline branch, HEAD, and initial working-tree state.
+- Scope and methodology.
+- Files and execution paths inspected.
+- Findings table with severity and evidence.
+- Adversarial test matrix with PASS / FAIL / NOT TESTED.
+- Test-log verification and any independently reproduced results.
+- Separate acceptance decisions for F-S02-P1-1 and F-S02-P1-2.
+- Residual risks and explicit out-of-scope items.
+- Final acceptance verdict.
+- Exact commands used and any platform limitations.
+
+Do not modify the existing Stage 0.3 implementation report or rewrite historical reports.
+
+## 8. Strictly Out of Scope
+
+Do not implement fixes or begin Stage 0.4.
+
+Do not enable or execute:
+- Overnight autonomous execution.
+- Autonomous plan approval.
+- Automatic recovery that deletes ambiguous worktrees.
+- Reboot-resume workflows.
+- Autonomous browsing.
+- OS-level network isolation changes.
+- Unrelated refactoring.
+- Git commits or branch changes.
+
+**Stop after producing the audit report. Summarize the verdict and highest-priority findings, then wait for explicit authorization before making any changes.**
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-19T20:33:01+05:30.
+
+The user has mentioned some items in the form @[ITEM]. Here is extra information about the items that were mentioned by the user, in the order that they appear:
+
+/gstack is a [Slash Command]:
+<SKILL>The user requested you read and use the "gstack" skill. The path to the skill file is:
+C:\Users\tamil\.gemini\config\skills\_gstack-command\SKILL.md</SKILL>
+</ADDITIONAL_METADATA>

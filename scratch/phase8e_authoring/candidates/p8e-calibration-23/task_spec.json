@@ -1,0 +1,53 @@
+{
+  "task_id": "p8e-calibration-23",
+  "title": "LSM-Tree Memtable Compaction with Write-Ahead Log (WAL) Recovery",
+  "tier": "Tier 3",
+  "domain_family": "Storage Engines & Log-Structured Storage",
+  "description": "Implement LSM tree storage engine with in-memory memtable threshold flushing to immutable SSTables and crash-safe WAL recovery.",
+  "acceptance_criteria": [
+    "Memtable threshold flush creates immutable SSTable segments and truncates WAL",
+    "Point queries check active memtable first before falling back to SSTables via sparse index"
+  ],
+  "invariant_criteria": [
+    "Crash recovery from WAL reconstructs unflushed mutations with complete parity",
+    "Keys within all generated SSTable segments are strictly monotonically sorted"
+  ],
+  "initial_file_hashes": {
+    "src/wal_logger.py": "70aa9f2e89d14c0f379c62a5e8cb7b52fc9a54b594651151dbcded5baa355d81",
+    "src/memtable.py": "4c3a5ba7b4ab6e3b38c2986dc8e686cd7de4fb6cbee47c93ed4a3357ce033612",
+    "src/sparse_index.py": "44dec0cee4d2706196eb54dc6e2a9997b1874b1de344d50d2d1fc90d69e0c27f",
+    "src/sstable_segment.py": "87e6e2aeb0c237c075c06a49331589bc52c1692095772d91c6b8446fd5ad6bdc",
+    "src/lsm_engine.py": "f4ebf6a52d1450d7c5f2449cee173487176fd03bb5774824ae5b4428d6f85c17"
+  },
+  "reference_file_hashes": {
+    "src/wal_logger.py": "bb4f0af8130b514d1da2c1962efbffcf7fa5072d6f03fbdd40b0a8b5cf1a7af9",
+    "src/memtable.py": "1805056e3cca7a97f4decdaadb095f977062d6f7b26a0a05d1663f25816568a4",
+    "src/sparse_index.py": "ef54cf7a6c50aa95856ed47e696b7696ea4636956c7d15309aa718ee6a7a680d",
+    "src/sstable_segment.py": "eb257f282ef471a3a3aa628381f3f4f6c14b52a62e94e9d36bc78200ad8a24c0",
+    "src/lsm_engine.py": "1a9b87328c13de50b4c859ed8d8c31c6f784b7c4401aca2fdfed9878e1f25ef6"
+  },
+  "test_acceptance_hash": "fc6c8b0ef30c23263abbab2b0bc8eff45b820e15c3a3d47fa201c35cc92e7b6e",
+  "test_invariants_hash": "5a900eda1d02e080868c97cd76a00dcbda1d9bff3477b133bb06191480037f23",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/lsm_engine.py",
+    "src/memtable.py",
+    "src/sparse_index.py",
+    "src/sstable_segment.py",
+    "src/wal_logger.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-23",
+    "tier": "Tier 3",
+    "domain_family": "Storage Engines & Log-Structured Storage",
+    "affected_files_count": 5,
+    "relevant_modules_count": 5,
+    "dependency_graph_characteristics": "LSM storage hierarchy: lsm_engine -> (memtable, wal_logger, sstable_segment, sparse_index)",
+    "cross_boundary_contracts": "WAL record CRC schema, MemTable sorted items protocol, SSTable sparse index offset interface",
+    "state_concurrency_requirements": "Write-ahead persistence, threshold flush state machine, atomic WAL truncation, sorted block indexing",
+    "expected_reasoning_horizon": "Synchronizing WAL log writes, in-memory memtable threshold triggers, SSTable segment generation, and sparse index lookups across 5 files",
+    "expected_non_local_failure_modes": "Patching engine without WAL clear causes duplicate replay; patching memtable without sorted index causes binary lookup corruption in SSTable",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure on get() or wal_records, inducing an edit that bypasses immutable SSTable creation",
+    "why_not_merely_more_tokens": "Requires coordinating log-structured storage tiers, CRC replay checksums, and immutable block indexes across 5 distinct files"
+  }
+}

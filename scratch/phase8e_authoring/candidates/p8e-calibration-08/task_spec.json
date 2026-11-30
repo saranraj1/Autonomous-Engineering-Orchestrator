@@ -1,0 +1,47 @@
+{
+  "task_id": "p8e-calibration-08",
+  "title": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+  "tier": "Tier 1",
+  "domain_family": "Observability & Streaming Metrics",
+  "description": "Extend metric aggregation pipeline to compute p95, min, and max across independent tag dimensions with late-arrival bounds.",
+  "acceptance_criteria": [
+    "Aggregated metrics compute min, max, count, sum, and p95 correctly",
+    "Tag dimensions group metrics into isolated time-window buckets"
+  ],
+  "invariant_criteria": [
+    "Metrics arriving beyond late-arrival grace period are safely dropped",
+    "Flushing empty or newly initialized collector produces zero aggregations"
+  ],
+  "initial_file_hashes": {
+    "src/metric_types.py": "739e5e82c9ed65e048d0a1f114860c3ecc9275a32def603e70e4f3dc4428bb0e",
+    "src/window_bucket.py": "78304b7b0b62a7cb37fab65c0c98a55489ea551db302b663c1e331c34094f2d3",
+    "src/telemetry_collector.py": "4a5260f07fea4d244753f1d963f285e5ad8b461598c9f4eb69763c447fa01ea3"
+  },
+  "reference_file_hashes": {
+    "src/metric_types.py": "15a180ec4cb332efa54676fd330a91f4116b03c49281dc75109a2ac841d61015",
+    "src/window_bucket.py": "4e3268457514747bf6499844a5f5163010c890dae7e5594c6555f5de30501850",
+    "src/telemetry_collector.py": "4db70d87245b42d2472022d9318474f039065ad64bc2f9186b97b85875e5ec83"
+  },
+  "test_acceptance_hash": "d58a6a88d79daa13d7db6e7e6b2173659c3139d7af911c3452013341855fdb5e",
+  "test_invariants_hash": "aa0bf6ad27dda6ae00416a77c53057af7755a88c7fa5e755a76d123cd7eb1490",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/metric_types.py",
+    "src/window_bucket.py",
+    "src/telemetry_collector.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-08",
+    "tier": "Tier 1",
+    "domain_family": "Observability & Streaming Metrics",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Stream aggregation graph: telemetry_collector -> window_bucket -> metric_types",
+    "cross_boundary_contracts": "MetricPoint and AggregatedMetric dataclass schemas, fixed window division, quantile and tag calculation",
+    "state_concurrency_requirements": "Sequential time series sample insertion with window boundary closure and late-arrival filtering",
+    "expected_reasoning_horizon": "Reconciling summary dataclass fields, bucket sample retention, and collector tag grouping",
+    "expected_non_local_failure_modes": "Collector tags aggregation fails if AggregatedMetric is not updated with tag metadata; percentiles fail if window bucket does not retain sample values",
+    "why_int5_alone_insufficient": "INT-5 localized traceback highlights missing p95 field in AggregatedMetric, prompting a fake static field without implementing sample sorting in window_bucket",
+    "why_not_merely_more_tokens": "Tightly coupled stream aggregation contract requiring coordinated updates across data models, bucketing algorithms, and collection orchestrator"
+  }
+}

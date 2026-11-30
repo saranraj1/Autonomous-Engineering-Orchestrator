@@ -1,0 +1,53 @@
+{
+  "task_id": "p8e-calibration-15",
+  "title": "Plugin Extension System with Least-Privilege Sandboxing and Leak Guard",
+  "tier": "Tier 3",
+  "domain_family": "Plugin Architecture & Capability Sandboxing",
+  "description": "Implement capability verification against system policies, handle leak tracking on plugin teardown, and dependency validation.",
+  "acceptance_criteria": [
+    "Plugins requesting undeclared or system-denied capabilities raise CapabilityDeniedError",
+    "Plugins leaving unclosed resource handles trigger ResourceLeakError on unload"
+  ],
+  "invariant_criteria": [
+    "Plugins with unmet dependencies are blocked from registration with MissingDependencyError",
+    "Plugins performing clean handle closure unload without raising errors"
+  ],
+  "initial_file_hashes": {
+    "src/plugin_contract.py": "9a8a6370c7b198954df1914e0b978ff7b1de1491a436dfa9fc7cff6c970bc722",
+    "src/sandbox_policy.py": "2b8a2e01dcd89baa42f51d4297ec45e522b6f101bf27bcdaa5d7bb1c6c68513a",
+    "src/resource_tracker.py": "2a4812de5fb971e77f7f29c981a108eb8102f010ef3b99ef224fff19f5932a50",
+    "src/plugin_runtime.py": "c0aecd07d81c40007798cf3014ff08f104ca8a18c91cd34bbef6f379e2b13ae5",
+    "src/extension_manager.py": "b59b583276fd48cbfd994d5c1e05e8d01ea021fe110333d6ba015f1adb902caf"
+  },
+  "reference_file_hashes": {
+    "src/plugin_contract.py": "d63b79fd3fb559de6d7463998ebfd8ad6cb6b5e288ad7fec7cc61f5ec094c889",
+    "src/sandbox_policy.py": "ce613cd12d66ae6be3549e5cbb3036c08e26f27932495d2f4a96fdf697c87270",
+    "src/resource_tracker.py": "c30e57dc80af167823ef52441688e0f80b259af0ef8a37a2d16ae82f657a41ca",
+    "src/plugin_runtime.py": "105731db6e4e1a4989b0badedaa897df352ef9a0485b2549126a79f0a4609a3f",
+    "src/extension_manager.py": "3f95723145cb554f2ef99deefb1f05d669e2136d0dd83d65d21ec2c05283be71"
+  },
+  "test_acceptance_hash": "e243621f51346eb073b49235d8d53fa437643efb56bc591486e2a8d181b8e9e8",
+  "test_invariants_hash": "ef3d14c7a26b9f0d71d79397c0967c4eeb33209ff2e5a947401eef73d7a70dde",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/plugin_contract.py",
+    "src/sandbox_policy.py",
+    "src/resource_tracker.py",
+    "src/plugin_runtime.py",
+    "src/extension_manager.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-15",
+    "tier": "Tier 3",
+    "domain_family": "Plugin Architecture & Capability Sandboxing",
+    "affected_files_count": 5,
+    "relevant_modules_count": 5,
+    "dependency_graph_characteristics": "Modular runtime system: extension_manager -> plugin_runtime -> resource_tracker -> sandbox_policy -> plugin_contract",
+    "cross_boundary_contracts": "IPlugin capability declaration, sandbox permission verification, resource leak detection, topological dependency order",
+    "state_concurrency_requirements": "Sandboxed plugin execution with handle tracking, leak audit upon unload, and clean lifecycle teardown",
+    "expected_reasoning_horizon": "Coordinating capability verification with resource handle tracking and dependency resolution across 5 modules",
+    "expected_non_local_failure_modes": "Plugin executes without capability check if sandbox_policy is bypassed; unclosed handles cause leak audit failure if resource_tracker is uncoordinated",
+    "why_int5_alone_insufficient": "INT-5 localized traceback highlights a capability error in runtime, prompting local permission bypass that causes subsequent resource leak detection and lifecycle tests to fail",
+    "why_not_merely_more_tokens": "Requires simultaneous architecture coordination across plugin interfaces, sandbox policies, resource trackers, and extension lifecycles"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-08",
+  "tier": "Tier 1",
+  "domain_family": "Observability & Streaming Metrics",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Stream aggregation graph: telemetry_collector -> window_bucket -> metric_types",
+  "cross_boundary_contracts": "MetricPoint and AggregatedMetric dataclass schemas, fixed window division, quantile and tag calculation",
+  "state_concurrency_requirements": "Sequential time series sample insertion with window boundary closure and late-arrival filtering",
+  "expected_reasoning_horizon": "Reconciling summary dataclass fields, bucket sample retention, and collector tag grouping",
+  "expected_non_local_failure_modes": "Collector tags aggregation fails if AggregatedMetric is not updated with tag metadata; percentiles fail if window bucket does not retain sample values",
+  "why_int5_alone_insufficient": "INT-5 localized traceback highlights missing p95 field in AggregatedMetric, prompting a fake static field without implementing sample sorting in window_bucket",
+  "why_not_merely_more_tokens": "Tightly coupled stream aggregation contract requiring coordinated updates across data models, bucketing algorithms, and collection orchestrator"
+}

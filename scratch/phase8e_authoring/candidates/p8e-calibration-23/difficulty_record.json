@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-23",
+  "tier": "Tier 3",
+  "domain_family": "Storage Engines & Log-Structured Storage",
+  "affected_files_count": 5,
+  "relevant_modules_count": 5,
+  "dependency_graph_characteristics": "LSM storage hierarchy: lsm_engine -> (memtable, wal_logger, sstable_segment, sparse_index)",
+  "cross_boundary_contracts": "WAL record CRC schema, MemTable sorted items protocol, SSTable sparse index offset interface",
+  "state_concurrency_requirements": "Write-ahead persistence, threshold flush state machine, atomic WAL truncation, sorted block indexing",
+  "expected_reasoning_horizon": "Synchronizing WAL log writes, in-memory memtable threshold triggers, SSTable segment generation, and sparse index lookups across 5 files",
+  "expected_non_local_failure_modes": "Patching engine without WAL clear causes duplicate replay; patching memtable without sorted index causes binary lookup corruption in SSTable",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure on get() or wal_records, inducing an edit that bypasses immutable SSTable creation",
+  "why_not_merely_more_tokens": "Requires coordinating log-structured storage tiers, CRC replay checksums, and immutable block indexes across 5 distinct files"
+}

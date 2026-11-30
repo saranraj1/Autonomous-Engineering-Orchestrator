@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-42",
+  "tier": "Tier 3",
+  "domain_family": "Distributed Storage & Mesh Coordination",
+  "affected_files_count": 5,
+  "relevant_modules_count": 5,
+  "dependency_graph_characteristics": "Mesh coordinator architecture connecting node storage peers, quorum evaluator, version vector partial order math, and background repair queue.",
+  "cross_boundary_contracts": "Coordinates read/write quorum thresholds, partial order version vector comparisons, and asynchronous storage peer update synchronization.",
+  "state_concurrency_requirements": "Peer nodes handle concurrent read responses with version vector dominance tracking and read-repair synchronization across storage partitions.",
+  "expected_reasoning_horizon": "Requires multi-file understanding of distributed quorum reads and writes, vector clocks, and eventual consistency repair mechanics.",
+  "expected_non_local_failure_modes": "Failure in version tracking causes stale value reads; failure in repair worker leaves partition nodes desynchronized indefinitely.",
+  "why_int5_alone_insufficient": "Single-file edits fail because quorum consensus requires simultaneous coordination across evaluator, version algebra, and mesh dispatcher.",
+  "why_not_merely_more_tokens": "Complexity arises from distributed quorum math, version vector dominance logic, and repair synchronization rather than code volume."
+}

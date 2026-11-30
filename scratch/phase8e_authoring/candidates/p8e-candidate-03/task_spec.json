@@ -1,0 +1,48 @@
+{
+  "task_id": "p8e-candidate-03",
+  "title": "Two-Phase Saga Orchestrator with Topological Compensation",
+  "tier": "Tier 2",
+  "domain_family": "Distributed Transactions",
+  "description": "Implement reverse topological rollback and journal compensation state in saga coordinator.",
+  "acceptance_criteria": [
+    "SagaCoordinator.run must execute steps and mark journal COMPLETED on success",
+    "SagaCoordinator.run must execute compensations and mark journal COMPENSATED on failure"
+  ],
+  "invariant_criteria": [
+    "Compensations must execute in strict reverse order of execution (LIFO)",
+    "All allocated reservations and debits must be rolled back without resource leaks"
+  ],
+  "initial_file_hashes": {
+    "src/step.py": "a3843538a010d77c8b45a32f61a92ab8c981779b50a9b1732bf596e5bd0cf22f",
+    "src/journal.py": "a6dc0f427e92c0f0b321f5cc5d37121eaa67df2e95cc3900ebf9cd7f3c91930f",
+    "src/inventory_service.py": "968ea5113ebe0fd9fd0489a0760d4737fa33dc76cd314aa09b99e430a949e663",
+    "src/coordinator.py": "064311b0de456c8e40bf1cccca745b915292851d25eb4fb3cf72b877c3e88f5b"
+  },
+  "reference_file_hashes": {
+    "src/step.py": "a3843538a010d77c8b45a32f61a92ab8c981779b50a9b1732bf596e5bd0cf22f",
+    "src/journal.py": "46ab3e0b959e4fe0dcf02caa3bcb32c1f597baefc7b99385c621c69dedf01d61",
+    "src/inventory_service.py": "968ea5113ebe0fd9fd0489a0760d4737fa33dc76cd314aa09b99e430a949e663",
+    "src/coordinator.py": "a0e98d00f715e0ab7f5f466e844aa9c8a06a3d07c89a020eaf9a255465ab43fb"
+  },
+  "test_acceptance_hash": "2b2f7e5a3414bfc127f8deae1fba1827482fb0cbad3e3e165a3ea5e1b0b442ba",
+  "test_invariants_hash": "4bf09a61a25994cadc8582c3f007d37636b7ec4cd161b0ac2ed19ed8ee6aeae1",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/journal.py",
+    "src/coordinator.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-candidate-03",
+    "tier": "Tier 2",
+    "domain_family": "Distributed Transactions",
+    "affected_files_count": 4,
+    "relevant_modules_count": 4,
+    "dependency_graph_characteristics": "Coordinator executes multi-step DAG with journal tracking and inventory resource allocation",
+    "cross_boundary_contracts": "SagaStep execute/compensate contracts, SagaJournal log records, InventoryService reservation tokens",
+    "state_concurrency_requirements": "Transaction compensation rollback, journal status transitions, and idempotent compensation",
+    "expected_reasoning_horizon": "Coordinating forward step execution with reverse topological compensation order and state cleanup",
+    "expected_non_local_failure_modes": "Forward compensation execution order triggers dependency violations; journal state leaks uncommitted records",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure in coordinator, leading to an edit that fails journal audit invariants",
+    "why_not_merely_more_tokens": "Involves multi-step state machine rollback and compensation semantics across 4 interacting components"
+  }
+}

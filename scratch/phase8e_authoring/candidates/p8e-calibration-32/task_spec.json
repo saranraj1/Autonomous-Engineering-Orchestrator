@@ -1,0 +1,51 @@
+{
+  "task_id": "p8e-calibration-32",
+  "title": "Dependency Injection Container with Scope Lifecycle Guards and Cycle Detection",
+  "tier": "Tier 1",
+  "domain_family": "Inversion of Control & Container Lifecycles",
+  "description": "Implement hierarchical dependency injection container with transient/singleton/scoped lifecycles, circular dependency detection, and scope disposal.",
+  "acceptance_criteria": [
+    "Transient registrations yield fresh instances upon each resolution",
+    "Singleton registrations yield identical instances across scopes",
+    "Scoped registrations yield identical instances within a scope context and distinct instances across different scopes",
+    "Disposing a scope context executes cleanup on scoped instances"
+  ],
+  "invariant_criteria": [
+    "Unregistered service types raise ServiceNotFoundError",
+    "Cyclic dependencies in registration graphs raise CircularDependencyError",
+    "Resolving scoped services without an active ScopeContext raises ScopeRequiredError",
+    "Accessing services from a disposed scope raises DisposedScopeError"
+  ],
+  "initial_file_hashes": {
+    "src/service_descriptor.py": "4870dbf950b40179bad546738039080b56922b8b2051b126b100349159a56d1e",
+    "src/scope_context.py": "79d1de883b90e776732aa7ac084102ab802edfc433c87b439bc3067777187e98",
+    "src/di_container.py": "603baf8723dd3a33ef9aa9dbaf9ba6b869200dd9ca04814a6dab4d51f8303297"
+  },
+  "reference_file_hashes": {
+    "src/service_descriptor.py": "fa0b3af807c9df530c28e9f45821631100734ae2f146b809c238ad8b8a47fc75",
+    "src/scope_context.py": "dbf4bd162cb29fad64291acf29ba0db18a8dedccb38ad04b380c72ce7a6cefd1",
+    "src/di_container.py": "cc0f4871e9a3722ff0556d52bc11c897284ee716dd8df877603fb670bc0be847"
+  },
+  "test_acceptance_hash": "5d57d6afc2e305728b08ad1d2e2dacfa89ffb10bfc3e822f11349ef72ce7d3a7",
+  "test_invariants_hash": "8ab4725ce26aa6b9ca4b9d08ba75e79ff7e058a5afc5ea297c6428173d0ce158",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/service_descriptor.py",
+    "src/scope_context.py",
+    "src/di_container.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-32",
+    "tier": "Tier 1",
+    "domain_family": "Inversion of Control & Container Lifecycles",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Hierarchical dependency injection tree with cyclic DFS checks and scope contexts",
+    "cross_boundary_contracts": "Lifetime enum categorization, scope cache lookups, circular graph detection chains",
+    "state_concurrency_requirements": "Scope lifetime isolation and deterministic cleanup on scope exit",
+    "expected_reasoning_horizon": "Recursive dependency resolution, cycle tracking via ancestor call chains, scope disposal cascades",
+    "expected_non_local_failure_modes": "Fixing scope context without cycle detection in container causes recursion overflows; fixing lifetime enum without scope cache stores scoped instances globally",
+    "why_int5_alone_insufficient": "Requires non-local integration of scope contexts, dependency recursion chains, and descriptor registration",
+    "why_not_merely_more_tokens": "Requires rigorous graph traversal cycle detection and scope-isolated lifetime semantics across 3 cooperating modules"
+  }
+}

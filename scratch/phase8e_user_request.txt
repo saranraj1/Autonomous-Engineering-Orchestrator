@@ -1,0 +1,154 @@
+<USER_REQUEST>
+# PHASE 8E.8 — POST-BATCH-6 PORTFOLIO & REMAINING-CAPACITY AUDIT
+## NO NEW CANDIDATE AUTHORING
+## NO LIVE MODEL INFERENCE
+## NO A/B/C EXECUTION
+## NO BENCHMARK FREEZE
+## PREPARE THE CONTROLLED BATCH-7 AUTHORING PLAN ONLY
+
+You are continuing construction of the Phase 8E benchmark under the
+locked:
+
+    Phase-8.2-Hardened
+    v1.2.0-PREREGISTERED-LOCKED
+
+Phase 8E.7 / Batch 6 is complete.
+
+Current cumulative state:
+
+    Total candidates authored: 36
+    Eligible: 30
+    Rejected: 6
+
+Eligible tier allocation:
+
+    Tier 1: 12 / 20
+    Tier 2:  9 / 20
+    Tier 3:  9 / 20
+
+Remaining eligible tasks required:
+
+    Tier 1: 8
+    Tier 2: 11
+    Tier 3: 11
+
+    Total remaining: 30
+
+Batch 6 result:
+
+    6 authored
+    6 eligible
+    0 rejected
+
+including:
+
+    4 / 4 Tier-1 eligible
+    1 / 1 Tier-2 eligible
+    1 / 1 Tier-3 eligible
+
+Batch-6 two-cycle reproducibility:
+
+    100% deterministic parity
+
+Live model inference:
+
+    0
+
+Provider quota:
+
+    $0.00
+
+IMPORTANT:
+
+Batch 6 must NOT be rerun merely because this audit identifies wording,
+portfolio, or planning issues.
+
+============================================================
+PRIMARY OBJECTIVE
+============================================================
+
+DO NOT author Batch 7 yet.
+
+The purpose of Phase 8E.8 is to perform a post-Batch-6 methodological
+audit before additional candidate construction.
+
+Determine:
+
+1. whether the four newly instantiated Tier-1 families materially
+   strengthen evidence for remaining Tier-1 capacity;
+
+2. whether the remaining Tier-1 structural-family pool is sufficient
+   for the remaining 8 eligible Tier-1 slots;
+
+3. whether Tier-2 and Tier-3 structural diversity is sufficient for
+   their remaining 11 + 11 slots;
+
+4. whether the current 30 eligible tasks contain hidden structural
+   duplication;
+
+5. whether any qualification-pipeline weakness was exposed by Batch 6;
+
+6. what exact candidate allocation and structural families should be
+  
+<truncated 18402 bytes>
+ly diverse
+    enough to continue authoring without revising the frozen tier
+    definitions?
+
+12. What exact tier allocation should Batch 7 use?
+
+13. Which six structural families should Batch 7 instantiate?
+
+14. Why is each proposed Batch-7 task structurally distinct from its
+    nearest existing candidate?
+
+15. Is Phase 8E ready for Batch 7 authoring?
+
+Use:
+
+    READY_FOR_BATCH7_AUTHORING
+
+or:
+
+    NOT_READY_FOR_BATCH7_AUTHORING
+
+Do not author Batch 7.
+
+============================================================
+FINAL GOVERNANCE RULE
+============================================================
+
+The objective is not to manufacture enough tasks to reach N=60.
+
+The objective is to construct 60 independently defensible benchmark
+tasks under the frozen methodology.
+
+A successful Batch 6 does not justify relaxing scrutiny.
+
+A 4/4 Tier-1 qualification result is evidence that four proposed
+families could be successfully instantiated.
+
+It is not evidence that all remaining families will qualify.
+
+Qualification establishes construction eligibility.
+
+It does not establish model difficulty or benchmark discrimination.
+
+Structural diversity must be preserved even if doing so slows
+benchmark completion.
+
+STOP after the Phase 8E.8 audit and Batch-7 planning artifacts.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-01T15:50:11+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Production level projects\DOIP\src\routes\replay.tsx (LANGUAGE_TSX)
+Cursor is on line: 1
+Other open documents:
+- c:\Production level projects\DOIP\src\routes\replay.tsx (LANGUAGE_TSX)
+- c:\Production level projects\DOIP\src\routes\warroom.tsx (LANGUAGE_TSX)
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from None to Gemini 3.8 Flash (High). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>

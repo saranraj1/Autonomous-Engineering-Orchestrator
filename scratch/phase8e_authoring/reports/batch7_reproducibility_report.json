@@ -1,0 +1,154 @@
+{
+  "timestamp": "2026-10-10T20:19:01.955028+00:00",
+  "phase": "Phase 8E.9",
+  "batch": "Batch 7",
+  "protocol": "Phase-8.2-Hardened",
+  "total_evaluated": 6,
+  "all_passed": false,
+  "results": {
+    "p8e-calibration-37": {
+      "task_id": "p8e-calibration-37",
+      "tier": "Tier 1",
+      "title": "Reservoir Sampling Stream with Dynamic Replacement Probabilities",
+      "reproducible": true,
+      "cycles": [
+        {
+          "cycle": 1,
+          "initial_passed": false,
+          "initial_exit_code": 1,
+          "oracle_passed": true,
+          "oracle_exit_code": 0,
+          "success": true
+        },
+        {
+          "cycle": 2,
+          "initial_passed": false,
+          "initial_exit_code": 1,
+          "oracle_passed": true,
+          "oracle_exit_code": 0,
+          "success": true
+        }
+      ]
+    },
+    "p8e-calibration-38": {
+      "task_id": "p8e-calibration-38",
+      "tier": "Tier 1",
+      "title": "Semantic Version Range Constraint Solver & Compatibility Matrix",
+      "reproducible": true,
+      "cycles": [
+        {
+          "cycle": 1,
+          "initial_passed": false,
+          "initial_exit_code": 1,
+          "oracle_passed": true,
+          "oracle_exit_code": 0,
+          "success": true
+        },
+        {
+          "cycle": 2,
+          "initial_passed": false,
+          "initial_exit_code": 1,
+          "oracle_passed": true,
+          "oracle_exit_code": 0,
+          "success": true
+        }
+      ]
+    },
+    "p8e-calibration-39": {
+      "task_id": "p8e-calibration-39",
+      "tier": "Tier 2",
+      "title": "Circuit Breaker with Half-Open Probing & Failure Rate Sliding Window",
+      "reproducible": true,
+      "cycles": [
+        {
+          "cycle": 1,
+          "initial_passed": false,
+          "initial_exit_code": 1,
+          "oracle_passed": true,
+          "oracle_exit_code": 0,
+          "success": true
+        },
+        {
+          "cycle": 2,
+          "initial_passed": false,
+          "initial_exit_code": 1,
+          "oracle_passed": true,
+          "oracle_exit_code": 0,
+          "success": true
+        }
+      ]
+    },
+    "p8e-calibration-40": {
+      "task_id": "p8e-calibration-40",
+      "tier": "Tier 2",
+      "title": "Bounded Work-Stealing Task Scheduler with Thief Contention Arbitration",
+      "reproducible": false,
+      "cycles": [
+        {
+          "cycle": 1,
+          "initial_passed": false,
+          "initial_exit_code": 1,
+          "oracle_passed": false,
+          "oracle_exit_code": 1,
+          "success": false
+        },
+        {
+          "cycle": 2,
+          "initial_passed": false,
+          "initial_exit_code": 1,
+          "oracle_passed": false,
+          "oracle_exit_code": 1,
+          "success": false
+        }
+      ]
+    },
+    "p8e-calibration-41": {
+      "task_id": "p8e-calibration-41",
+      "tier": "Tier 3",
+      "title": "Raft Consensus State Machine with AppendEntries RPC & Leader Heartbeats",
+      "reproducible": false,
+      "cycles": [
+        {
+          "cycle": 1,
+          "initial_passed": false,
+          "initial_exit_code": 1,
+          "oracle_passed": false,
+          "oracle_exit_code": 1,
+          "success": false
+        },
+        {
+          "cycle": 2,
+          "initial_passed": false,
+          "initial_exit_code": 1,
+          "oracle_passed": false,
+          "oracle_exit_code": 1,
+          "success": false
+        }
+      ]
+    },
+    "p8e-calibration-42": {
+      "task_id": "p8e-calibration-42",
+      "tier": "Tier 3",
+      "title": "Distributed Read-Repair Cache Mesh with Version Vectors & Quorum Invalidation",
+      "reproducible": true,
+      "cycles": [
+        {
+          "cycle": 1,
+          "initial_passed": false,
+          "initial_exit_code": 1,
+          "oracle_passed": true,
+          "oracle_exit_code": 0,
+          "success": true
+        },
+        {
+          "cycle": 2,
+          "initial_passed": false,
+          "initial_exit_code": 1,
+          "oracle_passed": true,
+          "oracle_exit_code": 0,
+          "success": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "task_id": "p8e-calibration-22",
+  "title": "Write-Through Caching Layer with Single-Flight Stampede Mutex and TTL Invalidation",
+  "tier": "Tier 2",
+  "domain_family": "Distributed Caching & Concurrency Control",
+  "description": "Implement write-through caching coordinator with single-flight stampede suppression and TTL timestamp expiration.",
+  "acceptance_criteria": [
+    "Cache hits serve data without incrementing backend storage read counts",
+    "Cache set operations write through synchronously to persistent backing storage"
+  ],
+  "invariant_criteria": [
+    "Cache entries past TTL duration are deterministically expired and refetched from storage",
+    "Explicit cache invalidation immediately purges the entry from in-memory cache"
+  ],
+  "initial_file_hashes": {
+    "src/cache_entry.py": "956b5f471308b0468a769a73a144f11aa2f82fdd7edc6d09f1ad6163064c71c7",
+    "src/stampede_guard.py": "75fbd30cf0f311fcafd3537b2d8b3008629e71eb4328fc27ca37c44f9328e3e6",
+    "src/storage_backend.py": "67577ef160bfe325358f6ba04d041ab85511fd178a271dbd99506fbedc64c5e7",
+    "src/cache_facade.py": "13406777dc40503dd81e58d9247f94338a8b6c6f6de0b41ed0aee953b04c20ad"
+  },
+  "reference_file_hashes": {
+    "src/cache_entry.py": "9e072c41d94236188875583d431029a35b02170a7cb4d9f221f07ac0012ce721",
+    "src/stampede_guard.py": "da676a3320661f12f91c17cf90ecc1b953ec152215c2b378cf81f013b066cef3",
+    "src/storage_backend.py": "8d79d983265232e758bc7e99366358b844933917c396d9254c24ad6ddaa16ae1",
+    "src/cache_facade.py": "6927379f7e181fc4746e036c97264146c943d3a19cf5faa56bb41d456b025f94"
+  },
+  "test_acceptance_hash": "c76bab0e08fc89fc6295c6ba49d15fbd8443b135e5e0fbaeafdc2318b755964b",
+  "test_invariants_hash": "912a19f33a49eea5e96689803387ad57747b45d18cba1a80466012ef6d8082d9",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/cache_entry.py",
+    "src/cache_facade.py",
+    "src/stampede_guard.py",
+    "src/storage_backend.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-22",
+    "tier": "Tier 2",
+    "domain_family": "Distributed Caching & Concurrency Control",
+    "affected_files_count": 4,
+    "relevant_modules_count": 4,
+    "dependency_graph_characteristics": "Cache architecture: cache_facade -> (stampede_guard, storage_backend, cache_entry)",
+    "cross_boundary_contracts": "CacheEntry TTL expiration predicate, StampedeGuard single-flight callable, StorageBackend read/write interface",
+    "state_concurrency_requirements": "Write-through consistency across RAM cache and backing store, TTL timestamp invalidation, single-flight call collapsing",
+    "expected_reasoning_horizon": "Coordinating write-through storage persistence, single-flight stampede protection, and TTL expiration logic across 4 files",
+    "expected_non_local_failure_modes": "Patching facade without TTL check in cache entry serves stale data; patching entry without write-through logic causes storage backend divergence",
+    "why_int5_alone_insufficient": "INT-5 trace only shows assert read_count == 1 failure, inducing local patch that skips storage backend synchronization",
+    "why_not_merely_more_tokens": "Requires understanding write-through cache consistency, single-flight mutex deduplication, and TTL timestamp lifecycles across 4 modules"
+  }
+}

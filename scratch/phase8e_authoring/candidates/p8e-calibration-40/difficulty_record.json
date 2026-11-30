@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-40",
+  "tier": "Tier 2",
+  "domain_family": "Concurrent Scheduling & Work-Stealing",
+  "affected_files_count": 4,
+  "relevant_modules_count": 4,
+  "dependency_graph_characteristics": "Concurrent thread network (scheduler -> worker -> work_deque & thief_arbiter)",
+  "cross_boundary_contracts": "Chase-Lev work deque protocol and thread-safe steal contract across 4 modules",
+  "state_concurrency_requirements": "Multi-threaded LIFO owner pop versus FIFO thief steal without duplicate execution",
+  "expected_reasoning_horizon": "Thread synchronization and load-balancing coordination across 4 distinct modules",
+  "expected_non_local_failure_modes": "Single-file patch to deque or arbiter fails victim exclusion or duplicate task prevention",
+  "why_int5_alone_insufficient": "Local trace does not expose concurrency races or idle thread steal starvation",
+  "why_not_merely_more_tokens": "Requires coordinated work-stealing concurrency primitives across 4 coupled files"
+}

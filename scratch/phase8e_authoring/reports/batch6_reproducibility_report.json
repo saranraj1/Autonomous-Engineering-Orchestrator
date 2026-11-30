@@ -1,0 +1,148 @@
+{
+  "timestamp": "2026-10-01T09:55:33.917502+00:00",
+  "protocol": "Phase-8.2-Hardened",
+  "candidates_audited": 6,
+  "eligible_count": 6,
+  "rejected_count": 0,
+  "all_reproducible": true,
+  "results": {
+    "p8e-calibration-31": {
+      "candidate_id": "p8e-calibration-31",
+      "tier": "Tier 1",
+      "title": "Varint and TLV Binary Serialization Codec with Adler-32 Checksum Guard",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    },
+    "p8e-calibration-32": {
+      "candidate_id": "p8e-calibration-32",
+      "tier": "Tier 1",
+      "title": "Dependency Injection Container with Scope Lifecycle Guards and Cycle Detection",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    },
+    "p8e-calibration-33": {
+      "candidate_id": "p8e-calibration-33",
+      "tier": "Tier 1",
+      "title": "Hierarchical Log Redaction Filter and Severity Threshold Cascade",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    },
+    "p8e-calibration-34": {
+      "candidate_id": "p8e-calibration-34",
+      "tier": "Tier 1",
+      "title": "HTTP Content Negotiation Matrix with Quality Factor Resolution and Wildcard Specificity",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    },
+    "p8e-calibration-35": {
+      "candidate_id": "p8e-calibration-35",
+      "tier": "Tier 2",
+      "title": "Consistent Hash Ring with Virtual Nodes, Partition Routing, and Replica Placement",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    },
+    "p8e-calibration-36": {
+      "candidate_id": "p8e-calibration-36",
+      "tier": "Tier 3",
+      "title": "Multi-Version Concurrency Control (MVCC) Storage Engine with Snapshot Isolation and Undo Log",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    }
+  }
+}

@@ -1,0 +1,100 @@
+<USER_REQUEST>
+/gstack # AEO Stage 0.3 — Independent Acceptance Audit
+
+## Role
+
+Act as an independent senior security engineer and adversarial code auditor. Audit the reported Stage 0.3 P1 safety remediations in the existing Autonomous Engineering Orchestrator (AEO) repository.
+
+Your job is to determine whether the implemented fixes are supported by source-level evidence and adversarial verification—not to trust the implementation report or accept passing tests at face value.
+
+**Audit only. Do not modify implementation code.**
+
+## 1. Preserve Repository State
+
+Before doing anything:
+
+1. Record the current branch, HEAD commit, and `git status --short`.
+2. Identify pre-existing changes and preserve them.
+3. Do not reset, checkout, clean, stash, commit, or overwrite any user changes.
+4. Do not access external APIs or require model-provider calls.
+5. Do not run unattended engineering tasks or start new implementation work.
+6. Keep audit artifacts in `scratch/` or `scratch/reports/`, without modifying source files or existing historical reports.
+
+If the working tree contains unexpected changes, document them and continue only with non-destructive inspection.
+
+## 2. Audit F-S02-P1-1 — Script Path Escape
+
+Reported changes:
+- `src/policies/confinement.py`
+- `src/verification/engine.py`
+- `src/policies/sandbox.py`
+- `tests/test_stage0_3_p1_remediation.py`
+
+Trace every relevant command-validation and subprocess-execution path from caller to process creation.
+
+### Verify the security contract
+
+- Script paths are resolved relative to the actual effective execution directory.
+- The resolved target must remain inside the authorized workspace boundary.
+- Absolute paths outside the workspace are rejected.
+- Traversal attempts are rejected, including mixed slash styles.
+- Windows drive-letter, UNC, and alternate path representations cannot escape the workspace.
+- Symlinks, junctions, and other relevant filesystem redirections cannot bypass containment.
+- Missing or ambiguous workspac
+<truncated 5474 bytes>
+ufficient.
+
+Explicitly distinguish:
+1. Source-level implementation verified.
+2. Test behavior verified.
+3. Test execution independently reproduced.
+4. Platform-specific behavior not tested.
+5. Residual risks outside the audited scope.
+
+## 7. Deliverable
+
+Create:
+
+`scratch/reports/aeo_stage0_3_independent_acceptance_audit.md`
+
+If a report already exists, preserve it and create a versioned filename instead.
+
+The report must include:
+- Baseline branch, HEAD, and initial working-tree state.
+- Scope and methodology.
+- Files and execution paths inspected.
+- Findings table with severity and evidence.
+- Adversarial test matrix with PASS / FAIL / NOT TESTED.
+- Test-log verification and any independently reproduced results.
+- Separate acceptance decisions for F-S02-P1-1 and F-S02-P1-2.
+- Residual risks and explicit out-of-scope items.
+- Final acceptance verdict.
+- Exact commands used and any platform limitations.
+
+Do not modify the existing Stage 0.3 implementation report or rewrite historical reports.
+
+## 8. Strictly Out of Scope
+
+Do not implement fixes or begin Stage 0.4.
+
+Do not enable or execute:
+- Overnight autonomous execution.
+- Autonomous plan approval.
+- Automatic recovery that deletes ambiguous worktrees.
+- Reboot-resume workflows.
+- Autonomous browsing.
+- OS-level network isolation changes.
+- Unrelated refactoring.
+- Git commits or branch changes.
+
+**Stop after producing the audit report. Summarize the verdict and highest-priority findings, then wait for explicit authorization before making any changes.**
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-19T20:33:01+05:30.
+
+The user has mentioned some items in the form @[ITEM]. Here is extra information about the items that were mentioned by the user, in the order that they appear:
+
+/gstack is a [Slash Command]:
+<SKILL>The user requested you read and use the "gstack" skill. The path to the skill file is:
+C:\Users\tamil\.gemini\config\skills\_gstack-command\SKILL.md</SKILL>
+</ADDITIONAL_METADATA>

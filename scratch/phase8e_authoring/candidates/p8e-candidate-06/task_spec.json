@@ -1,0 +1,51 @@
+{
+  "task_id": "p8e-candidate-06",
+  "title": "Multi-Stage ETL Stream Pipeline with Dead-Letter Quarantine",
+  "tier": "Tier 3",
+  "domain_family": "Data Pipelines & Schema Evolution",
+  "description": "Implement schema v2 support across parser and transform stages with dead-letter quarantine routing in sink.",
+  "acceptance_criteria": [
+    "StreamSink.process_stream must handle mixed v1 and v2 streams without halting",
+    "Malformed records must be routed to QuarantineManager with failure stage"
+  ],
+  "invariant_criteria": [
+    "Pure v1 streams must preserve exact legacy behavior without regression",
+    "Zero record loss: total input records must equal committed records plus quarantined records"
+  ],
+  "initial_file_hashes": {
+    "src/record.py": "7e6a20652bac94e8d8af6e48840dc0373c49a27da485436b468261d13f00c5b6",
+    "src/stage_parser.py": "637e3c3ac9af4d98f33e2d3d5f91f05c07bd43764b9076ba068847fe40ece8a5",
+    "src/stage_transform.py": "098526e982e447fcbcdd2bcb8b212b1b46c249ea88ad28c1044fc18f8b903796",
+    "src/stage_sink.py": "91644fee429d571cb296e1333602282510a25972bdea6a066b12e2f80af6951a",
+    "src/quarantine.py": "3896ca9e053659d1b92d9e41f0c5d16b80b6a03fe994d8843fde618da3bb29c5"
+  },
+  "reference_file_hashes": {
+    "src/record.py": "7e6a20652bac94e8d8af6e48840dc0373c49a27da485436b468261d13f00c5b6",
+    "src/stage_parser.py": "6b6bb5094de6801cce4ca9cbc7ab71679ac4a95a8c3718eddad63ce9af3695fd",
+    "src/stage_transform.py": "9baad0411d53537f89b16a1c5c7b9730ca90683f3cbe73b5854fcc2a2fa54598",
+    "src/stage_sink.py": "4e391030db85d058572f23b3c25610dcb8e805af34bb69f5eb02996537f86e20",
+    "src/quarantine.py": "3896ca9e053659d1b92d9e41f0c5d16b80b6a03fe994d8843fde618da3bb29c5"
+  },
+  "test_acceptance_hash": "785ddf0d2ce4143fd7feddf259935e0bfe576edd5fe90a13636497a4c253ae84",
+  "test_invariants_hash": "413f2647beec6dc7eb33a5b2b97f6744f1b835d2a5cb778ed4d0ef02e3e74cb9",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/stage_parser.py",
+    "src/stage_transform.py",
+    "src/stage_sink.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-candidate-06",
+    "tier": "Tier 3",
+    "domain_family": "Data Pipelines & Schema Evolution",
+    "affected_files_count": 5,
+    "relevant_modules_count": 5,
+    "dependency_graph_characteristics": "Multi-stage stream ETL: parser -> transform -> sink with parallel quarantine error tap",
+    "cross_boundary_contracts": "StreamRecord data contracts across v1/v2, QuarantineEntry provenance records, Sink batch commits",
+    "state_concurrency_requirements": "Stream buffering, partial batch commit, dead-letter routing without halting pipeline",
+    "expected_reasoning_horizon": "Reconciling schema v2 record parsing with transformation transformations and non-halting quarantine routing",
+    "expected_non_local_failure_modes": "Transform crashes on v2 records; sink halts entire batch on single corrupt record, dropping valid records",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows exception in transform, resulting in a local patch that fails dead-letter quarantine invariants in sink",
+    "why_not_merely_more_tokens": "Requires coordinated schema evolution across parser, transform, sink, and quarantine modules"
+  }
+}

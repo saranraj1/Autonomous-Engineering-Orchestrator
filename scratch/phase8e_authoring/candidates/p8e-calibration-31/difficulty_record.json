@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-31",
+  "tier": "Tier 1",
+  "domain_family": "Binary Codecs & Wire Framing",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Linear stream pipeline: VarintCodec <- TLVPacket <- TLVStreamUnpacker",
+  "cross_boundary_contracts": "Varint continuation bit & buffer offset math, Adler-32 framing envelope, stream reassembly buffer",
+  "state_concurrency_requirements": "Single-threaded streaming state buffer; strict deterministic byte offsets",
+  "expected_reasoning_horizon": "Multi-byte varint shift calculation, checksum range slicing, chunked stream reassembly",
+  "expected_non_local_failure_modes": "Fixing varint parsing without unpacker buffer retention leaves stream chunking broken; fixing checksum without length framing fails on multi-byte payloads",
+  "why_int5_alone_insufficient": "Requires simultaneous coordination across wire bit manipulation, checksum calculation, and stream state preservation",
+  "why_not_merely_more_tokens": "Demands exact adherence to LEB128 continuation semantics and Adler-32 checksum bounds across 3 coupled modules"
+}

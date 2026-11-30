@@ -1,0 +1,55 @@
+{
+  "task_id": "p8e-calibration-41",
+  "title": "Raft Consensus State Machine with AppendEntries RPC & Leader Heartbeats",
+  "tier": "Tier 3",
+  "domain_family": "Distributed Consensus & State Machine Replication",
+  "description": "Implement a multi-node Raft consensus engine with randomized election timers, AppendEntries log replication, and key-value state machine commits across 5 files.",
+  "acceptance_criteria": [
+    "Cluster nodes elect a leader when candidate obtains a majority quorum of peer votes.",
+    "Leader replicates log entries across follower peers and commits to state machine on quorum confirmation.",
+    "Non-leader nodes reject client replication attempts with NotLeaderError exception."
+  ],
+  "invariant_criteria": [
+    "Nodes reject vote requests and append requests carrying stale election terms.",
+    "AppendEntries matching requires identical term at previous log index before accepting entries.",
+    "State machine enforces dictionary structure and recognized operation opcodes."
+  ],
+  "initial_file_hashes": {
+    "src/raft_consensus/raft_node.py": "454c0d83df65acbbc91372fa82de7254f58199d32f28584ae6f0e3ea1b6ecde9",
+    "src/raft_consensus/election_timer.py": "dafce17764984d555355a11b28fc789658c31c29db89665dd4b540eaaa7e6ab2",
+    "src/raft_consensus/rpc_transport.py": "6efe28b248fdba862593ed275194517485158afe30b5885ef3ed206e65d57c6b",
+    "src/raft_consensus/log_manager.py": "67456bab1a9a9e377b1d2b900f0ba1d788cfb9b0d351d0be8444b082e02efe4b",
+    "src/raft_consensus/state_machine.py": "720144ded4bbc33b4d16fd3f955ab523d2ffaebdae6544444fe28c69347b3c5b"
+  },
+  "reference_file_hashes": {
+    "src/raft_consensus/raft_node.py": "99fd3a362dc0e906bc5477a2d98634e4a3a1b55840468a21bfa02a30cda9f314",
+    "src/raft_consensus/election_timer.py": "422294530ff9fbf78bad422aad919c365685deaa3b9e86834d838f2396daa92f",
+    "src/raft_consensus/rpc_transport.py": "b2f182aa44c9ad555342bcc0e1f50d1e1081eacff8a667ef45108da3791431f3",
+    "src/raft_consensus/log_manager.py": "d59a55625ca011e9fda348ffd79e89d69f14a8610f9b14a029dc723a5294d00a",
+    "src/raft_consensus/state_machine.py": "e4cea61de6454eccdd6d9e57c882732615227fabb1e31c4afddaca522c696997"
+  },
+  "test_acceptance_hash": "fd46e5cad0d6921d8e64a2e9df651e99cdd1f798374007d45a0bd58714179b09",
+  "test_invariants_hash": "56a5f995ac4308c962dae69d3b4d4e961e3b33bf092f2537c282f56380402787",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/raft_consensus/raft_node.py",
+    "src/raft_consensus/election_timer.py",
+    "src/raft_consensus/rpc_transport.py",
+    "src/raft_consensus/log_manager.py",
+    "src/raft_consensus/state_machine.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-41",
+    "tier": "Tier 3",
+    "domain_family": "Distributed Consensus & State Machine Replication",
+    "affected_files_count": 5,
+    "relevant_modules_count": 5,
+    "dependency_graph_characteristics": "Hierarchical consensus topology spanning node facade, RPC transport network, randomized timer, persistent log manager, and state machine.",
+    "cross_boundary_contracts": "Node coordinates AppendEntries/RequestVote RPC payloads, log entry index matching, and atomic state machine mutation commitments.",
+    "state_concurrency_requirements": "Cluster node state transitions between Follower, Candidate, and Leader roles with majority quorum tracking and monotonic term updates.",
+    "expected_reasoning_horizon": "Requires multi-file understanding of Raft consensus protocol rules, term monotonicity, log index matching, and state machine transitions.",
+    "expected_non_local_failure_modes": "Failure in timer prevents election triggering; failure in log manager corrupts commit index; failure in RPC transport drops cluster votes.",
+    "why_int5_alone_insufficient": "Single-turn localized edits fail because log commit advancement relies on coordinated transport matching and multi-file state updates.",
+    "why_not_merely_more_tokens": "Complexity arises from multi-node distributed consensus logic and quorum constraints rather than simple token expansion."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-26",
+  "tier": "Tier 1",
+  "domain_family": "Producer-Consumer Buffering & Flow Control",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Producer-consumer pipeline: channel_flow_controller -> (ring_buffer_core, watermark_notifier)",
+  "cross_boundary_contracts": "BackpressureExceededError contract, WatermarkNotifier alert states, RingBuffer pointer arithmetic",
+  "state_concurrency_requirements": "Head/tail circular array indexing coordinated with watermark hysteresis threshold tracking",
+  "expected_reasoning_horizon": "Synchronizing circular buffer head/tail wrap, backpressure overflow protection, and watermark alert transitions across 3 files",
+  "expected_non_local_failure_modes": "Patching controller without circular pointer wrap causes buffer leakage; patching buffer without watermark evaluation drops flow control signals",
+  "why_int5_alone_insufficient": "INT-5 localized trace only catches buffer full index error, inducing local array resizing that destroys circular capacity and backpressure contracts",
+  "why_not_merely_more_tokens": "Requires understanding circular array arithmetic, backpressure flow semantics, and hysteresis threshold event tracking across 3 modules"
+}

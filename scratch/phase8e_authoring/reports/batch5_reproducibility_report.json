@@ -1,0 +1,148 @@
+{
+  "timestamp": "2026-10-01T05:49:23.613531+00:00",
+  "protocol": "Phase-8.2-Hardened",
+  "candidates_audited": 6,
+  "eligible_count": 5,
+  "rejected_count": 1,
+  "all_reproducible": true,
+  "results": {
+    "p8e-calibration-25": {
+      "candidate_id": "p8e-calibration-25",
+      "tier": "Tier 1",
+      "title": "Length-Prefixed Binary Frame Decoder with CRC-16 and Stream Chunk Reassembly",
+      "status": "REJECTED",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 2,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 2,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    },
+    "p8e-calibration-26": {
+      "candidate_id": "p8e-calibration-26",
+      "tier": "Tier 1",
+      "title": "Bounded Circular Ring-Buffer with Watermark Event Notifications and Backpressure Signaling",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    },
+    "p8e-calibration-27": {
+      "candidate_id": "p8e-calibration-27",
+      "tier": "Tier 1",
+      "title": "Cascading Configuration Resolver with Multi-Source Layering and Immutability Freezing",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    },
+    "p8e-calibration-28": {
+      "candidate_id": "p8e-calibration-28",
+      "tier": "Tier 1",
+      "title": "Lease-Based Resource Pool with Ownership Token Tracking and Orphan Reaper",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    },
+    "p8e-calibration-29": {
+      "candidate_id": "p8e-calibration-29",
+      "tier": "Tier 2",
+      "title": "Partitioned Key-Value Store with Multi-Version Vector Concurrency Control and Write-Conflict Rollback",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    },
+    "p8e-calibration-30": {
+      "candidate_id": "p8e-calibration-30",
+      "tier": "Tier 2",
+      "title": "Hierarchical Topic Subscription Tree with Wildcard Matching and Dead-Letter Queue Spillover",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    }
+  }
+}

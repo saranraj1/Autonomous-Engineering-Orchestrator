@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-22",
+  "tier": "Tier 2",
+  "domain_family": "Distributed Caching & Concurrency Control",
+  "affected_files_count": 4,
+  "relevant_modules_count": 4,
+  "dependency_graph_characteristics": "Cache architecture: cache_facade -> (stampede_guard, storage_backend, cache_entry)",
+  "cross_boundary_contracts": "CacheEntry TTL expiration predicate, StampedeGuard single-flight callable, StorageBackend read/write interface",
+  "state_concurrency_requirements": "Write-through consistency across RAM cache and backing store, TTL timestamp invalidation, single-flight call collapsing",
+  "expected_reasoning_horizon": "Coordinating write-through storage persistence, single-flight stampede protection, and TTL expiration logic across 4 files",
+  "expected_non_local_failure_modes": "Patching facade without TTL check in cache entry serves stale data; patching entry without write-through logic causes storage backend divergence",
+  "why_int5_alone_insufficient": "INT-5 trace only shows assert read_count == 1 failure, inducing local patch that skips storage backend synchronization",
+  "why_not_merely_more_tokens": "Requires understanding write-through cache consistency, single-flight mutex deduplication, and TTL timestamp lifecycles across 4 modules"
+}

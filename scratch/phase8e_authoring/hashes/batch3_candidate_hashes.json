@@ -1,0 +1,68 @@
+{
+  "p8e-calibration-16": {
+    "tier": "Tier 1",
+    "domain_family": "Cryptographic Identity & Security Protocols",
+    "workspace_hash": "a15f76961618399b9ca1474d652e0fbd2974f85fd88873e185001bc723867b43",
+    "manifest_hash": "d3490686ec1206b65584a03468f41dccb9b6307467f0958d92aa5cc109fe22ac",
+    "test_hashes": {
+      "test_acceptance.py": "6d2c41bc2114b5c265df01f67ac2343d7e80fb79eeee2a8c7a3aa69dbb491f63",
+      "test_invariants.py": "e8c1fbaede84aac181e4bcb69183eae5793f257a0958057c2a2218487c2a0ff9"
+    },
+    "initial_file_hashes": {
+      "src/key_vault.py": "c4e9a9cf2d78171df54317794d10cdc24544e960f224b47e5d31165a8743a009",
+      "src/token_codec.py": "0fb38bef5de5e5d94c30ec87fd11ba87116481fa997fc1e3aca9ffaa01d8ce27",
+      "src/auth_validator.py": "238b36a73205b884cca1f4c493a1848dc8b010ecf04cc6268317043e21a61478"
+    },
+    "reference_file_hashes": {
+      "src/key_vault.py": "316615eaad416522806e1da340a64625c49471330e1b6dd9e3ca681c2350b862",
+      "src/token_codec.py": "4ae6d56badac78d23b453a488233f3b609c92cd59e01e9a45b456051935595ca",
+      "src/auth_validator.py": "e1979c84c40d1536c2fec50f10ebe87f075877e21e5c0afc5ad1b3e9099eafcd"
+    }
+  },
+  "p8e-calibration-17": {
+    "tier": "Tier 2",
+    "domain_family": "Distributed Consensus & Coordination",
+    "workspace_hash": "dd930735abe6da949e4fbcf2cedf38980594a08fcbaef5a5d183411d3a9c2287",
+    "manifest_hash": "0517b4448d984242fa6e97f9667865437cb0d230ff997e3d3d30b20d0f71578a",
+    "test_hashes": {
+      "test_acceptance.py": "29865026a07c903936e62af58d279976b8daa9ac7610ef6d76942ec148211dab",
+      "test_invariants.py": "7f4549747941228f6017ee56a976cb52737ee6a9dfd98d5a23a6d898a04aa231"
+    },
+    "initial_file_hashes": {
+      "src/fencing_token.py": "6f123b9a4c9fbbea572203980284351e04bb9522a1ff7dbbacca0898c1077d5f",
+      "src/node_state.py": "7f255879a7bfeda7ed33a01af7a7ccf113c9d720d13a6e7036864807bff54794",
+      "src/heartbeat_channel.py": "5ba2388412291c327dbc529560e83f1d8ae7df2c3fcc27db2f8518bee3a13622",
+      "src/election_coordinator.py": "5898772d24878752ccf11600a811bb4a02f5e5d85c86b7329d22a3514b706468"
+    },
+    "reference_file_hashes": {
+      "src/fencing_token.py": "131e3eddfe291716784bd5cb7c416f52104351d653aa284ff42be2205fb0b75c",
+      "src/node_state.py": "80bb5adb01cd2d872d682471439f18a027777821383170900b380766f995c2e9",
+      "src/heartbeat_channel.py": "5ba2388412291c327dbc529560e83f1d8ae7df2c3fcc27db2f8518bee3a13622",
+      "src/election_coordinator.py": "24adbdcbdf35dd9214667e298ea11a0141659970ae9279a97cc949e4cb757cf7"
+    }
+  },
+  "p8e-calibration-18": {
+    "tier": "Tier 3",
+    "domain_family": "Database Migrations & Storage Engines",
+    "workspace_hash": "19dcaaef35596d3052cc00bbd96deae61c99691fda6c4c28f0d814b1468a84e2",
+    "manifest_hash": "cbb0be1640b6d67866c8ebe74068c6b30dc9c6d7fca0986977966f718223cee4",
+    "test_hashes": {
+      "test_acceptance.py": "8d8464e1216659286431e1d4d25fd5cb7ab7f8b4e1fa7b0b1ffd49c26c23e1f5",
+      "test_invariants.py": "d5998a484bddb2a586c90580fed14545d43cd44abdf707fcdb7ccd8f7805594a"
+    },
+    "initial_file_hashes": {
+      "src/table_schema.py": "2118bcd23cc433b06546e47da4f071c2c69378abb9a2e40d1ab01b62422fb64f",
+      "src/record_codec.py": "cb12ae155ad953158f11ff0d622cb825aa2affc63331f3f41664fc25646ddf51",
+      "src/shadow_writer.py": "b6b1f638ca0f752fc7e87c7393c002f21429f31e1e70567cf61f7318769345a4",
+      "src/backfill_cursor.py": "f60e7b8737e23d6b04aedd43f249cb5facbca8aadc6c02851ff8c41635441e0e",
+      "src/migration_coordinator.py": "780edfe00e722fbaca05a86f794b1922bc4cd056a6f18fa33b4ea76eaf22e544"
+    },
+    "reference_file_hashes": {
+      "src/table_schema.py": "5651bd1bc4cf8a70876ccfd1131e210326cdccd0ceb0a33a212baec64df6d10e",
+      "src/record_codec.py": "86d1fbe6e1d887ec84c258ce0455e1a1c0a87e1bbb9e656b4c24c8feccbe5405",
+      "src/shadow_writer.py": "5f79cb10d7095a6d9624d6d7077266bbad8dca4f62fefbe42c35d9d807e57fcb",
+      "src/backfill_cursor.py": "2fd47d9cbb9385363d7bf76232e814e5a3942e49ebef795042abb095f721aba2",
+      "src/migration_coordinator.py": "e96755951f5f891f43db409fe55641f80b2a91da97db0af41de6387df19b3524"
+    }
+  }
+}

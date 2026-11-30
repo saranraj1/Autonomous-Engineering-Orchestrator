@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-13",
+  "tier": "Tier 3",
+  "domain_family": "Schema Evolution & Dual-Write Systems",
+  "affected_files_count": 5,
+  "relevant_modules_count": 5,
+  "dependency_graph_characteristics": "Dual-write facade pattern: schema_facade -> dual_writer -> migration_adapter -> (v1_schema, v2_schema)",
+  "cross_boundary_contracts": "Bi-directional V1/V2 schema conversion contracts, dual-write divergence detection, unified query facade",
+  "state_concurrency_requirements": "Dual-write consistency across shadow storage, divergence logging, and transparent cross-version queries",
+  "expected_reasoning_horizon": "Reconciling multi-module schema mapping with dual-store divergence detection and unified client facades",
+  "expected_non_local_failure_modes": "V1->V2 transform without bi-directional V2->V1 breaks dual-writing; patching facade alone leaves data store inconsistent",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows missing last_name in V2 adapter; patching V2 alone fails when dual_writer attempts V2->V1 backward synchronization",
+  "why_not_merely_more_tokens": "Requires synchronized coordination of 5 distinct modules supporting loss-less bi-directional schema evolution"
+}

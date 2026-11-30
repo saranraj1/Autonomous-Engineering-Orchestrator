@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-35",
+  "tier": "Tier 2",
+  "domain_family": "Distributed Systems & Partition Routing",
+  "affected_files_count": 4,
+  "relevant_modules_count": 4,
+  "dependency_graph_characteristics": "Ring topology with vnode token hashing, binary bisect search, and replica deduplication",
+  "cross_boundary_contracts": "SHA-256 vnode token calculation, integer ring wrap-around, distinct replica set guarantees",
+  "state_concurrency_requirements": "Deterministic token ordering, stateful node membership management, migration plan isolation",
+  "expected_reasoning_horizon": "Virtual node dispersion on 32-bit integer ring, clockwise successor search with wrap-around, replica deduplication across collocated vnodes",
+  "expected_non_local_failure_modes": "Fixing vnode hashing without ring wrap-around drops high-hash keys; fixing wrap-around without router physical deduplication assigns multiple replicas to the same physical server",
+  "why_int5_alone_insufficient": "Demands cross-module synchronization across deterministic hashing, sorted ring search, physical node deduplication, and topology rebalancing",
+  "why_not_merely_more_tokens": "Requires rigorous consistent hashing mathematical invariants across 4 coupled modules"
+}

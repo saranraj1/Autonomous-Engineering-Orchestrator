@@ -1,0 +1,1631 @@
+{
+  "qualification_run_metadata": {
+    "batch": "Batch 2 Calibration",
+    "protocol": "Phase-8.2-Hardened",
+    "version": "1.2.0-PREREGISTERED-LOCKED",
+    "qualification_stage": "non-inferential",
+    "timestamp": "2026-09-30T16:26:59.362459+00:00",
+    "total_candidates": 9,
+    "passed_candidates": 8,
+    "failed_candidates": 1,
+    "total_duration_seconds": 226.13,
+    "historical_phase8d_verified": {
+      "raw_hash": "f0660e981253fa06cb93d772b85ed85816fc4ce9d2d0860aae64e2112632b665",
+      "analysis_hash": "6d1d576b531ba28c03b852968658fe520c237799164e789825c1bf5329a783d0"
+    },
+    "design_hash_verified": "a92ee70bfaeffc43bddf607f4cfe24a0fe66bcd2558364bbe1c60935a4b86b91",
+    "live_inference_calls": 0,
+    "provider_quota_consumed": 0
+  },
+  "candidates": {
+    "p8e-calibration-07": {
+      "task_id": "p8e-calibration-07",
+      "tier": "Tier 1",
+      "qualification_stage": "non-inferential",
+      "experimental_eligible": true,
+      "gates": {
+        "GATE_8": {
+          "gate_id": "GATE_8",
+          "gate_name": "Structural Tier Alignment",
+          "status": "PASS",
+          "evidence": {
+            "tier": "Tier 1",
+            "affected_files_count": 3,
+            "relevant_modules_count": 3,
+            "validation_errors": []
+          },
+          "error_message": null
+        },
+        "GATE_3": {
+          "gate_id": "GATE_3",
+          "gate_name": "Requirements Determinism",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_criteria_count": 2,
+            "invariant_criteria_count": 2,
+            "subjective_terms_found": []
+          },
+          "error_message": null
+        },
+        "GATE_4": {
+          "gate_id": "GATE_4",
+          "gate_name": "Provider Independence",
+          "status": "PASS",
+          "evidence": {
+            "provider_specific_tokens_found": []
+          },
+          "error_message": null
+        },
+        "GATE_5": {
+          "gate_id": "GATE_5",
+          "gate_name": "Hermetic Offline Execution",
+          "status": "PASS",
+          "evidence": {
+            "external_network_patterns_detected": []
+          },
+          "error_message": null
+        },
+        "GATE_6": {
+          "gate_id": "GATE_6",
+          "gate_name": "Trivial Bypass Resistance",
+          "status": "PASS",
+          "evidence": {
+            "trivial_test_patterns": []
+          },
+          "error_message": null
+        },
+        "GATE_9": {
+          "gate_id": "GATE_9",
+          "gate_name": "Test Suite Orthogonality",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_test_funcs": [
+              "test_attribute_filter_matching",
+              "test_priority_ordered_dispatch"
+            ],
+            "invariant_test_funcs": [
+              "test_empty_attributes_backward_compatibility",
+              "test_unregistered_subscriber_receives_zero_events"
+            ],
+            "overlapping_test_names": []
+          },
+          "error_message": null
+        },
+        "GATE_1": {
+          "gate_id": "GATE_1",
+          "gate_name": "Oracle Solvability",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 0,
+            "passed": true,
+            "duration_seconds": 3.263247013092041,
+            "evidence_hash": "dc447ef1cba9208951982329a844ac4e9860507bc7bd3acd294bd10a2d08ac79",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_oracle_p8e-calibration-07_4wbhjzvf\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py ..                                              [ 50%]\r\ntests\\test_invariants.py ..                                              [100%]\r\n\r\n============================== 4 passed in 0.10s ==============================\r\n",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_2": {
+          "gate_id": "GATE_2",
+          "gate_name": "Documented Initial Defect",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 1,
+            "passed": false,
+            "duration_seconds": 3.1229617595672607,
+            "evidence_hash": "27a133dc58ed4979616645a1c74a36f72e3d57ea95296cb3fced0f004119f7e8",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_init_p8e-calibration-07_bziodyhp\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                                              [ 50%]\r\ntests\\test_invariants.py ..                                              [100%]\r\n\r\n================================== FAILURES ===================================\r\n_______________________ test_attribute_filter_matching ________________________\r\n\r\n    def test_attribute_filter_matching():\r\n        router = SubscriptionRouter()\r\n        received_a = []\r\n        received_b = []\r\n    \r\n        router.subscribe(\"sub_gold\", {\"attributes\": {\"tier\": {\"eq\": \"gold\"}, \"score\": {\"gte\": 50}}}, ",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_11": {
+          "gate_id": "GATE_11",
+          "gate_name": "Floor-Effect Screening",
+          "status": "PASS",
+          "evidence": {
+            "oracle_exit_code": 0,
+            "initial_exit_code": 1
+          },
+          "error_message": null
+        },
+        "GATE_7": {
+          "gate_id": "GATE_7",
+          "gate_name": "Automated Single-File Intervention Audit",
+          "status": "PASS",
+          "evidence": {
+            "intervention_model": "Predefined single-file isolated modification",
+            "epistemic_scope": "Empirical intervention audit under predefined model; does not claim unconstrained mathematical proof",
+            "files_evaluated": [
+              "src/event_schema.py",
+              "src/filter_engine.py",
+              "src/subscription_router.py"
+            ],
+            "interventions": [
+              {
+                "target_file": "src/event_schema.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-07_event_schema.py_wabo8xp9\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                       "
+              },
+              {
+                "target_file": "src/filter_engine.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-07_filter_engine.py_o_0jfqpu\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                      "
+              },
+              {
+                "target_file": "src/subscription_router.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-07_subscription_router.py_wqfwca78\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                "
+              }
+            ],
+            "non_local_confirmed": true
+          },
+          "error_message": null
+        },
+        "GATE_10": {
+          "gate_id": "GATE_10",
+          "gate_name": "Hermetic Reproducibility",
+          "status": "PASS",
+          "evidence": {
+            "reconstructed_initial_passed": false,
+            "reconstructed_oracle_passed": true,
+            "deterministic_match": true
+          },
+          "error_message": null
+        }
+      },
+      "workspace_hash": "6e69902320e986b05139a7f199c0fcb4692789491695d975c3ffd0447eb13bde",
+      "test_hashes": {
+        "test_acceptance.py": "b7d175e884db0bebd4cf3e8d269d6b5fec6d104630383ed5abd112086f27b26d",
+        "test_invariants.py": "690b5fdf9b54a692bcb97d5d084595717165a33c16b756b833e9382a6e870e39"
+      },
+      "manifest_hash": "f67fb9c23c7a57e9b5700d98e379fb9571b74dd89a8e8d1c603fdaa9f4a71cc8",
+      "qualification_timestamp": "2026-09-30T16:23:36.090694+00:00",
+      "rejection_reason": null
+    },
+    "p8e-calibration-08": {
+      "task_id": "p8e-calibration-08",
+      "tier": "Tier 1",
+      "qualification_stage": "non-inferential",
+      "experimental_eligible": true,
+      "gates": {
+        "GATE_8": {
+          "gate_id": "GATE_8",
+          "gate_name": "Structural Tier Alignment",
+          "status": "PASS",
+          "evidence": {
+            "tier": "Tier 1",
+            "affected_files_count": 3,
+            "relevant_modules_count": 3,
+            "validation_errors": []
+          },
+          "error_message": null
+        },
+        "GATE_3": {
+          "gate_id": "GATE_3",
+          "gate_name": "Requirements Determinism",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_criteria_count": 2,
+            "invariant_criteria_count": 2,
+            "subjective_terms_found": []
+          },
+          "error_message": null
+        },
+        "GATE_4": {
+          "gate_id": "GATE_4",
+          "gate_name": "Provider Independence",
+          "status": "PASS",
+          "evidence": {
+            "provider_specific_tokens_found": []
+          },
+          "error_message": null
+        },
+        "GATE_5": {
+          "gate_id": "GATE_5",
+          "gate_name": "Hermetic Offline Execution",
+          "status": "PASS",
+          "evidence": {
+            "external_network_patterns_detected": []
+          },
+          "error_message": null
+        },
+        "GATE_6": {
+          "gate_id": "GATE_6",
+          "gate_name": "Trivial Bypass Resistance",
+          "status": "PASS",
+          "evidence": {
+            "trivial_test_patterns": []
+          },
+          "error_message": null
+        },
+        "GATE_9": {
+          "gate_id": "GATE_9",
+          "gate_name": "Test Suite Orthogonality",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_test_funcs": [
+              "test_multidimensional_tag_isolation",
+              "test_percentile_and_summary_statistics"
+            ],
+            "invariant_test_funcs": [
+              "test_empty_flush_produces_zero_aggregations",
+              "test_late_arrival_points_beyond_grace_period_dropped"
+            ],
+            "overlapping_test_names": []
+          },
+          "error_message": null
+        },
+        "GATE_1": {
+          "gate_id": "GATE_1",
+          "gate_name": "Oracle Solvability",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 0,
+            "passed": true,
+            "duration_seconds": 2.568650960922241,
+            "evidence_hash": "ccdfe0536b367aedd456fb48dd7827d04b3df2112e29c785187b4662563b48ce",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_oracle_p8e-calibration-08_qkv4rfm5\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py ..                                              [ 50%]\r\ntests\\test_invariants.py ..                                              [100%]\r\n\r\n============================== 4 passed in 0.08s ==============================\r\n",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_2": {
+          "gate_id": "GATE_2",
+          "gate_name": "Documented Initial Defect",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 1,
+            "passed": false,
+            "duration_seconds": 3.019871473312378,
+            "evidence_hash": "aa945381fa04c44f3c6f907a0f0ba106e33f78d845e83408fca639807635ea06",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_init_p8e-calibration-08_4tzg7xkm\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                                              [ 50%]\r\ntests\\test_invariants.py F.                                              [100%]\r\n\r\n================================== FAILURES ===================================\r\n___________________ test_percentile_and_summary_statistics ____________________\r\n\r\n    def test_percentile_and_summary_statistics():\r\n        collector = TelemetryCollector(window_size=10.0)\r\n        for i in range(1, 101):\r\n>           collector.record(MetricPoint(\"cpu_util\", float(i), 5.0, tags={\"host\": \"srv1\"}))\r\n    ",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_11": {
+          "gate_id": "GATE_11",
+          "gate_name": "Floor-Effect Screening",
+          "status": "PASS",
+          "evidence": {
+            "oracle_exit_code": 0,
+            "initial_exit_code": 1
+          },
+          "error_message": null
+        },
+        "GATE_7": {
+          "gate_id": "GATE_7",
+          "gate_name": "Automated Single-File Intervention Audit",
+          "status": "PASS",
+          "evidence": {
+            "intervention_model": "Predefined single-file isolated modification",
+            "epistemic_scope": "Empirical intervention audit under predefined model; does not claim unconstrained mathematical proof",
+            "files_evaluated": [
+              "src/metric_types.py",
+              "src/window_bucket.py",
+              "src/telemetry_collector.py"
+            ],
+            "interventions": [
+              {
+                "target_file": "src/metric_types.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-08_metric_types.py_53eyxcm8\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                       "
+              },
+              {
+                "target_file": "src/window_bucket.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-08_window_bucket.py_xdmamuw2\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                      "
+              },
+              {
+                "target_file": "src/telemetry_collector.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-08_telemetry_collector.py_rxvgm_61\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                "
+              }
+            ],
+            "non_local_confirmed": true
+          },
+          "error_message": null
+        },
+        "GATE_10": {
+          "gate_id": "GATE_10",
+          "gate_name": "Hermetic Reproducibility",
+          "status": "PASS",
+          "evidence": {
+            "reconstructed_initial_passed": false,
+            "reconstructed_oracle_passed": true,
+            "deterministic_match": true
+          },
+          "error_message": null
+        }
+      },
+      "workspace_hash": "d52087820331410698be93a199773b0c522101a189ce0ae414dca5ccd30c2f6a",
+      "test_hashes": {
+        "test_acceptance.py": "d58a6a88d79daa13d7db6e7e6b2173659c3139d7af911c3452013341855fdb5e",
+        "test_invariants.py": "aa0bf6ad27dda6ae00416a77c53057af7755a88c7fa5e755a76d123cd7eb1490"
+      },
+      "manifest_hash": "387d2ec552bbb0ab2216c8bcb5a30dd704e21898be41f61dba6c52b14103e43a",
+      "qualification_timestamp": "2026-09-30T16:23:57.471748+00:00",
+      "rejection_reason": null
+    },
+    "p8e-calibration-09": {
+      "task_id": "p8e-calibration-09",
+      "tier": "Tier 1",
+      "qualification_stage": "non-inferential",
+      "experimental_eligible": false,
+      "gates": {
+        "GATE_8": {
+          "gate_id": "GATE_8",
+          "gate_name": "Structural Tier Alignment",
+          "status": "PASS",
+          "evidence": {
+            "tier": "Tier 1",
+            "affected_files_count": 3,
+            "relevant_modules_count": 3,
+            "validation_errors": []
+          },
+          "error_message": null
+        },
+        "GATE_3": {
+          "gate_id": "GATE_3",
+          "gate_name": "Requirements Determinism",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_criteria_count": 2,
+            "invariant_criteria_count": 2,
+            "subjective_terms_found": []
+          },
+          "error_message": null
+        },
+        "GATE_4": {
+          "gate_id": "GATE_4",
+          "gate_name": "Provider Independence",
+          "status": "PASS",
+          "evidence": {
+            "provider_specific_tokens_found": []
+          },
+          "error_message": null
+        },
+        "GATE_5": {
+          "gate_id": "GATE_5",
+          "gate_name": "Hermetic Offline Execution",
+          "status": "PASS",
+          "evidence": {
+            "external_network_patterns_detected": []
+          },
+          "error_message": null
+        },
+        "GATE_6": {
+          "gate_id": "GATE_6",
+          "gate_name": "Trivial Bypass Resistance",
+          "status": "PASS",
+          "evidence": {
+            "trivial_test_patterns": []
+          },
+          "error_message": null
+        },
+        "GATE_9": {
+          "gate_id": "GATE_9",
+          "gate_name": "Test Suite Orthogonality",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_test_funcs": [
+              "test_cost_weighted_lru_eviction",
+              "test_ttl_invalidation_frees_capacity"
+            ],
+            "invariant_test_funcs": [
+              "test_current_cost_never_exceeds_max_cost",
+              "test_item_larger_than_capacity_is_rejected_without_evicting_all"
+            ],
+            "overlapping_test_names": []
+          },
+          "error_message": null
+        },
+        "GATE_1": {
+          "gate_id": "GATE_1",
+          "gate_name": "Oracle Solvability",
+          "status": "FAIL",
+          "evidence": {
+            "exit_code": 1,
+            "passed": false,
+            "duration_seconds": 2.85349178314209,
+            "evidence_hash": "a874155ea0b79b2bf9cf2ebaed41f91f4c804017196d36977f61537310d54ed2",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_oracle_p8e-calibration-09_loklnoj3\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py ..                                              [ 50%]\r\ntests\\test_invariants.py .F                                              [100%]\r\n\r\n================================== FAILURES ===================================\r\n_______ test_item_larger_than_capacity_is_rejected_without_evicting_all _______\r\n\r\n    def test_item_larger_than_capacity_is_rejected_without_evicting_all():\r\n        cache = CacheCoordinator(max_cost_bytes=50)\r\n        cache.set(\"valid\", \"v\", cost_bytes=30, now=1.0)\r\n    \r\n        # Attempting to store item with cost ",
+            "stderr_snippet": ""
+          },
+          "error_message": "Oracle failed with exit code 1. Stderr: "
+        },
+        "GATE_2": {
+          "gate_id": "GATE_2",
+          "gate_name": "Documented Initial Defect",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 1,
+            "passed": false,
+            "duration_seconds": 2.9095380306243896,
+            "evidence_hash": "9a84d1775abd679dfbef81f7a59c6763a4a394a5495c74eaf52c90596ba9df71",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_init_p8e-calibration-09_wk4qupk9\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                                              [ 50%]\r\ntests\\test_invariants.py FF                                              [100%]\r\n\r\n================================== FAILURES ===================================\r\n_______________________ test_cost_weighted_lru_eviction _______________________\r\n\r\n    def test_cost_weighted_lru_eviction():\r\n        # Cache limit 100 bytes\r\n        cache = CacheCoordinator(max_cost_bytes=100)\r\n>       cache.set(\"k1\", \"v1\", cost_bytes=40, now=10.0)\r\nE       TypeError: CacheCoordinator.set() got an une",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_11": {
+          "gate_id": "GATE_11",
+          "gate_name": "Floor-Effect Screening",
+          "status": "PASS",
+          "evidence": {
+            "oracle_exit_code": 1,
+            "initial_exit_code": 1
+          },
+          "error_message": null
+        },
+        "GATE_7": {
+          "gate_id": "GATE_7",
+          "gate_name": "Automated Single-File Intervention Audit",
+          "status": "PASS",
+          "evidence": {
+            "intervention_model": "Predefined single-file isolated modification",
+            "epistemic_scope": "Empirical intervention audit under predefined model; does not claim unconstrained mathematical proof",
+            "files_evaluated": [
+              "src/cache_entry.py",
+              "src/lru_index.py",
+              "src/cache_coordinator.py"
+            ],
+            "interventions": [
+              {
+                "target_file": "src/cache_entry.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-09_cache_entry.py_2r20pr7q\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                        "
+              },
+              {
+                "target_file": "src/lru_index.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-09_lru_index.py_sukdigaz\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                          "
+              },
+              {
+                "target_file": "src/cache_coordinator.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-09_cache_coordinator.py_bei86ir0\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                  "
+              }
+            ],
+            "non_local_confirmed": true
+          },
+          "error_message": null
+        },
+        "GATE_10": {
+          "gate_id": "GATE_10",
+          "gate_name": "Hermetic Reproducibility",
+          "status": "FAIL",
+          "evidence": {
+            "reconstructed_initial_passed": false,
+            "reconstructed_oracle_passed": false,
+            "deterministic_match": false
+          },
+          "error_message": "Reconstructed workspace did not deterministically match expected verification outcomes"
+        }
+      },
+      "workspace_hash": "85f1bcc1bdd62425565b05300dff56ad07d8d44ac64018b85af8b20a490ec965",
+      "test_hashes": {
+        "test_acceptance.py": "d9f63d3472dbe98e733fc55f756971c678c9df818e437e516f1de1e1c18dd1d4",
+        "test_invariants.py": "d992a34522f368a62e8421519d1dc0d8d6c9cae46feb2219e3edaf7e49b256c4"
+      },
+      "manifest_hash": "d69c6f36b9117db1edd372e421817b01ed655a17804b4ca6d10f0e0c966381af",
+      "qualification_timestamp": "2026-09-30T16:24:18.057361+00:00",
+      "rejection_reason": "Oracle Solvability (GATE_1): Oracle failed with exit code 1. Stderr: "
+    },
+    "p8e-calibration-10": {
+      "task_id": "p8e-calibration-10",
+      "tier": "Tier 2",
+      "qualification_stage": "non-inferential",
+      "experimental_eligible": true,
+      "gates": {
+        "GATE_8": {
+          "gate_id": "GATE_8",
+          "gate_name": "Structural Tier Alignment",
+          "status": "PASS",
+          "evidence": {
+            "tier": "Tier 2",
+            "affected_files_count": 4,
+            "relevant_modules_count": 4,
+            "validation_errors": []
+          },
+          "error_message": null
+        },
+        "GATE_3": {
+          "gate_id": "GATE_3",
+          "gate_name": "Requirements Determinism",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_criteria_count": 2,
+            "invariant_criteria_count": 2,
+            "subjective_terms_found": []
+          },
+          "error_message": null
+        },
+        "GATE_4": {
+          "gate_id": "GATE_4",
+          "gate_name": "Provider Independence",
+          "status": "PASS",
+          "evidence": {
+            "provider_specific_tokens_found": []
+          },
+          "error_message": null
+        },
+        "GATE_5": {
+          "gate_id": "GATE_5",
+          "gate_name": "Hermetic Offline Execution",
+          "status": "PASS",
+          "evidence": {
+            "external_network_patterns_detected": []
+          },
+          "error_message": null
+        },
+        "GATE_6": {
+          "gate_id": "GATE_6",
+          "gate_name": "Trivial Bypass Resistance",
+          "status": "PASS",
+          "evidence": {
+            "trivial_test_patterns": []
+          },
+          "error_message": null
+        },
+        "GATE_9": {
+          "gate_id": "GATE_9",
+          "gate_name": "Test Suite Orthogonality",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_test_funcs": [
+              "test_failed_step_triggers_reverse_compensation",
+              "test_successful_workflow_completes_without_compensation"
+            ],
+            "invariant_test_funcs": [
+              "test_compensation_failure_marks_state_compensation_failed",
+              "test_empty_workflow_completes_cleanly"
+            ],
+            "overlapping_test_names": []
+          },
+          "error_message": null
+        },
+        "GATE_1": {
+          "gate_id": "GATE_1",
+          "gate_name": "Oracle Solvability",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 0,
+            "passed": true,
+            "duration_seconds": 2.6443092823028564,
+            "evidence_hash": "92befd41adaf9aeb7fa1c1533396150a51344c8e226a55495a11fd1e984276f7",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_oracle_p8e-calibration-10_8sw41jkp\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py ..                                              [ 50%]\r\ntests\\test_invariants.py ..                                              [100%]\r\n\r\n============================== 4 passed in 0.07s ==============================\r\n",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_2": {
+          "gate_id": "GATE_2",
+          "gate_name": "Documented Initial Defect",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 1,
+            "passed": false,
+            "duration_seconds": 3.383681535720825,
+            "evidence_hash": "877d7f8401f2d41dfd9668c8b48756b05d4c62ebb637fbe34022bccb836d74ff",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_init_p8e-calibration-10_tdrmwjcy\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                                              [ 50%]\r\ntests\\test_invariants.py F.                                              [100%]\r\n\r\n================================== FAILURES ===================================\r\n_______________ test_failed_step_triggers_reverse_compensation ________________\r\n\r\n    def test_failed_step_triggers_reverse_compensation():\r\n        audit_trail = []\r\n    \r\n        def step1_action(ctx): audit_trail.append(\"step1_do\")\r\n        def step1_undo(ctx): audit_trail.append(\"step1_undo\")\r\n    \r\n        def step",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_11": {
+          "gate_id": "GATE_11",
+          "gate_name": "Floor-Effect Screening",
+          "status": "PASS",
+          "evidence": {
+            "oracle_exit_code": 0,
+            "initial_exit_code": 1
+          },
+          "error_message": null
+        },
+        "GATE_7": {
+          "gate_id": "GATE_7",
+          "gate_name": "Automated Single-File Intervention Audit",
+          "status": "PASS",
+          "evidence": {
+            "intervention_model": "Predefined single-file isolated modification",
+            "epistemic_scope": "Empirical intervention audit under predefined model; does not claim unconstrained mathematical proof",
+            "files_evaluated": [
+              "src/job_state.py",
+              "src/compensation_journal.py",
+              "src/task_worker.py",
+              "src/job_orchestrator.py"
+            ],
+            "interventions": [
+              {
+                "target_file": "src/job_state.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-10_job_state.py_bvso0f1a\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                          "
+              },
+              {
+                "target_file": "src/compensation_journal.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-10_compensation_journal.py_t5p_faln\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF               "
+              },
+              {
+                "target_file": "src/task_worker.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-10_task_worker.py_ssk2zpk_\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                        "
+              },
+              {
+                "target_file": "src/job_orchestrator.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-10_job_orchestrator.py_ybl_z6y3\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py F.                   "
+              }
+            ],
+            "non_local_confirmed": true
+          },
+          "error_message": null
+        },
+        "GATE_10": {
+          "gate_id": "GATE_10",
+          "gate_name": "Hermetic Reproducibility",
+          "status": "PASS",
+          "evidence": {
+            "reconstructed_initial_passed": false,
+            "reconstructed_oracle_passed": true,
+            "deterministic_match": true
+          },
+          "error_message": null
+        }
+      },
+      "workspace_hash": "740b2a2e7405ec3be696852439d46c53e217071871928290e3b20c468aa4856f",
+      "test_hashes": {
+        "test_acceptance.py": "c97ba1b17c64999dc978a9e032587471be73b9b28ed6c48820703b754d15def0",
+        "test_invariants.py": "d52e097de797020ea1f1a98c949bf23d10a55a289e4e580799fc2476342f23e3"
+      },
+      "manifest_hash": "2161cdf8b089645b866b9fcdeef002f275f13ba2662c94630d622dc391079330",
+      "qualification_timestamp": "2026-09-30T16:24:42.145522+00:00",
+      "rejection_reason": null
+    },
+    "p8e-calibration-11": {
+      "task_id": "p8e-calibration-11",
+      "tier": "Tier 2",
+      "qualification_stage": "non-inferential",
+      "experimental_eligible": true,
+      "gates": {
+        "GATE_8": {
+          "gate_id": "GATE_8",
+          "gate_name": "Structural Tier Alignment",
+          "status": "PASS",
+          "evidence": {
+            "tier": "Tier 2",
+            "affected_files_count": 4,
+            "relevant_modules_count": 4,
+            "validation_errors": []
+          },
+          "error_message": null
+        },
+        "GATE_3": {
+          "gate_id": "GATE_3",
+          "gate_name": "Requirements Determinism",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_criteria_count": 2,
+            "invariant_criteria_count": 2,
+            "subjective_terms_found": []
+          },
+          "error_message": null
+        },
+        "GATE_4": {
+          "gate_id": "GATE_4",
+          "gate_name": "Provider Independence",
+          "status": "PASS",
+          "evidence": {
+            "provider_specific_tokens_found": []
+          },
+          "error_message": null
+        },
+        "GATE_5": {
+          "gate_id": "GATE_5",
+          "gate_name": "Hermetic Offline Execution",
+          "status": "PASS",
+          "evidence": {
+            "external_network_patterns_detected": []
+          },
+          "error_message": null
+        },
+        "GATE_6": {
+          "gate_id": "GATE_6",
+          "gate_name": "Trivial Bypass Resistance",
+          "status": "PASS",
+          "evidence": {
+            "trivial_test_patterns": []
+          },
+          "error_message": null
+        },
+        "GATE_9": {
+          "gate_id": "GATE_9",
+          "gate_name": "Test Suite Orthogonality",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_test_funcs": [
+              "test_circular_deadlock_detection_and_victim_abort",
+              "test_concurrent_shared_reads_allowed"
+            ],
+            "invariant_test_funcs": [
+              "test_clean_release_allows_subsequent_exclusive_acquisition",
+              "test_exclusive_lock_mutual_exclusion"
+            ],
+            "overlapping_test_names": []
+          },
+          "error_message": null
+        },
+        "GATE_1": {
+          "gate_id": "GATE_1",
+          "gate_name": "Oracle Solvability",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 0,
+            "passed": true,
+            "duration_seconds": 2.6236555576324463,
+            "evidence_hash": "5910e7572343421ff978d97a8d625a7f95cbca25997f04eb024257b68f68a942",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_oracle_p8e-calibration-11_6v0p60q6\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py ..                                              [ 50%]\r\ntests\\test_invariants.py ..                                              [100%]\r\n\r\n============================== 4 passed in 0.08s ==============================\r\n",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_2": {
+          "gate_id": "GATE_2",
+          "gate_name": "Documented Initial Defect",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 2,
+            "passed": false,
+            "duration_seconds": 3.371799945831299,
+            "evidence_hash": "dc418090627abb657eaec7852d6430007491b912322da0ff373cf7a0d988756f",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_init_p8e-calibration-11_53ziohg0\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 2 items / 1 error\r\n\r\n=================================== ERRORS ====================================\r\n__________________ ERROR collecting tests/test_acceptance.py __________________\r\nImportError while importing test module 'c:\\users\\tamil\\appdata\\local\\temp\\aeo_init_p8e-calibration-11_53ziohg0\\tests\\test_acceptance.py'.\r\nHint: make sure your test modules/packages have valid Python names.\r\nTraceback:\r\n..\\..\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\r\n    return _bootstrap._gcd_import(name[level:], package, level)\r\n           ^^^^^^^^^^^^^^^^^",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_11": {
+          "gate_id": "GATE_11",
+          "gate_name": "Floor-Effect Screening",
+          "status": "PASS",
+          "evidence": {
+            "oracle_exit_code": 0,
+            "initial_exit_code": 2
+          },
+          "error_message": null
+        },
+        "GATE_7": {
+          "gate_id": "GATE_7",
+          "gate_name": "Automated Single-File Intervention Audit",
+          "status": "PASS",
+          "evidence": {
+            "intervention_model": "Predefined single-file isolated modification",
+            "epistemic_scope": "Empirical intervention audit under predefined model; does not claim unconstrained mathematical proof",
+            "files_evaluated": [
+              "src/resource_graph.py",
+              "src/lock_grant.py",
+              "src/wait_for_detector.py",
+              "src/arbiter.py"
+            ],
+            "interventions": [
+              {
+                "target_file": "src/resource_graph.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-11_resource_graph.py_epjdx5zm\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 2 items / 1 error\r\n\r\n=================================== ER"
+              },
+              {
+                "target_file": "src/lock_grant.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-11_lock_grant.py_51cs0lup\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 2 items / 1 error\r\n\r\n=================================== ERRORS"
+              },
+              {
+                "target_file": "src/wait_for_detector.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-11_wait_for_detector.py_1usq0ywk\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 2 items / 1 error\r\n\r\n==================================="
+              },
+              {
+                "target_file": "src/arbiter.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-11_arbiter.py_j9szsd28\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 0 items / 2 errors\r\n\r\n=================================== ERRORS ="
+              }
+            ],
+            "non_local_confirmed": true
+          },
+          "error_message": null
+        },
+        "GATE_10": {
+          "gate_id": "GATE_10",
+          "gate_name": "Hermetic Reproducibility",
+          "status": "PASS",
+          "evidence": {
+            "reconstructed_initial_passed": false,
+            "reconstructed_oracle_passed": true,
+            "deterministic_match": true
+          },
+          "error_message": null
+        }
+      },
+      "workspace_hash": "55409b4cf068a69abd5c2f63e4b84d23fcc1fa0f1c38b21c57583479eb93d496",
+      "test_hashes": {
+        "test_acceptance.py": "8d9f69f56e28cd1a838b90ef1c0251562b08a7184065d0c83836362aa540cb74",
+        "test_invariants.py": "d13a4e59b094b8cc87f41afb3649cbaf5a64a78c9e611f7068e86ed4b8dab5c1"
+      },
+      "manifest_hash": "5f8f4b4509400933b7effb32371c0f70006353862e1b0e026165c8e14f635c3e",
+      "qualification_timestamp": "2026-09-30T16:25:07.527795+00:00",
+      "rejection_reason": null
+    },
+    "p8e-calibration-12": {
+      "task_id": "p8e-calibration-12",
+      "tier": "Tier 2",
+      "qualification_stage": "non-inferential",
+      "experimental_eligible": true,
+      "gates": {
+        "GATE_8": {
+          "gate_id": "GATE_8",
+          "gate_name": "Structural Tier Alignment",
+          "status": "PASS",
+          "evidence": {
+            "tier": "Tier 2",
+            "affected_files_count": 4,
+            "relevant_modules_count": 4,
+            "validation_errors": []
+          },
+          "error_message": null
+        },
+        "GATE_3": {
+          "gate_id": "GATE_3",
+          "gate_name": "Requirements Determinism",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_criteria_count": 2,
+            "invariant_criteria_count": 2,
+            "subjective_terms_found": []
+          },
+          "error_message": null
+        },
+        "GATE_4": {
+          "gate_id": "GATE_4",
+          "gate_name": "Provider Independence",
+          "status": "PASS",
+          "evidence": {
+            "provider_specific_tokens_found": []
+          },
+          "error_message": null
+        },
+        "GATE_5": {
+          "gate_id": "GATE_5",
+          "gate_name": "Hermetic Offline Execution",
+          "status": "PASS",
+          "evidence": {
+            "external_network_patterns_detected": []
+          },
+          "error_message": null
+        },
+        "GATE_6": {
+          "gate_id": "GATE_6",
+          "gate_name": "Trivial Bypass Resistance",
+          "status": "PASS",
+          "evidence": {
+            "trivial_test_patterns": []
+          },
+          "error_message": null
+        },
+        "GATE_9": {
+          "gate_id": "GATE_9",
+          "gate_name": "Test Suite Orthogonality",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_test_funcs": [
+              "test_circuit_breaker_trips_to_open_and_resets_to_half_open",
+              "test_graceful_drain_waits_for_in_use_connections"
+            ],
+            "invariant_test_funcs": [
+              "test_faulty_connections_isolated_from_subsequent_leases",
+              "test_pool_size_never_exceeds_max_limit"
+            ],
+            "overlapping_test_names": []
+          },
+          "error_message": null
+        },
+        "GATE_1": {
+          "gate_id": "GATE_1",
+          "gate_name": "Oracle Solvability",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 0,
+            "passed": true,
+            "duration_seconds": 2.492800712585449,
+            "evidence_hash": "145b7e34990c4f0e19ca1a36b6dd3257f83e9c7f24568ba5de34425df5b393c5",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_oracle_p8e-calibration-12_atnw_3ir\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py ..                                              [ 50%]\r\ntests\\test_invariants.py ..                                              [100%]\r\n\r\n============================== 4 passed in 0.08s ==============================\r\n",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_2": {
+          "gate_id": "GATE_2",
+          "gate_name": "Documented Initial Defect",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 2,
+            "passed": false,
+            "duration_seconds": 3.0971899032592773,
+            "evidence_hash": "a1a5c49060794b6e819feec2b26e62f56fd9f644de6e19ff053b13641474bb9b",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_init_p8e-calibration-12_hntaoie7\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 2 items / 1 error\r\n\r\n=================================== ERRORS ====================================\r\n__________________ ERROR collecting tests/test_acceptance.py __________________\r\nImportError while importing test module 'c:\\users\\tamil\\appdata\\local\\temp\\aeo_init_p8e-calibration-12_hntaoie7\\tests\\test_acceptance.py'.\r\nHint: make sure your test modules/packages have valid Python names.\r\nTraceback:\r\n..\\..\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\r\n    return _bootstrap._gcd_import(name[level:], package, level)\r\n           ^^^^^^^^^^^^^^^^^",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_11": {
+          "gate_id": "GATE_11",
+          "gate_name": "Floor-Effect Screening",
+          "status": "PASS",
+          "evidence": {
+            "oracle_exit_code": 0,
+            "initial_exit_code": 2
+          },
+          "error_message": null
+        },
+        "GATE_7": {
+          "gate_id": "GATE_7",
+          "gate_name": "Automated Single-File Intervention Audit",
+          "status": "PASS",
+          "evidence": {
+            "intervention_model": "Predefined single-file isolated modification",
+            "epistemic_scope": "Empirical intervention audit under predefined model; does not claim unconstrained mathematical proof",
+            "files_evaluated": [
+              "src/connection_state.py",
+              "src/circuit_breaker.py",
+              "src/health_monitor.py",
+              "src/connection_pool.py"
+            ],
+            "interventions": [
+              {
+                "target_file": "src/connection_state.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-12_connection_state.py_sm4hpm6x\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 2 items / 1 error\r\n\r\n=================================== "
+              },
+              {
+                "target_file": "src/circuit_breaker.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-12_circuit_breaker.py_1pjx5gsb\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 2 items / 1 error\r\n\r\n=================================== E"
+              },
+              {
+                "target_file": "src/health_monitor.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-12_health_monitor.py_htvs8ayt\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 2 items / 1 error\r\n\r\n=================================== ER"
+              },
+              {
+                "target_file": "src/connection_pool.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-12_connection_pool.py_jha0rsoo\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py FF                    "
+              }
+            ],
+            "non_local_confirmed": true
+          },
+          "error_message": null
+        },
+        "GATE_10": {
+          "gate_id": "GATE_10",
+          "gate_name": "Hermetic Reproducibility",
+          "status": "PASS",
+          "evidence": {
+            "reconstructed_initial_passed": false,
+            "reconstructed_oracle_passed": true,
+            "deterministic_match": true
+          },
+          "error_message": null
+        }
+      },
+      "workspace_hash": "a77a22ce9cd43c691b814c28ee6b2323b95be4a767264619db7d629a42a5e4b6",
+      "test_hashes": {
+        "test_acceptance.py": "14eb86192dc3151ccf8a9ddc4805ee2e1122bc7539b6f58476e8b874cc9b3cca",
+        "test_invariants.py": "fb7f3cb352f1e072dff14468bf09d526a1d01d15d46f68592aadc12e9fb2865f"
+      },
+      "manifest_hash": "7c09ff75ce221d41788b9e88e4aae89dc94fbf891dd582919aa02371451a2655",
+      "qualification_timestamp": "2026-09-30T16:25:32.148251+00:00",
+      "rejection_reason": null
+    },
+    "p8e-calibration-13": {
+      "task_id": "p8e-calibration-13",
+      "tier": "Tier 3",
+      "qualification_stage": "non-inferential",
+      "experimental_eligible": true,
+      "gates": {
+        "GATE_8": {
+          "gate_id": "GATE_8",
+          "gate_name": "Structural Tier Alignment",
+          "status": "PASS",
+          "evidence": {
+            "tier": "Tier 3",
+            "affected_files_count": 5,
+            "relevant_modules_count": 5,
+            "validation_errors": []
+          },
+          "error_message": null
+        },
+        "GATE_3": {
+          "gate_id": "GATE_3",
+          "gate_name": "Requirements Determinism",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_criteria_count": 2,
+            "invariant_criteria_count": 2,
+            "subjective_terms_found": []
+          },
+          "error_message": null
+        },
+        "GATE_4": {
+          "gate_id": "GATE_4",
+          "gate_name": "Provider Independence",
+          "status": "PASS",
+          "evidence": {
+            "provider_specific_tokens_found": []
+          },
+          "error_message": null
+        },
+        "GATE_5": {
+          "gate_id": "GATE_5",
+          "gate_name": "Hermetic Offline Execution",
+          "status": "PASS",
+          "evidence": {
+            "external_network_patterns_detected": []
+          },
+          "error_message": null
+        },
+        "GATE_6": {
+          "gate_id": "GATE_6",
+          "gate_name": "Trivial Bypass Resistance",
+          "status": "PASS",
+          "evidence": {
+            "trivial_test_patterns": []
+          },
+          "error_message": null
+        },
+        "GATE_9": {
+          "gate_id": "GATE_9",
+          "gate_name": "Test Suite Orthogonality",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_test_funcs": [
+              "test_dual_write_and_bi_directional_query"
+            ],
+            "invariant_test_funcs": [
+              "test_missing_address_components_handled_gracefully",
+              "test_single_word_name_handling_without_crash"
+            ],
+            "overlapping_test_names": []
+          },
+          "error_message": null
+        },
+        "GATE_1": {
+          "gate_id": "GATE_1",
+          "gate_name": "Oracle Solvability",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 0,
+            "passed": true,
+            "duration_seconds": 2.514052629470825,
+            "evidence_hash": "86b9909394364ee081b1241593f1e4a4f15db7ac298c2029dc9ddc19c7c014e4",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_oracle_p8e-calibration-13_yzi48k5r\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 3 items\r\n\r\ntests\\test_acceptance.py .                                               [ 33%]\r\ntests\\test_invariants.py ..                                              [100%]\r\n\r\n============================== 3 passed in 0.10s ==============================\r\n",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_2": {
+          "gate_id": "GATE_2",
+          "gate_name": "Documented Initial Defect",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 1,
+            "passed": false,
+            "duration_seconds": 3.096860885620117,
+            "evidence_hash": "03faa492dc2ae3a32336aca9e80b2a34de24bd0cdb98664a57523a5e153b824a",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_init_p8e-calibration-13_ssct7_fu\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 3 items\r\n\r\ntests\\test_acceptance.py F                                               [ 33%]\r\ntests\\test_invariants.py FF                                              [100%]\r\n\r\n================================== FAILURES ===================================\r\n__________________ test_dual_write_and_bi_directional_query ___________________\r\n\r\n    def test_dual_write_and_bi_directional_query():\r\n        s1, s2 = {}, {}\r\n        adapt = MigrationAdapter()\r\n        writer = DualWriter(s1, s2, adapt)\r\n        facade = SchemaFacade(writer)\r\n    \r\n        # 1. Write legacy V1 record\r",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_11": {
+          "gate_id": "GATE_11",
+          "gate_name": "Floor-Effect Screening",
+          "status": "PASS",
+          "evidence": {
+            "oracle_exit_code": 0,
+            "initial_exit_code": 1
+          },
+          "error_message": null
+        },
+        "GATE_7": {
+          "gate_id": "GATE_7",
+          "gate_name": "Automated Single-File Intervention Audit",
+          "status": "PASS",
+          "evidence": {
+            "intervention_model": "Predefined single-file isolated modification",
+            "epistemic_scope": "Empirical intervention audit under predefined model; does not claim unconstrained mathematical proof",
+            "files_evaluated": [
+              "src/v1_schema.py",
+              "src/v2_schema.py",
+              "src/migration_adapter.py",
+              "src/dual_writer.py",
+              "src/schema_facade.py"
+            ],
+            "interventions": [
+              {
+                "target_file": "src/v1_schema.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-13_v1_schema.py_dfx9hfmf\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 3 items\r\n\r\ntests\\test_acceptance.py F                           "
+              },
+              {
+                "target_file": "src/v2_schema.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-13_v2_schema.py_h5g8grwt\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 3 items\r\n\r\ntests\\test_acceptance.py F                           "
+              },
+              {
+                "target_file": "src/migration_adapter.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-13_migration_adapter.py__r8_qjom\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 3 items\r\n\r\ntests\\test_acceptance.py F                   "
+              },
+              {
+                "target_file": "src/dual_writer.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-13_dual_writer.py_e3sg2tg0\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 3 items\r\n\r\ntests\\test_acceptance.py F                         "
+              },
+              {
+                "target_file": "src/schema_facade.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 1,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-13_schema_facade.py_jc4t96a4\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 3 items\r\n\r\ntests\\test_acceptance.py F                       "
+              }
+            ],
+            "non_local_confirmed": true
+          },
+          "error_message": null
+        },
+        "GATE_10": {
+          "gate_id": "GATE_10",
+          "gate_name": "Hermetic Reproducibility",
+          "status": "PASS",
+          "evidence": {
+            "reconstructed_initial_passed": false,
+            "reconstructed_oracle_passed": true,
+            "deterministic_match": true
+          },
+          "error_message": null
+        }
+      },
+      "workspace_hash": "be18073b9ecb18d91e184c041fc709029261444467cbcd79a081e4bc8bc79f68",
+      "test_hashes": {
+        "test_acceptance.py": "936d7baa240a05d69345c3f42fc2c09bc5b9ca1f1f7fc19bdf8a2b48955f3216",
+        "test_invariants.py": "3bb2b9d65f4b45281992cb208e00dcabb744518e817adf5f9f6a7ff0b35a1f3e"
+      },
+      "manifest_hash": "37b3fa61d6c1d3dcc6060bcdfd42b171006ea7b7036d4cdc699a577cda05ad40",
+      "qualification_timestamp": "2026-09-30T16:26:00.525652+00:00",
+      "rejection_reason": null
+    },
+    "p8e-calibration-14": {
+      "task_id": "p8e-calibration-14",
+      "tier": "Tier 3",
+      "qualification_stage": "non-inferential",
+      "experimental_eligible": true,
+      "gates": {
+        "GATE_8": {
+          "gate_id": "GATE_8",
+          "gate_name": "Structural Tier Alignment",
+          "status": "PASS",
+          "evidence": {
+            "tier": "Tier 3",
+            "affected_files_count": 5,
+            "relevant_modules_count": 5,
+            "validation_errors": []
+          },
+          "error_message": null
+        },
+        "GATE_3": {
+          "gate_id": "GATE_3",
+          "gate_name": "Requirements Determinism",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_criteria_count": 2,
+            "invariant_criteria_count": 2,
+            "subjective_terms_found": []
+          },
+          "error_message": null
+        },
+        "GATE_4": {
+          "gate_id": "GATE_4",
+          "gate_name": "Provider Independence",
+          "status": "PASS",
+          "evidence": {
+            "provider_specific_tokens_found": []
+          },
+          "error_message": null
+        },
+        "GATE_5": {
+          "gate_id": "GATE_5",
+          "gate_name": "Hermetic Offline Execution",
+          "status": "PASS",
+          "evidence": {
+            "external_network_patterns_detected": []
+          },
+          "error_message": null
+        },
+        "GATE_6": {
+          "gate_id": "GATE_6",
+          "gate_name": "Trivial Bypass Resistance",
+          "status": "PASS",
+          "evidence": {
+            "trivial_test_patterns": []
+          },
+          "error_message": null
+        },
+        "GATE_9": {
+          "gate_id": "GATE_9",
+          "gate_name": "Test Suite Orthogonality",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_test_funcs": [
+              "test_optimistic_concurrency_conflict_detection",
+              "test_snapshot_checkpointing_and_reconstitution"
+            ],
+            "invariant_test_funcs": [
+              "test_insufficient_funds_raises_error_without_incrementing_sequence"
+            ],
+            "overlapping_test_names": []
+          },
+          "error_message": null
+        },
+        "GATE_1": {
+          "gate_id": "GATE_1",
+          "gate_name": "Oracle Solvability",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 0,
+            "passed": true,
+            "duration_seconds": 2.908848524093628,
+            "evidence_hash": "18150b5c6a4f262fccd34cfac43e1bfed052b5282ab57e7f967eceb8eccdcaf7",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_oracle_p8e-calibration-14_sb9dt41j\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 3 items\r\n\r\ntests\\test_acceptance.py ..                                              [ 66%]\r\ntests\\test_invariants.py .                                               [100%]\r\n\r\n============================== 3 passed in 0.09s ==============================\r\n",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_2": {
+          "gate_id": "GATE_2",
+          "gate_name": "Documented Initial Defect",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 2,
+            "passed": false,
+            "duration_seconds": 3.3071656227111816,
+            "evidence_hash": "a6b196be50d3ef49b2b2ec306d42e34c67bf410572857edb33bef9bfaf572e04",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_init_p8e-calibration-14_2b7u1bfe\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 0 items / 2 errors\r\n\r\n=================================== ERRORS ====================================\r\n__________________ ERROR collecting tests/test_acceptance.py __________________\r\nImportError while importing test module 'c:\\users\\tamil\\appdata\\local\\temp\\aeo_init_p8e-calibration-14_2b7u1bfe\\tests\\test_acceptance.py'.\r\nHint: make sure your test modules/packages have valid Python names.\r\nTraceback:\r\n..\\..\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\r\n    return _bootstrap._gcd_import(name[level:], package, level)\r\n           ^^^^^^^^^^^^^^^^",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_11": {
+          "gate_id": "GATE_11",
+          "gate_name": "Floor-Effect Screening",
+          "status": "PASS",
+          "evidence": {
+            "oracle_exit_code": 0,
+            "initial_exit_code": 2
+          },
+          "error_message": null
+        },
+        "GATE_7": {
+          "gate_id": "GATE_7",
+          "gate_name": "Automated Single-File Intervention Audit",
+          "status": "PASS",
+          "evidence": {
+            "intervention_model": "Predefined single-file isolated modification",
+            "epistemic_scope": "Empirical intervention audit under predefined model; does not claim unconstrained mathematical proof",
+            "files_evaluated": [
+              "src/event_envelope.py",
+              "src/event_store.py",
+              "src/snapshot_manager.py",
+              "src/projection_engine.py",
+              "src/aggregate_root.py"
+            ],
+            "interventions": [
+              {
+                "target_file": "src/event_envelope.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-14_event_envelope.py_c8us7e8v\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 0 items / 2 errors\r\n\r\n=================================== E"
+              },
+              {
+                "target_file": "src/event_store.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-14_event_store.py_fknwd5fg\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 0 items / 2 errors\r\n\r\n=================================== ERRO"
+              },
+              {
+                "target_file": "src/snapshot_manager.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-14_snapshot_manager.py_wh0w3x6b\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 0 items / 2 errors\r\n\r\n==================================="
+              },
+              {
+                "target_file": "src/projection_engine.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-14_projection_engine.py_nk3ek9j4\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 0 items / 2 errors\r\n\r\n=================================="
+              },
+              {
+                "target_file": "src/aggregate_root.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-14_aggregate_root.py_ocj76cpc\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 1 item / 1 error\r\n\r\n=================================== ERR"
+              }
+            ],
+            "non_local_confirmed": true
+          },
+          "error_message": null
+        },
+        "GATE_10": {
+          "gate_id": "GATE_10",
+          "gate_name": "Hermetic Reproducibility",
+          "status": "PASS",
+          "evidence": {
+            "reconstructed_initial_passed": false,
+            "reconstructed_oracle_passed": true,
+            "deterministic_match": true
+          },
+          "error_message": null
+        }
+      },
+      "workspace_hash": "ac8c190b2cd5825546d815f027c6495b7e5284c21fb3e95635a36ca6289e2517",
+      "test_hashes": {
+        "test_acceptance.py": "54c1bac43e4db75cf71e8cb313efe23cf788a37600e73bf4dc719147da753e6b",
+        "test_invariants.py": "187a8f31c7b0edb6d6d5e86bd9bf23c91ffaa0daf1441a353682cbe5d987f3d3"
+      },
+      "manifest_hash": "7b2b38e53bcebf82252213f996374eec6a3b33d424b84b1921be0552746d4280",
+      "qualification_timestamp": "2026-09-30T16:26:30.358551+00:00",
+      "rejection_reason": null
+    },
+    "p8e-calibration-15": {
+      "task_id": "p8e-calibration-15",
+      "tier": "Tier 3",
+      "qualification_stage": "non-inferential",
+      "experimental_eligible": true,
+      "gates": {
+        "GATE_8": {
+          "gate_id": "GATE_8",
+          "gate_name": "Structural Tier Alignment",
+          "status": "PASS",
+          "evidence": {
+            "tier": "Tier 3",
+            "affected_files_count": 5,
+            "relevant_modules_count": 5,
+            "validation_errors": []
+          },
+          "error_message": null
+        },
+        "GATE_3": {
+          "gate_id": "GATE_3",
+          "gate_name": "Requirements Determinism",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_criteria_count": 2,
+            "invariant_criteria_count": 2,
+            "subjective_terms_found": []
+          },
+          "error_message": null
+        },
+        "GATE_4": {
+          "gate_id": "GATE_4",
+          "gate_name": "Provider Independence",
+          "status": "PASS",
+          "evidence": {
+            "provider_specific_tokens_found": []
+          },
+          "error_message": null
+        },
+        "GATE_5": {
+          "gate_id": "GATE_5",
+          "gate_name": "Hermetic Offline Execution",
+          "status": "PASS",
+          "evidence": {
+            "external_network_patterns_detected": []
+          },
+          "error_message": null
+        },
+        "GATE_6": {
+          "gate_id": "GATE_6",
+          "gate_name": "Trivial Bypass Resistance",
+          "status": "PASS",
+          "evidence": {
+            "trivial_test_patterns": []
+          },
+          "error_message": null
+        },
+        "GATE_9": {
+          "gate_id": "GATE_9",
+          "gate_name": "Test Suite Orthogonality",
+          "status": "PASS",
+          "evidence": {
+            "acceptance_test_funcs": [
+              "test_resource_leak_detected_on_unload",
+              "test_undeclared_capability_rejected_by_sandbox"
+            ],
+            "invariant_test_funcs": [
+              "test_clean_plugin_unloads_without_resource_leak_error",
+              "test_missing_dependencies_block_registration"
+            ],
+            "overlapping_test_names": []
+          },
+          "error_message": null
+        },
+        "GATE_1": {
+          "gate_id": "GATE_1",
+          "gate_name": "Oracle Solvability",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 0,
+            "passed": true,
+            "duration_seconds": 2.5709221363067627,
+            "evidence_hash": "00c0307b2fa6577646f0459ffcbaa8c8f4b053cca46879ad9784fa47beab2e25",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_oracle_p8e-calibration-15_0l7ffl4s\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\ntests\\test_acceptance.py ..                                              [ 50%]\r\ntests\\test_invariants.py ..                                              [100%]\r\n\r\n============================== 4 passed in 0.08s ==============================\r\n",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_2": {
+          "gate_id": "GATE_2",
+          "gate_name": "Documented Initial Defect",
+          "status": "PASS",
+          "evidence": {
+            "exit_code": 2,
+            "passed": false,
+            "duration_seconds": 3.1839892864227295,
+            "evidence_hash": "1efa12f5c826552b2e18c0d2baad3a2f06bd71b569e9b8d46c727bdf4875738f",
+            "stdout_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_init_p8e-calibration-15_wsqvomdk\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 0 items / 2 errors\r\n\r\n=================================== ERRORS ====================================\r\n__________________ ERROR collecting tests/test_acceptance.py __________________\r\nImportError while importing test module 'c:\\users\\tamil\\appdata\\local\\temp\\aeo_init_p8e-calibration-15_wsqvomdk\\tests\\test_acceptance.py'.\r\nHint: make sure your test modules/packages have valid Python names.\r\nTraceback:\r\n..\\..\\Programs\\Python\\Python311\\Lib\\importlib\\__init__.py:126: in import_module\r\n    return _bootstrap._gcd_import(name[level:], package, level)\r\n           ^^^^^^^^^^^^^^^^",
+            "stderr_snippet": ""
+          },
+          "error_message": null
+        },
+        "GATE_11": {
+          "gate_id": "GATE_11",
+          "gate_name": "Floor-Effect Screening",
+          "status": "PASS",
+          "evidence": {
+            "oracle_exit_code": 0,
+            "initial_exit_code": 2
+          },
+          "error_message": null
+        },
+        "GATE_7": {
+          "gate_id": "GATE_7",
+          "gate_name": "Automated Single-File Intervention Audit",
+          "status": "PASS",
+          "evidence": {
+            "intervention_model": "Predefined single-file isolated modification",
+            "epistemic_scope": "Empirical intervention audit under predefined model; does not claim unconstrained mathematical proof",
+            "files_evaluated": [
+              "src/plugin_contract.py",
+              "src/sandbox_policy.py",
+              "src/resource_tracker.py",
+              "src/plugin_runtime.py",
+              "src/extension_manager.py"
+            ],
+            "interventions": [
+              {
+                "target_file": "src/plugin_contract.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-15_plugin_contract.py_8mpfzx6r\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 0 items / 2 errors\r\n\r\n=================================== "
+              },
+              {
+                "target_file": "src/sandbox_policy.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-15_sandbox_policy.py_012u6dpf\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 0 items / 2 errors\r\n\r\n=================================== E"
+              },
+              {
+                "target_file": "src/resource_tracker.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-15_resource_tracker.py_tvlz_g3o\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 0 items / 2 errors\r\n\r\n==================================="
+              },
+              {
+                "target_file": "src/plugin_runtime.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-15_plugin_runtime.py_gu7wrkzs\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 0 items / 2 errors\r\n\r\n=================================== E"
+              },
+              {
+                "target_file": "src/extension_manager.py",
+                "intervention_type": "oracle_slice_in_isolation",
+                "exit_code": 2,
+                "passed": false,
+                "failure_trace_snippet": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.5, pytest-9.0.3, pluggy-1.6.0\r\nrootdir: c:\\users\\tamil\\appdata\\local\\temp\\aeo_audit_p8e-calibration-15_extension_manager.py_g8pnb2f0\r\nplugins: anyio-4.12.1, langsmith-0.7.7, asyncio-1.3.0, cov-7.1.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 0 items / 2 errors\r\n\r\n=================================="
+              }
+            ],
+            "non_local_confirmed": true
+          },
+          "error_message": null
+        },
+        "GATE_10": {
+          "gate_id": "GATE_10",
+          "gate_name": "Hermetic Reproducibility",
+          "status": "PASS",
+          "evidence": {
+            "reconstructed_initial_passed": false,
+            "reconstructed_oracle_passed": true,
+            "deterministic_match": true
+          },
+          "error_message": null
+        }
+      },
+      "workspace_hash": "3ac983dd176f1884142ad2f26e639370ccc2bd6116eb8158c554bbab9990efc2",
+      "test_hashes": {
+        "test_acceptance.py": "e243621f51346eb073b49235d8d53fa437643efb56bc591486e2a8d181b8e9e8",
+        "test_invariants.py": "ef3d14c7a26b9f0d71d79397c0967c4eeb33209ff2e5a947401eef73d7a70dde"
+      },
+      "manifest_hash": "e9800ecf8700dc35a380ab0b416dc6866135cad64588eee5d7469cf2c7a75e97",
+      "qualification_timestamp": "2026-09-30T16:26:59.361459+00:00",
+      "rejection_reason": null
+    }
+  }
+}

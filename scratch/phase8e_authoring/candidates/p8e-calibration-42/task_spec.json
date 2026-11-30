@@ -1,0 +1,55 @@
+{
+  "task_id": "p8e-calibration-42",
+  "title": "Distributed Read-Repair Cache Mesh with Version Vectors & Quorum Invalidation",
+  "tier": "Tier 3",
+  "domain_family": "Distributed Storage & Mesh Coordination",
+  "description": "Implement a distributed read-repair cache mesh with version vector dominance tracking and quorum evaluations across 5 files.",
+  "acceptance_criteria": [
+    "CacheMesh coordinates quorum writes and reads across peer storage nodes without dropping updates.",
+    "Read-repair automatically detects stale peer nodes during quorum reads and synchronizes freshest values.",
+    "Deletes record tombstones that propagate across quorum evaluations and mask deleted items."
+  ],
+  "invariant_criteria": [
+    "VersionVector dominates method strictly follows partial order vector clock rules.",
+    "QuorumEvaluator raises QuorumUnavailableError when read responses fall below read quorum threshold.",
+    "QuorumEvaluator raises QuorumUnavailableError when write acknowledgments fall below write quorum threshold."
+  ],
+  "initial_file_hashes": {
+    "src/cache_mesh/cache_mesh.py": "53ad47c716401a0cb4e143a7988ae5e87d9e6ebff2d241f8a7d350ef61369aa0",
+    "src/cache_mesh/mesh_node.py": "d1a0f57dc25e189567cadfa9f68e12d2cb3673a787490eddd9f305588db7afb0",
+    "src/cache_mesh/quorum_evaluator.py": "8ab30ac2777d5dfece95085625eb2f016b4f3d668782616fe60b653e79e997ff",
+    "src/cache_mesh/version_tracker.py": "b08889884337a263a1c9d985f298aa41eed8d3c03a3666259b57f44a762bc0f7",
+    "src/cache_mesh/repair_worker.py": "faea0be530bb8910cd3d07591934d4b69554d304999b24ce7839871bd5addfd6"
+  },
+  "reference_file_hashes": {
+    "src/cache_mesh/cache_mesh.py": "db6c34df9b607fcf8e0b98faa28ee6fbfb5e25edeb6a36e60b8975dc8ed094c1",
+    "src/cache_mesh/mesh_node.py": "f9fadc111f5ee1a54677323f5626b2f414c78470feac234d23e237eb31bc0179",
+    "src/cache_mesh/quorum_evaluator.py": "a1bdfdb1824439f7c617e9da6648833c882c909135205cbad69232d17ddf20da",
+    "src/cache_mesh/version_tracker.py": "fd2c096824968a5b25fc9427364efcf13c9c8441617bef644a779fb2986fca57",
+    "src/cache_mesh/repair_worker.py": "19ee86c5b905fa7b331e4ee9f1a11c2276a2809f59463e32e9399e91fecdf91c"
+  },
+  "test_acceptance_hash": "407ec727b80e0ced2ccc7d9eeb83cdccc26d7349d7cef6886ce6d9c1362b0745",
+  "test_invariants_hash": "7f240cec5299f993c64c0de7b45594378dd4831a852fb45fed0546e94c0977bb",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/cache_mesh/cache_mesh.py",
+    "src/cache_mesh/mesh_node.py",
+    "src/cache_mesh/quorum_evaluator.py",
+    "src/cache_mesh/version_tracker.py",
+    "src/cache_mesh/repair_worker.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-42",
+    "tier": "Tier 3",
+    "domain_family": "Distributed Storage & Mesh Coordination",
+    "affected_files_count": 5,
+    "relevant_modules_count": 5,
+    "dependency_graph_characteristics": "Mesh coordinator architecture connecting node storage peers, quorum evaluator, version vector partial order math, and background repair queue.",
+    "cross_boundary_contracts": "Coordinates read/write quorum thresholds, partial order version vector comparisons, and asynchronous storage peer update synchronization.",
+    "state_concurrency_requirements": "Peer nodes handle concurrent read responses with version vector dominance tracking and read-repair synchronization across storage partitions.",
+    "expected_reasoning_horizon": "Requires multi-file understanding of distributed quorum reads and writes, vector clocks, and eventual consistency repair mechanics.",
+    "expected_non_local_failure_modes": "Failure in version tracking causes stale value reads; failure in repair worker leaves partition nodes desynchronized indefinitely.",
+    "why_int5_alone_insufficient": "Single-file edits fail because quorum consensus requires simultaneous coordination across evaluator, version algebra, and mesh dispatcher.",
+    "why_not_merely_more_tokens": "Complexity arises from distributed quorum math, version vector dominance logic, and repair synchronization rather than code volume."
+  }
+}

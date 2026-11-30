@@ -1,0 +1,80 @@
+{
+  "p8e-candidate-01": {
+    "task_id": "p8e-candidate-01",
+    "tier": "Tier 1",
+    "domain_family": "API Evolution & Serialization",
+    "workspace_hash": "8b62461d121a9cb79bab23ad00f137f836364a959d222048b690926f308ab671",
+    "manifest_hash": "1574ad0d2617db99173e9282f74fb0395feca7de19256d3932523b9995d716a8",
+    "test_hashes": {
+      "test_acceptance.py": "5c06ff6ecaecdb2788345d68d9996c27678fbaa7107ac91ad6d4883b211cc098",
+      "test_invariants.py": "49a4fe67e1a5fd6404ced29bb860b5d887c18c53189d89bcd27d2342b1e8e0e4"
+    },
+    "experimental_eligible": true,
+    "qualification_timestamp": "2026-09-30T15:12:14.269253+00:00"
+  },
+  "p8e-candidate-02": {
+    "task_id": "p8e-candidate-02",
+    "tier": "Tier 1",
+    "domain_family": "Configuration Systems",
+    "workspace_hash": "85a33d01ba51ff2fc9d835e0e2ec1fd63d8055573c64c7e87b490ad08c07fcfe",
+    "manifest_hash": "f51bb12558259043b002850b9bfd3da5c7b917b49ff2fba7c482523a640389fc",
+    "test_hashes": {
+      "test_acceptance.py": "fd3b597629d88249fa3be537269abe2233f132ef8550681d0c6c724f841a7ffb",
+      "test_invariants.py": "027f0f7eccd5956ebdaaa9804d6562d985c5c1d9f8b4c62a5063f15a8b86ce64"
+    },
+    "experimental_eligible": true,
+    "qualification_timestamp": "2026-09-30T15:12:36.372956+00:00"
+  },
+  "p8e-candidate-03": {
+    "task_id": "p8e-candidate-03",
+    "tier": "Tier 2",
+    "domain_family": "Distributed Transactions",
+    "workspace_hash": "ebee7a870766cbe9e37109e3d68683eb87b753d642095bde8a0305d2a504e8f1",
+    "manifest_hash": "db26fbf168713a9bd9e36a28dbf39629f5d3296d8a27715acaff755e41997a0f",
+    "test_hashes": {
+      "test_acceptance.py": "2b2f7e5a3414bfc127f8deae1fba1827482fb0cbad3e3e165a3ea5e1b0b442ba",
+      "test_invariants.py": "4bf09a61a25994cadc8582c3f007d37636b7ec4cd161b0ac2ed19ed8ee6aeae1"
+    },
+    "experimental_eligible": true,
+    "qualification_timestamp": "2026-09-30T15:12:58.021470+00:00"
+  },
+  "p8e-candidate-04": {
+    "task_id": "p8e-candidate-04",
+    "tier": "Tier 2",
+    "domain_family": "State-Machine Correctness",
+    "workspace_hash": "82596d26577dd78a772f5729bc0a62ca4929b47672f99add3fe7f9049e73b288",
+    "manifest_hash": "d4244a2be9d6eb0b919aa04d24a23e1a1df14d348b9d9b68d71818fc8037ea50",
+    "test_hashes": {
+      "test_acceptance.py": "d906ac8b6e2032716c5466447f756871c68afd036ff6ccd96ed4da07e28258cf",
+      "test_invariants.py": "3993eba885b622dd6d5fff4be3e23a4a4cb2929363072d96598ebf4e7fc15925"
+    },
+    "experimental_eligible": false,
+    "qualification_timestamp": "2026-09-30T15:13:20.622890+00:00"
+  },
+  "p8e-candidate-05": {
+    "task_id": "p8e-candidate-05",
+    "tier": "Tier 3",
+    "domain_family": "Plugin Architectures & Hook Registries",
+    "workspace_hash": "aa63f8d7793bec01fc41e8ad88f7d925d1608d4489bd19b863b110161f5fbab3",
+    "manifest_hash": "bc7fd7d7272d50adc9cf36135c78ee3587944560c6efbb773fc1da4fb1b996d1",
+    "test_hashes": {
+      "test_acceptance.py": "31b1eb79317241d3bb9524b2d4d1e785d0174a9bf62e829111daa69e7bc2add6",
+      "test_invariants.py": "887729c553b2cc4c205b1af92f0a5ac9feaa89e56ee089079301be0c6e9416e7"
+    },
+    "experimental_eligible": true,
+    "qualification_timestamp": "2026-09-30T15:13:46.685005+00:00"
+  },
+  "p8e-candidate-06": {
+    "task_id": "p8e-candidate-06",
+    "tier": "Tier 3",
+    "domain_family": "Data Pipelines & Schema Evolution",
+    "workspace_hash": "0596c5a525aebd3112c36a1a07cab7651ea63842a1a599cc77e575f7b2bf41d9",
+    "manifest_hash": "cb75a31d56fac7170ea58b61287ef23ecd9ddfe80bb7b676eca7910ffcc5d3d3",
+    "test_hashes": {
+      "test_acceptance.py": "785ddf0d2ce4143fd7feddf259935e0bfe576edd5fe90a13636497a4c253ae84",
+      "test_invariants.py": "413f2647beec6dc7eb33a5b2b97f6744f1b835d2a5cb778ed4d0ef02e3e74cb9"
+    },
+    "experimental_eligible": true,
+    "qualification_timestamp": "2026-09-30T15:14:14.585244+00:00"
+  }
+}

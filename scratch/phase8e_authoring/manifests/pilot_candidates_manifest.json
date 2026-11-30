@@ -1,0 +1,293 @@
+[
+  {
+    "task_id": "p8e-candidate-01",
+    "title": "Async RPC Typed Message Dispatcher Protocol Evolution",
+    "tier": "Tier 1",
+    "domain_family": "API Evolution & Serialization",
+    "description": "Migrate RPC client and dispatcher to typed MessageEnvelope protocol with message correlation and checksum integrity.",
+    "acceptance_criteria": [
+      "RPCClient.call must encode typed MessageEnvelope and decode typed reply",
+      "Dispatcher.dispatch_raw must handle MessageEnvelope and return MessageEnvelope"
+    ],
+    "invariant_criteria": [
+      "Corrupt envelopes must be rejected with ValueError during decoding",
+      "Response envelopes must preserve the request message_id exactly"
+    ],
+    "initial_file_hashes": {
+      "src/codec.py": "95ca42dacc13ca72b11272c514aaed4040f1603d2b86a27f7a748f90c85e861a",
+      "src/dispatcher.py": "e0ee0a7eda473d2f87b4ba9974e358069ead9cd17063e3abce93c8f4e0110dde",
+      "src/client.py": "c5e52bc82741cbf4dafd4d42901f1710ce96a614254107ca84cd4b1499a8c5c2"
+    },
+    "reference_file_hashes": {
+      "src/codec.py": "95ca42dacc13ca72b11272c514aaed4040f1603d2b86a27f7a748f90c85e861a",
+      "src/dispatcher.py": "839f34b99c00e55f38e2bca3cf7d04b536132f528aac194f64cc81ff3f076300",
+      "src/client.py": "6f1a828db104021f7cf1bf4a2b4350b69e72f5b9a1335bcf43123ef833c2ad13"
+    },
+    "test_acceptance_hash": "5c06ff6ecaecdb2788345d68d9996c27678fbaa7107ac91ad6d4883b211cc098",
+    "test_invariants_hash": "49a4fe67e1a5fd6404ced29bb860b5d887c18c53189d89bcd27d2342b1e8e0e4",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/dispatcher.py",
+      "src/client.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-candidate-01",
+      "tier": "Tier 1",
+      "domain_family": "API Evolution & Serialization",
+      "affected_files_count": 3,
+      "relevant_modules_count": 3,
+      "dependency_graph_characteristics": "Hierarchical pipeline with shared protocol codec: client -> dispatcher -> codec",
+      "cross_boundary_contracts": "MessageEnvelope dataclass with checksum, dispatch_raw method signature, RPC response envelope",
+      "state_concurrency_requirements": "Synchronous request-response with header checksum verification and message correlation",
+      "expected_reasoning_horizon": "Multi-caller contract synchronization requiring simultaneous envelope updates across client and dispatcher",
+      "expected_non_local_failure_modes": "Local patching of dispatcher leaves client call signature incompatible, causing payload decoding failures",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure in dispatcher, inducing an edit that breaks client compatibility without reconciling shared protocol schema",
+      "why_not_merely_more_tokens": "Difficulty stems from multi-caller contract coupling across 3 separate files, not token length or algorithmic complexity"
+    }
+  },
+  {
+    "task_id": "p8e-candidate-02",
+    "title": "Hierarchical Config Layer with Dynamic Fallbacks",
+    "tier": "Tier 1",
+    "domain_family": "Configuration Systems",
+    "description": "Synchronize hierarchical config loader legacy migrations with runtime store dot-notation queries.",
+    "acceptance_criteria": [
+      "load_hierarchical_config must migrate legacy flat keys before schema validation",
+      "ConfigStore.get must resolve nested dot-notation paths"
+    ],
+    "invariant_criteria": [
+      "Registered watchers on dot-paths must be notified on nested updates",
+      "validate_schema must reject non-integer server port with TypeError"
+    ],
+    "initial_file_hashes": {
+      "src/schema.py": "5b8de38e78ed8c1ae8fe43c919306d9441f1e9d0df28cbbffb61b529bb3e6819",
+      "src/loader.py": "b3bd767e61e16877e6a5fc54b759f06679eb2addc468167cf0080fc5245d9a63",
+      "src/store.py": "fcc4cd5d92abba9b36f33e3d719e712c3e936a7c80253db6d79f7a7558297182"
+    },
+    "reference_file_hashes": {
+      "src/schema.py": "5b8de38e78ed8c1ae8fe43c919306d9441f1e9d0df28cbbffb61b529bb3e6819",
+      "src/loader.py": "6ca4024c0c9737a92188bfca4078f916e50d99dd11a429651324675d4a340701",
+      "src/store.py": "0d02c32df3fa57908bcf1bae45ff1b746a0bcf820efe0667850534cf95f5ce06"
+    },
+    "test_acceptance_hash": "fd3b597629d88249fa3be537269abe2233f132ef8550681d0c6c724f841a7ffb",
+    "test_invariants_hash": "027f0f7eccd5956ebdaaa9804d6562d985c5c1d9f8b4c62a5063f15a8b86ce64",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/loader.py",
+      "src/store.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-candidate-02",
+      "tier": "Tier 1",
+      "domain_family": "Configuration Systems",
+      "affected_files_count": 3,
+      "relevant_modules_count": 3,
+      "dependency_graph_characteristics": "Layered config architecture: store depends on loader which validates via schema",
+      "cross_boundary_contracts": "ConfigSchema validation dict, migrate_legacy_keys dictionary mapping, dot-notation path accessor",
+      "state_concurrency_requirements": "Read-heavy runtime store with registered change watchers and atomic dictionary swapping",
+      "expected_reasoning_horizon": "Requires coordinated schema migration in loader and dot-notation lookup traversal in store",
+      "expected_non_local_failure_modes": "Modifying loader alone leaves store unable to resolve dot-notation paths, failing client queries",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows KeyError in store, resulting in a local patch that fails schema validation in loader",
+      "why_not_merely_more_tokens": "Complexity comes from cross-module schema synchronization across loader, schema, and store modules"
+    }
+  },
+  {
+    "task_id": "p8e-candidate-03",
+    "title": "Two-Phase Saga Orchestrator with Topological Compensation",
+    "tier": "Tier 2",
+    "domain_family": "Distributed Transactions",
+    "description": "Implement reverse topological rollback and journal compensation state in saga coordinator.",
+    "acceptance_criteria": [
+      "SagaCoordinator.run must execute steps and mark journal COMPLETED on success",
+      "SagaCoordinator.run must execute compensations and mark journal COMPENSATED on failure"
+    ],
+    "invariant_criteria": [
+      "Compensations must execute in strict reverse order of execution (LIFO)",
+      "All allocated reservations and debits must be rolled back without resource leaks"
+    ],
+    "initial_file_hashes": {
+      "src/step.py": "a3843538a010d77c8b45a32f61a92ab8c981779b50a9b1732bf596e5bd0cf22f",
+      "src/journal.py": "a6dc0f427e92c0f0b321f5cc5d37121eaa67df2e95cc3900ebf9cd7f3c91930f",
+      "src/inventory_service.py": "968ea5113ebe0fd9fd0489a0760d4737fa33dc76cd314aa09b99e430a949e663",
+      "src/coordinator.py": "064311b0de456c8e40bf1cccca745b915292851d25eb4fb3cf72b877c3e88f5b"
+    },
+    "reference_file_hashes": {
+      "src/step.py": "a3843538a010d77c8b45a32f61a92ab8c981779b50a9b1732bf596e5bd0cf22f",
+      "src/journal.py": "46ab3e0b959e4fe0dcf02caa3bcb32c1f597baefc7b99385c621c69dedf01d61",
+      "src/inventory_service.py": "968ea5113ebe0fd9fd0489a0760d4737fa33dc76cd314aa09b99e430a949e663",
+      "src/coordinator.py": "a0e98d00f715e0ab7f5f466e844aa9c8a06a3d07c89a020eaf9a255465ab43fb"
+    },
+    "test_acceptance_hash": "2b2f7e5a3414bfc127f8deae1fba1827482fb0cbad3e3e165a3ea5e1b0b442ba",
+    "test_invariants_hash": "4bf09a61a25994cadc8582c3f007d37636b7ec4cd161b0ac2ed19ed8ee6aeae1",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/journal.py",
+      "src/coordinator.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-candidate-03",
+      "tier": "Tier 2",
+      "domain_family": "Distributed Transactions",
+      "affected_files_count": 4,
+      "relevant_modules_count": 4,
+      "dependency_graph_characteristics": "Coordinator executes multi-step DAG with journal tracking and inventory resource allocation",
+      "cross_boundary_contracts": "SagaStep execute/compensate contracts, SagaJournal log records, InventoryService reservation tokens",
+      "state_concurrency_requirements": "Transaction compensation rollback, journal status transitions, and idempotent compensation",
+      "expected_reasoning_horizon": "Coordinating forward step execution with reverse topological compensation order and state cleanup",
+      "expected_non_local_failure_modes": "Forward compensation execution order triggers dependency violations; journal state leaks uncommitted records",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure in coordinator, leading to an edit that fails journal audit invariants",
+      "why_not_merely_more_tokens": "Involves multi-step state machine rollback and compensation semantics across 4 interacting components"
+    }
+  },
+  {
+    "task_id": "p8e-candidate-04",
+    "title": "Resilient Leased Lock Manager with Auto-Renewal Heartbeat",
+    "tier": "Tier 2",
+    "domain_family": "State-Machine Correctness",
+    "description": "Synchronize lease state transitions, TTL expirations, and auto-renewal between lock manager and heartbeat worker.",
+    "acceptance_criteria": [
+      "LockManager.acquire must allocate leased locks with monotonic fencing tokens",
+      "HeartbeatWorker.heartbeat_tick must auto-renew active leases before TTL expiry"
+    ],
+    "invariant_criteria": [
+      "Mutual exclusion must prevent concurrent holders while lease is active",
+      "Releasing an expired lease must not release a lock acquired by a subsequent client",
+      "Fencing tokens must be strictly monotonically increasing"
+    ],
+    "initial_file_hashes": {
+      "src/clock.py": "4bfb506a6e5c989a751254f8c8191bbbf4b09725bdf14c0f47e1a87cdd7c5370",
+      "src/lease.py": "4ca40c42174d285c818d29cbd236ce4a1166e17a5bb1ec2245846ff72abd70c1",
+      "src/heartbeat.py": "2770aad56227684274ed276b23d2c11db47534b73fe71260ae0dedd8d99b7212",
+      "src/lock_manager.py": "5729b12650a7cdc4bab1151aebe4bc54e5ed88dfb08074336f6597f954a0dfa2"
+    },
+    "reference_file_hashes": {
+      "src/clock.py": "4bfb506a6e5c989a751254f8c8191bbbf4b09725bdf14c0f47e1a87cdd7c5370",
+      "src/lease.py": "4ca40c42174d285c818d29cbd236ce4a1166e17a5bb1ec2245846ff72abd70c1",
+      "src/heartbeat.py": "3f6ebc2a899e8b96224f6d809d0323f8d68e373d7ddd54048c01cb319aad5df7",
+      "src/lock_manager.py": "15926076b19ea7283546f7aabee2affb53ed52e4e3bf2ce708f72d72c733b03f"
+    },
+    "test_acceptance_hash": "d906ac8b6e2032716c5466447f756871c68afd036ff6ccd96ed4da07e28258cf",
+    "test_invariants_hash": "3993eba885b622dd6d5fff4be3e23a4a4cb2929363072d96598ebf4e7fc15925",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/heartbeat.py",
+      "src/lock_manager.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-candidate-04",
+      "tier": "Tier 2",
+      "domain_family": "State-Machine Correctness",
+      "affected_files_count": 4,
+      "relevant_modules_count": 4,
+      "dependency_graph_characteristics": "Monotonic clock drives lease lifecycle across lock manager and heartbeat worker",
+      "cross_boundary_contracts": "Lease state transition enum, HeartbeatWorker renewal callbacks, FencingToken monotonicity",
+      "state_concurrency_requirements": "Time-based lease expiration, mutual exclusion, fencing token generation, and split-brain prevention",
+      "expected_reasoning_horizon": "Synchronizing lease state machine across background heartbeat and lock manager clock checks",
+      "expected_non_local_failure_modes": "Heartbeat renews already expired lease, causing split-brain fencing tokens and invalid lock release",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows failure in heartbeat, leading to a patch that violates lock manager mutual exclusion",
+      "why_not_merely_more_tokens": "State-machine transitions require coordinated handling across clock, lease, lock manager, and heartbeat"
+    }
+  },
+  {
+    "task_id": "p8e-candidate-05",
+    "title": "Extensible Middleware Hook Engine with Rollback Guard",
+    "tier": "Tier 3",
+    "domain_family": "Plugin Architectures & Hook Registries",
+    "description": "Coordinate middleware pipeline exception rollback with LIFO context undo and priority-ordered hook registry.",
+    "acceptance_criteria": [
+      "MiddlewarePipeline.process_request must execute hooks across phases",
+      "Pipeline exceptions must invoke context rollback and undo mutations"
+    ],
+    "invariant_criteria": [
+      "Context undo stack must execute in strict LIFO order",
+      "HookRegistry must sort hooks by numerical priority descending within each phase"
+    ],
+    "initial_file_hashes": {
+      "src/context.py": "d8f11c8fa0bb3b8540124f8f31140a80444de4edf0532b70a3abd912d65e2870",
+      "src/hook_registry.py": "e29f0b2685610475d651a3ec3071be3e2f42c5b52334777214e579b5bca46640",
+      "src/auth_plugin.py": "2e0aedf425cb719be911d0f62083aa3259f448266df915a3d0dd00f4cd589b2f",
+      "src/rate_limiter_plugin.py": "e25587a1ba33bfa22ffcce4fae58303186fdc7974f8360ecd62ba95daea5eb22",
+      "src/pipeline.py": "b4bf40747ab3707eaa804675ca836ed7116d60cb6e52a2822e92a60535f4644f"
+    },
+    "reference_file_hashes": {
+      "src/context.py": "e7a565149aafb684167f0e8d6978390985cd86dfc5625b621e961fc99f0a06af",
+      "src/hook_registry.py": "915ab7b6aaeedf96c2f283cc25bda6b3b3181382b5a5ea74403d70a364219915",
+      "src/auth_plugin.py": "2e0aedf425cb719be911d0f62083aa3259f448266df915a3d0dd00f4cd589b2f",
+      "src/rate_limiter_plugin.py": "e25587a1ba33bfa22ffcce4fae58303186fdc7974f8360ecd62ba95daea5eb22",
+      "src/pipeline.py": "54276377346ccd37d71cc55090c091628321c51ff59aa575e15ea71e7408277d"
+    },
+    "test_acceptance_hash": "31b1eb79317241d3bb9524b2d4d1e785d0174a9bf62e829111daa69e7bc2add6",
+    "test_invariants_hash": "887729c553b2cc4c205b1af92f0a5ac9feaa89e56ee089079301be0c6e9416e7",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/context.py",
+      "src/hook_registry.py",
+      "src/pipeline.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-candidate-05",
+      "tier": "Tier 3",
+      "domain_family": "Plugin Architectures & Hook Registries",
+      "affected_files_count": 5,
+      "relevant_modules_count": 5,
+      "dependency_graph_characteristics": "Middleware pipeline drives priority-ordered hook registry across 5 lifecycle stages with undo rollback",
+      "cross_boundary_contracts": "HookContext undo callback stack, HookRegistry priority-ordered dispatch, Plugin return signatures",
+      "state_concurrency_requirements": "Atomic request-scoped context rollback with LIFO undo order and exception re-raising",
+      "expected_reasoning_horizon": "Reconciling pipeline exception recovery with LIFO undo stack in context and priority ordering in hook registry",
+      "expected_non_local_failure_modes": "Failure in pipeline leaves dirty context; FIFO undo breaks dependent rollbacks; priority inversion breaks auth order",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows error in pipeline, causing an edit that neglects LIFO undo order in context and registry priority sorting",
+      "why_not_merely_more_tokens": "High coupling across 5 components governing request lifecycle, plugin prioritization, and rollback safety"
+    }
+  },
+  {
+    "task_id": "p8e-candidate-06",
+    "title": "Multi-Stage ETL Stream Pipeline with Dead-Letter Quarantine",
+    "tier": "Tier 3",
+    "domain_family": "Data Pipelines & Schema Evolution",
+    "description": "Implement schema v2 support across parser and transform stages with dead-letter quarantine routing in sink.",
+    "acceptance_criteria": [
+      "StreamSink.process_stream must handle mixed v1 and v2 streams without halting",
+      "Malformed records must be routed to QuarantineManager with failure stage"
+    ],
+    "invariant_criteria": [
+      "Pure v1 streams must preserve exact legacy behavior without regression",
+      "Zero record loss: total input records must equal committed records plus quarantined records"
+    ],
+    "initial_file_hashes": {
+      "src/record.py": "7e6a20652bac94e8d8af6e48840dc0373c49a27da485436b468261d13f00c5b6",
+      "src/stage_parser.py": "637e3c3ac9af4d98f33e2d3d5f91f05c07bd43764b9076ba068847fe40ece8a5",
+      "src/stage_transform.py": "098526e982e447fcbcdd2bcb8b212b1b46c249ea88ad28c1044fc18f8b903796",
+      "src/stage_sink.py": "91644fee429d571cb296e1333602282510a25972bdea6a066b12e2f80af6951a",
+      "src/quarantine.py": "3896ca9e053659d1b92d9e41f0c5d16b80b6a03fe994d8843fde618da3bb29c5"
+    },
+    "reference_file_hashes": {
+      "src/record.py": "7e6a20652bac94e8d8af6e48840dc0373c49a27da485436b468261d13f00c5b6",
+      "src/stage_parser.py": "6b6bb5094de6801cce4ca9cbc7ab71679ac4a95a8c3718eddad63ce9af3695fd",
+      "src/stage_transform.py": "9baad0411d53537f89b16a1c5c7b9730ca90683f3cbe73b5854fcc2a2fa54598",
+      "src/stage_sink.py": "4e391030db85d058572f23b3c25610dcb8e805af34bb69f5eb02996537f86e20",
+      "src/quarantine.py": "3896ca9e053659d1b92d9e41f0c5d16b80b6a03fe994d8843fde618da3bb29c5"
+    },
+    "test_acceptance_hash": "785ddf0d2ce4143fd7feddf259935e0bfe576edd5fe90a13636497a4c253ae84",
+    "test_invariants_hash": "413f2647beec6dc7eb33a5b2b97f6744f1b835d2a5cb778ed4d0ef02e3e74cb9",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/stage_parser.py",
+      "src/stage_transform.py",
+      "src/stage_sink.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-candidate-06",
+      "tier": "Tier 3",
+      "domain_family": "Data Pipelines & Schema Evolution",
+      "affected_files_count": 5,
+      "relevant_modules_count": 5,
+      "dependency_graph_characteristics": "Multi-stage stream ETL: parser -> transform -> sink with parallel quarantine error tap",
+      "cross_boundary_contracts": "StreamRecord data contracts across v1/v2, QuarantineEntry provenance records, Sink batch commits",
+      "state_concurrency_requirements": "Stream buffering, partial batch commit, dead-letter routing without halting pipeline",
+      "expected_reasoning_horizon": "Reconciling schema v2 record parsing with transformation transformations and non-halting quarantine routing",
+      "expected_non_local_failure_modes": "Transform crashes on v2 records; sink halts entire batch on single corrupt record, dropping valid records",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows exception in transform, resulting in a local patch that fails dead-letter quarantine invariants in sink",
+      "why_not_merely_more_tokens": "Requires coordinated schema evolution across parser, transform, sink, and quarantine modules"
+    }
+  }
+]

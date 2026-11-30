@@ -1,0 +1,50 @@
+{
+  "task_id": "p8e-calibration-31",
+  "title": "Varint and TLV Binary Serialization Codec with Adler-32 Checksum Guard",
+  "tier": "Tier 1",
+  "domain_family": "Binary Codecs & Wire Framing",
+  "description": "Implement unsigned 64-bit LEB128 varint codec, TLV packet serialization with Adler-32 checksum, and streaming chunk unpacker.",
+  "acceptance_criteria": [
+    "Unsigned integers roundtrip through VarintCodec across small, multi-byte, and 64-bit boundary values",
+    "TLVPacket serializes and deserializes payloads with valid Adler-32 checksums",
+    "TLVStreamUnpacker reassembles complete packets across fragmented streaming chunks"
+  ],
+  "invariant_criteria": [
+    "Corrupted payloads with mismatched Adler-32 checksums are rejected with TLVChecksumError",
+    "Truncated varint stream bytes raise IncompleteBufferError",
+    "Varint values exceeding 64 bits raise VarintOverflowError",
+    "Malformed negative tags raise MalformedTagError"
+  ],
+  "initial_file_hashes": {
+    "src/varint_codec.py": "e576446c4c791673b681da1df25a421e84bf02f2bc492f05c952ba999ca9ab0b",
+    "src/tlv_packet.py": "1ecf3ec26e56a57768c240d7c046dc4e75c8f8e70ead3972f8f45ea87c3062ad",
+    "src/tlv_stream_unpacker.py": "266e5144f5b27e0496f615dc9d73023151298d0e9956c2ea2c6a7ed4865b0a6d"
+  },
+  "reference_file_hashes": {
+    "src/varint_codec.py": "0eeb853aa0c66dc771b6c54f342b4e341847a6159d4c709cfbe0298c3b24beab",
+    "src/tlv_packet.py": "19cff0a3fc80e7a854102db193e5b40a284e35f7d9de4f8ad8240ef1c641b66b",
+    "src/tlv_stream_unpacker.py": "bb21937ccd5ac43eca90d017ba5f8bf965e470987beac7ae2d4e59f486bd4f80"
+  },
+  "test_acceptance_hash": "fed60c0c7929861004633cc34637934e261bed23704b5e559ba659b6b08389c8",
+  "test_invariants_hash": "b743906d84414cb01a14241fbbd82117dba4ef61489454d024f0bc8acbf05cd3",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/varint_codec.py",
+    "src/tlv_packet.py",
+    "src/tlv_stream_unpacker.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-31",
+    "tier": "Tier 1",
+    "domain_family": "Binary Codecs & Wire Framing",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Linear stream pipeline: VarintCodec <- TLVPacket <- TLVStreamUnpacker",
+    "cross_boundary_contracts": "Varint continuation bit & buffer offset math, Adler-32 framing envelope, stream reassembly buffer",
+    "state_concurrency_requirements": "Single-threaded streaming state buffer; strict deterministic byte offsets",
+    "expected_reasoning_horizon": "Multi-byte varint shift calculation, checksum range slicing, chunked stream reassembly",
+    "expected_non_local_failure_modes": "Fixing varint parsing without unpacker buffer retention leaves stream chunking broken; fixing checksum without length framing fails on multi-byte payloads",
+    "why_int5_alone_insufficient": "Requires simultaneous coordination across wire bit manipulation, checksum calculation, and stream state preservation",
+    "why_not_merely_more_tokens": "Demands exact adherence to LEB128 continuation semantics and Adler-32 checksum bounds across 3 coupled modules"
+  }
+}

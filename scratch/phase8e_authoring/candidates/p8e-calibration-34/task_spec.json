@@ -1,0 +1,50 @@
+{
+  "task_id": "p8e-calibration-34",
+  "title": "HTTP Content Negotiation Matrix with Quality Factor Resolution and Wildcard Specificity",
+  "tier": "Tier 1",
+  "domain_family": "HTTP Protocols & Header Negotiation",
+  "description": "Implement RFC 7231 HTTP Accept header media type parser, matrix quality matcher with wildcard specificity scoring, and server content negotiator.",
+  "acceptance_criteria": [
+    "Accept headers parse into structured MediaType instances with type, subtype, and quality factors",
+    "Exact media type matches take precedence over subtype wildcards and universal wildcards",
+    "Quality factors weight preferences accurately and select the optimal server-supported representation"
+  ],
+  "invariant_criteria": [
+    "Malformed Accept header tokens raise MalformedMediaTypeError",
+    "Quality factors outside 0.0 to 1.0 range raise InvalidQualityFactorError",
+    "Zero quality (q=0) explicitly excludes matching types from consideration",
+    "Unmatchable client requests raise NotAcceptableError (HTTP 406)"
+  ],
+  "initial_file_hashes": {
+    "src/media_type.py": "104026184a01a34741540ec0bed66d4daa0caafa26445a207a03f4ae3b1924df",
+    "src/q_matrix_matcher.py": "60eae62db19344dcf26ddf0b0a72b75674991c84ef796c4a8ce261359b6cbf38",
+    "src/content_negotiator.py": "8bb6be1284e103cfb056e31ebec4f8dd3a3546c40b88560c73f6a3b81e674d62"
+  },
+  "reference_file_hashes": {
+    "src/media_type.py": "bd34613c9f8ef10ccc6db45b81fcd6fe486e3d7066bdac66d03243740c423401",
+    "src/q_matrix_matcher.py": "687c1fc08ddbcabf91870c3e1178cf998e35e488afc3079149f21f98179bb5b5",
+    "src/content_negotiator.py": "0e08a74d2c7d7064f18b17285000d4313abf757c47ef48f0613d6327b7d81629"
+  },
+  "test_acceptance_hash": "b78cc4ee91f4b2f6fcdf1bcff8a32f501726f946cbc043164855e11e6f392c05",
+  "test_invariants_hash": "b0b5693c5c2a69d0a5a10ab4ff2e35710cc28fd4b534bd84a86bfb5f8fbb7556",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/media_type.py",
+    "src/q_matrix_matcher.py",
+    "src/content_negotiator.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-34",
+    "tier": "Tier 1",
+    "domain_family": "HTTP Protocols & Header Negotiation",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Hierarchical evaluation pipeline: MediaType <- QMatrixMatcher <- ContentNegotiator",
+    "cross_boundary_contracts": "Quality factor float parsing and scoring, specificity weight tuples, HTTP 406 rejection triggers",
+    "state_concurrency_requirements": "Stateless determinism and strict RFC 7231 content negotiation precedence",
+    "expected_reasoning_horizon": "Mime parameter parsing, wildcard match hierarchy, tuple sorting on (q, specificity, server_pref)",
+    "expected_non_local_failure_modes": "Fixing quality parsing without specificity ranking breaks wildcard tie-breakers; fixing negotiator fallback without QMatrix match logic causes 406 errors on valid wildcards",
+    "why_int5_alone_insufficient": "Requires cohesive multi-file coordination across RFC 7231 header parsing, matrix preference scoring, and rejection signaling",
+    "why_not_merely_more_tokens": "Demands exact adherence to specificity ranking and quality factor bounds across 3 coupled modules"
+  }
+}

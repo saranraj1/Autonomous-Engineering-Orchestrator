@@ -1,0 +1,112 @@
+{
+  "timestamp": "2026-10-10T20:20:19.141478+00:00",
+  "phase": "Phase 8E.9",
+  "similarity_threshold": 0.65,
+  "similarity_pairs": [
+    {
+      "pair": [
+        "p8e-candidate-03",
+        "p8e-calibration-10"
+      ],
+      "tier": "Tier 2 vs Tier 2",
+      "domain": "Distributed Transactions & Sagas",
+      "classification": "RELATED_BUT_DISTINCT",
+      "monitored_cluster": "Saga / Transaction Coordination",
+      "distinction_rationale": "p8e-candidate-03 uses a 2-file star topology with synchronous prepare/commit voting. p8e-calibration-10 uses a 4-file DAG-based orchestrator with reverse-topological compensation and step journal logging.",
+      "topological_overlap": "Moderate",
+      "oracle_overlap": "Moderate"
+    },
+    {
+      "pair": [
+        "p8e-candidate-05",
+        "p8e-calibration-15"
+      ],
+      "tier": "Tier 3 vs Tier 3",
+      "domain": "Plugin & Interceptor Architectures",
+      "classification": "RELATED_BUT_DISTINCT",
+      "monitored_cluster": "Plugin / Extension Sandboxing",
+      "distinction_rationale": "p8e-candidate-05 is a 3-file middleware pipeline with context mutation and snapshot rollback. p8e-calibration-15 is a 5-file least-privilege capability sandbox with memory/timer isolation and handle leak prevention.",
+      "topological_overlap": "Moderate",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-37",
+        "p8e-calibration-08"
+      ],
+      "tier": "Tier 1 vs Tier 1",
+      "domain": "Streaming Probabilistic Algorithms vs Telemetry Aggregation",
+      "classification": "DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-calibration-08 aggregates telemetry metrics across sliding time buckets with percentile approximations. p8e-calibration-37 maintains a uniform random sample of size K over an unbounded stream using Algorithm R / A-Chao index math.",
+      "topological_overlap": "Low",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-38",
+        "p8e-candidate-01"
+      ],
+      "tier": "Tier 1 vs Tier 1",
+      "domain": "Constraint Resolution vs API Evolution Serialization",
+      "classification": "DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-candidate-01 evaluates wire message version envelope mappings. p8e-calibration-38 evaluates SemVer 2.0 range bounds (^1.2.0, ~2.0.0, >=1.0 <2.0) across package dependency matrices.",
+      "topological_overlap": "Low",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-39",
+        "p8e-calibration-12"
+      ],
+      "tier": "Tier 2 vs Tier 2",
+      "domain": "Fault Tolerance & Resilience Engineering vs Connection Pool",
+      "classification": "RELATED_BUT_DISTINCT",
+      "monitored_cluster": "Resilience / Breakers",
+      "distinction_rationale": "p8e-calibration-12 couples circuit breaking to pooled TCP resource leases and socket health checks. p8e-calibration-39 is a standalone resilience execution wrapper managing sliding window failure rates and canary probing across 4 files without connection leasing.",
+      "topological_overlap": "Moderate",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-40",
+        "p8e-calibration-21"
+      ],
+      "tier": "Tier 2 vs Tier 2",
+      "domain": "Work-Stealing Scheduler vs Priority Queue",
+      "classification": "DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-calibration-21 coordinates a single binary min-heap with Dead Letter Queue routing. p8e-calibration-40 coordinates a multi-worker pool with Chase-Lev work-stealing deques (LIFO owner pop, FIFO thief steal) and contention arbitration across 4 files.",
+      "topological_overlap": "Low",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-41",
+        "p8e-candidate-03"
+      ],
+      "tier": "Tier 3 vs Tier 2",
+      "domain": "Raft Consensus vs Two-Phase Commit",
+      "classification": "DISTINCT",
+      "monitored_cluster": "Consensus / Coordination",
+      "distinction_rationale": "p8e-candidate-03 coordinates a simple synchronous Two-Phase Commit protocol. p8e-calibration-41 implements full Raft consensus with randomized election timers, monotonic term tracking, AppendEntries log index matching, and state machine commits across 5 files.",
+      "topological_overlap": "Moderate",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-42",
+        "p8e-calibration-22"
+      ],
+      "tier": "Tier 3 vs Tier 2",
+      "domain": "Distributed Cache Mesh vs Write-Through Cache",
+      "classification": "DISTINCT",
+      "monitored_cluster": "Caching / Storage",
+      "distinction_rationale": "p8e-calibration-22 manages single-node synchronous write-through caching to backing storage. p8e-calibration-42 coordinates a multi-node cache mesh with quorum reads/writes (R=2, W=2, N=3), version vector dominance tracking, and asynchronous read-repair across 5 files.",
+      "topological_overlap": "Moderate",
+      "oracle_overlap": "Low"
+    }
+  ],
+  "summary": "All pairwise comparisons remain below the 0.65 structural similarity threshold. No duplicate clusters identified."
+}

@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-10-10T20:20:19.143183+00:00",
+  "phase": "Phase 8E.9",
+  "protocol": "Phase-8.2-Hardened",
+  "cur_eligible": {
+    "Tier 1": 14,
+    "Tier 2": 10,
+    "Tier 3": 10
+  },
+  "remaining_required": {
+    "Tier 1": 6,
+    "Tier 2": 10,
+    "Tier 3": 10
+  },
+  "total_remaining_required": 26,
+  "tier_capacity_status": {
+    "Tier 1": "Needs 6 candidates (historical pass rate: 77.8%)",
+    "Tier 2": "Needs 9 candidates (historical pass rate: 84.6%)",
+    "Tier 3": "Needs 9 candidates (historical pass rate: 100.0%)"
+  },
+  "recommendation_for_batch_8": {
+    "intended_batch_size": 6,
+    "recommended_allocation": {
+      "Tier 1": 2,
+      "Tier 2": 2,
+      "Tier 3": 2
+    },
+    "rationale": "Balanced 2/2/2 progression smoothly addresses the remaining required slots across all three tiers."
+  }
+}

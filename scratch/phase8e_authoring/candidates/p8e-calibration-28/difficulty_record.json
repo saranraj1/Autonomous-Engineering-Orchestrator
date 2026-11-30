@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-28",
+  "tier": "Tier 1",
+  "domain_family": "Resource Management & Lifecycle Ownership",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Resource management topology: leased_resource_pool -> (orphan_reaper, ownership_token)",
+  "cross_boundary_contracts": "UnauthorizedReleaseError contract, OwnershipToken identity validation, OrphanReaper sweep protocol",
+  "state_concurrency_requirements": "Lease ownership state tracking coordinated with temporal expiration reaper reclamation",
+  "expected_reasoning_horizon": "Synchronizing lease ownership tokens, expiration check logic, and reaper sweep cleanup across 3 files",
+  "expected_non_local_failure_modes": "Patching pool without token verification allows unauthorized handle releases; patching reaper alone leaves pool state inconsistent",
+  "why_int5_alone_insufficient": "INT-5 localized trace only indicates UnauthorizedReleaseError assertion failure, inducing local bypass in pool that drops ownership token security",
+  "why_not_merely_more_tokens": "Requires coordinating cryptographic ownership tokens, temporal lease expiration math, and orphan handle reaping across 3 files"
+}

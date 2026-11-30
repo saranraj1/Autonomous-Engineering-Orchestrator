@@ -1,0 +1,47 @@
+{
+  "task_id": "p8e-calibration-19",
+  "title": "Length-Prefixed Binary Frame Decoder with CRC-32 and Stream Reassembly",
+  "tier": "Tier 1",
+  "domain_family": "Network Protocols & Frame Parsing",
+  "description": "Implement length-prefixed binary frame decoder with CRC-32 checksum verification and fragmented stream reassembly.",
+  "acceptance_criteria": [
+    "Complete binary frames decode into typed Frame instances with matching stream ID and payload",
+    "Fragmented incoming byte streams across chunk boundaries are accurately reassembled"
+  ],
+  "invariant_criteria": [
+    "Corrupted frame payloads with invalid CRC-32 checksums are rejected with FrameCorruptionError",
+    "Oversized frames exceeding maximum configured payload bounds are rejected with FrameBoundsError"
+  ],
+  "initial_file_hashes": {
+    "src/crc_verifier.py": "1d9edd8d50025d3d9bb05b56c7a7bf8c906db98b9691a5f48a099212b57617b1",
+    "src/frame_decoder.py": "f688711b9b69a91aef345f78b03abe7f4c5dfce903c066254d3725121066feab",
+    "src/stream_session.py": "ea60062bcf57463a21e0bdc43509b1d37ca1126b52e62730c984a74d294b967d"
+  },
+  "reference_file_hashes": {
+    "src/crc_verifier.py": "3a915c361e214df1b698dee6edeba7ee566bcfe949cf5985984496cd9eef20f4",
+    "src/frame_decoder.py": "1726448e394051f3f8159276555844b652d1851af7089583611055d3edda1ca3",
+    "src/stream_session.py": "49713fb201f70e486ab6a7d89628ba108d3b4879b5bd516e876299d859f6e456"
+  },
+  "test_acceptance_hash": "8d63612334d0dcb0febd3c82b285be6da87c97b0ec2a9c61c645b37fb58de1d9",
+  "test_invariants_hash": "768f8e54fe3a1833d7f2cda555d6687f69397bf7ce223f8c72cda2c555d59bbc",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/crc_verifier.py",
+    "src/frame_decoder.py",
+    "src/stream_session.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-19",
+    "tier": "Tier 1",
+    "domain_family": "Network Protocols & Frame Parsing",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Hierarchical decoding graph: stream_session -> frame_decoder -> crc_verifier",
+    "cross_boundary_contracts": "Frame dataclass, CRC-32 byte slice checksum contract, chunk buffer offset slicing",
+    "state_concurrency_requirements": "Stream buffer accumulator maintaining partial frame state across chunk feed calls",
+    "expected_reasoning_horizon": "Synchronizing length-prefixed header unpacking, CRC checksum verification, and buffer offset slicing across 3 files",
+    "expected_non_local_failure_modes": "Patching frame decoder alone fails because session drops buffer chunks; patching session alone fails on corrupted CRC validation",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows FrameDecodeError or IndexError in decoder, inducing local hack that breaks streaming chunk accumulation",
+    "why_not_merely_more_tokens": "Requires coordinating binary wire format, cryptographic checksum verification, and stateful byte buffer reassembly across 3 files"
+  }
+}

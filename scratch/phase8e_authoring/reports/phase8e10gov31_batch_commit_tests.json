@@ -1,0 +1,74 @@
+{
+  "suite_name": "Phase 8E.10-GOV.3.1 Batch Commit Consistency & Transactional Rollback Tests",
+  "protocol": "Phase-8.2-Hardened",
+  "protocol_version": "1.2.0-PREREGISTERED-LOCKED",
+  "tests_executed": 5,
+  "tests_passed": 5,
+  "tests_failed": 0,
+  "results": [
+    {
+      "test_id": "COM-01",
+      "scenario": "Clean Multi-Candidate Batch Commit",
+      "boundary": "All candidates succeed without failure",
+      "state_before": [],
+      "state_after": [
+        "p8e-test-01",
+        "p8e-test-02",
+        "p8e-test-03"
+      ],
+      "expected_outcome": "ALL_COMMITTED",
+      "actual_outcome": "ALL_COMMITTED",
+      "passed": true,
+      "classification": "PASS"
+    },
+    {
+      "test_id": "COM-02",
+      "scenario": "Injected Failure on First Candidate",
+      "boundary": "Candidate 1 (first entry in loop)",
+      "state_before": [],
+      "state_after": [],
+      "expected_outcome": "ROLLED_BACK_ZERO_ARTIFACTS",
+      "actual_outcome": "ROLLED_BACK_ZERO_ARTIFACTS",
+      "passed": true,
+      "classification": "PASS"
+    },
+    {
+      "test_id": "COM-03",
+      "scenario": "Injected Failure Midway at Candidate 2",
+      "boundary": "Candidate 2 (candidate 1 already moved)",
+      "state_before": [],
+      "state_after": [],
+      "expected_outcome": "ROLLED_BACK_ZERO_ARTIFACTS",
+      "actual_outcome": "ROLLED_BACK_ZERO_ARTIFACTS",
+      "passed": true,
+      "classification": "PASS"
+    },
+    {
+      "test_id": "COM-04",
+      "scenario": "Injected Failure on Final Candidate 3",
+      "boundary": "Candidate 3 (candidates 1 & 2 already moved)",
+      "state_before": [],
+      "state_after": [],
+      "expected_outcome": "ROLLED_BACK_ZERO_ARTIFACTS",
+      "actual_outcome": "ROLLED_BACK_ZERO_ARTIFACTS",
+      "passed": true,
+      "classification": "PASS"
+    },
+    {
+      "test_id": "COM-05",
+      "scenario": "Pre-Existing Collision & Verified Rollback Restoration",
+      "boundary": "Failure midway restores pre-existing candidate bit-for-bit",
+      "state_before": [
+        "p8e-test-01"
+      ],
+      "state_after": [
+        "p8e-test-01"
+      ],
+      "restored_content": "ORIGINAL_PREEXISTING_PAYLOAD",
+      "expected_outcome": "PREEXISTING_RESTORED_EXACT",
+      "actual_outcome": "PREEXISTING_RESTORED_EXACT",
+      "passed": true,
+      "classification": "PASS"
+    }
+  ]
+}

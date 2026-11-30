@@ -1,0 +1,50 @@
+{
+  "task_id": "p8e-calibration-11",
+  "title": "Hierarchical Lock Arbiter with Cycle-Based Deadlock Detection",
+  "tier": "Tier 2",
+  "domain_family": "Concurrency Control & Deadlock Prevention",
+  "description": "Implement shared/exclusive lock compatibility modes and DFS cycle detection in wait-for graph with automatic victim abort.",
+  "acceptance_criteria": [
+    "Shared read locks can be concurrently acquired while exclusive locks enforce mutual exclusion",
+    "Circular dependencies in wait-for graph trigger DeadlockException and abort victim transaction"
+  ],
+  "invariant_criteria": [
+    "An exclusive lock denies both shared and exclusive concurrent acquisition attempts",
+    "Releasing all active locks on a resource restores immediate availability for new acquisitions"
+  ],
+  "initial_file_hashes": {
+    "src/resource_graph.py": "403e9fde8c270861bf476f0ad8a228fa2e101367345f00f717472b579d49ab19",
+    "src/lock_grant.py": "9f7eb573e3af6c1f2d514afc64a124695aaf6ed55282ba69b941b70eb1a689ce",
+    "src/wait_for_detector.py": "7c6eec0d1bdf1b95d10afcd93a4471ce14912ab93b005bdc3b972f36c1efcc16",
+    "src/arbiter.py": "9eaf85a3ff2d86535cf14acb5f391bd31285d57a0e5fbc38c766c4eba9056f6d"
+  },
+  "reference_file_hashes": {
+    "src/resource_graph.py": "648beb86b5edce2d9df12a903fea7294206ff59739f28be89e89c8c10d157e96",
+    "src/lock_grant.py": "a493a70cd5c8367fc4f8482a8f33a54226e4b31f068420a631c7132565501c30",
+    "src/wait_for_detector.py": "01f9478d3ea2a60377d4481769c42d7942cc2f4223eb9783303055ec6c036330",
+    "src/arbiter.py": "564ceb37077a9ff5b1b8a58a5b2beca86e39c9574caa3707f9d8f87e5e60c798"
+  },
+  "test_acceptance_hash": "8d9f69f56e28cd1a838b90ef1c0251562b08a7184065d0c83836362aa540cb74",
+  "test_invariants_hash": "d13a4e59b094b8cc87f41afb3649cbaf5a64a78c9e611f7068e86ed4b8dab5c1",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/resource_graph.py",
+    "src/lock_grant.py",
+    "src/wait_for_detector.py",
+    "src/arbiter.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-11",
+    "tier": "Tier 2",
+    "domain_family": "Concurrency Control & Deadlock Prevention",
+    "affected_files_count": 4,
+    "relevant_modules_count": 4,
+    "dependency_graph_characteristics": "Lock arbitration graph: arbiter -> wait_for_detector -> lock_grant -> resource_graph",
+    "cross_boundary_contracts": "SHARED and EXCLUSIVE lock grant semantics, wait-for cycle graph detection, victim transaction abort",
+    "state_concurrency_requirements": "Concurrent multi-transaction lock acquisition, non-blocking shared reads, mutual exclusion on writes, and cycle abort",
+    "expected_reasoning_horizon": "Integrating shared/exclusive lock compatibility with dependency graph cycle detection in the arbiter",
+    "expected_non_local_failure_modes": "Granting lock without checking wait-for graph causes deadlock; patching arbiter without shared lock support in lock_grant causes read-read concurrency blocks",
+    "why_int5_alone_insufficient": "INT-5 localized traceback shows deadlock timeout; patching arbiter to simply grant all locks violates mutual exclusion invariants on shared/exclusive modes",
+    "why_not_merely_more_tokens": "Requires formal multi-resource concurrency coordinator with Tarjan/DFS cycle detection and grant mode tables"
+  }
+}

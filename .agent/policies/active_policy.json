@@ -1,0 +1,17 @@
+{
+  "activated_at": "2026-11-29T15:42:19.223253+00:00",
+  "activated_by": "local-user:tamil",
+  "activation_history": [
+    {
+      "action": "ROLLBACK",
+      "operator_id": "local-user:tamil",
+      "previous_version": "v1.0.0",
+      "reason": "Revert routing policy version via control plane.",
+      "target_policy_hash": "d4206c1829121667f7e1ae6325e4c22226a220165ec15764cca6eb281eaa7636",
+      "target_version": "v1.0.0",
+      "timestamp": "2026-11-29T15:42:19.223253+00:00"
+    }
+  ],
+  "active_policy_hash": "d4206c1829121667f7e1ae6325e4c22226a220165ec15764cca6eb281eaa7636",
+  "active_version": "v1.0.0"
+}

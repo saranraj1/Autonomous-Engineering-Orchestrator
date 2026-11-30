@@ -1,0 +1,215 @@
+{
+  "audit_timestamp": "2026-10-01T04:27:53.762236+00:00",
+  "total_evaluated": 18,
+  "total_eligible_tested": 15,
+  "total_rejected_tested": 3,
+  "eligible_results": {
+    "p8e-calibration-07": {
+      "candidate_id": "p8e-calibration-07",
+      "tier": "Tier 1",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 1,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    },
+    "p8e-calibration-08": {
+      "candidate_id": "p8e-calibration-08",
+      "tier": "Tier 1",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 1,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    },
+    "p8e-calibration-10": {
+      "candidate_id": "p8e-calibration-10",
+      "tier": "Tier 2",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 1,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    },
+    "p8e-calibration-11": {
+      "candidate_id": "p8e-calibration-11",
+      "tier": "Tier 2",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 2,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    },
+    "p8e-calibration-12": {
+      "candidate_id": "p8e-calibration-12",
+      "tier": "Tier 2",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 2,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    },
+    "p8e-calibration-13": {
+      "candidate_id": "p8e-calibration-13",
+      "tier": "Tier 3",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 1,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    },
+    "p8e-calibration-14": {
+      "candidate_id": "p8e-calibration-14",
+      "tier": "Tier 3",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 2,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    },
+    "p8e-calibration-15": {
+      "candidate_id": "p8e-calibration-15",
+      "tier": "Tier 3",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 2,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    },
+    "p8e-calibration-16": {
+      "candidate_id": "p8e-calibration-16",
+      "tier": "Tier 1",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 1,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    },
+    "p8e-calibration-18": {
+      "candidate_id": "p8e-calibration-18",
+      "tier": "Tier 3",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 2,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    },
+    "p8e-candidate-01": {
+      "candidate_id": "p8e-candidate-01",
+      "tier": "Tier 1",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 1,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    },
+    "p8e-candidate-02": {
+      "candidate_id": "p8e-candidate-02",
+      "tier": "Tier 1",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 1,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    },
+    "p8e-candidate-03": {
+      "candidate_id": "p8e-candidate-03",
+      "tier": "Tier 2",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 1,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    },
+    "p8e-candidate-05": {
+      "candidate_id": "p8e-candidate-05",
+      "tier": "Tier 3",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 1,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    },
+    "p8e-candidate-06": {
+      "candidate_id": "p8e-candidate-06",
+      "tier": "Tier 3",
+      "reconstructed_clean": true,
+      "hash_parity_verified": true,
+      "hash_mismatches": [],
+      "initial_defect_confirmed": true,
+      "initial_exit_code": 1,
+      "oracle_pass_confirmed": true,
+      "oracle_exit_code": 0,
+      "reproducibility_confirmed": true
+    }
+  },
+  "rejected_results": {
+    "p8e-calibration-09": {
+      "candidate_id": "p8e-calibration-09",
+      "tier": "Tier 1",
+      "rejection_reason": "Oracle Solvability (GATE_1): Oracle failed with exit code 1. Stderr: ",
+      "initial_exit_code": 1,
+      "oracle_exit_code": 1,
+      "oracle_passed": false
+    },
+    "p8e-calibration-17": {
+      "candidate_id": "p8e-calibration-17",
+      "tier": "Tier 2",
+      "rejection_reason": "Oracle Solvability (GATE_1): Target file mismatch: declared expected_files ['src/election_coordinator.py', 'src/fencing_token.py', 'src/heartbeat_channel.py', 'src/node_state.py'] does not match actual modified files in reference ['src/election_coordinator.py', 'src/fencing_token.py', 'src/node_state.py']",
+      "initial_exit_code": 1,
+      "oracle_exit_code": 0,
+      "oracle_passed": true
+    },
+    "p8e-candidate-04": {
+      "candidate_id": "p8e-candidate-04",
+      "tier": "Tier 2",
+      "rejection_reason": "Automated Single-File Intervention Audit (GATE_7): Single-file intervention unexpectedly passed for: ['src/lock_manager.py']",
+      "initial_exit_code": 1,
+      "oracle_exit_code": 0,
+      "oracle_passed": true
+    }
+  },
+  "discrepancies": []
+}

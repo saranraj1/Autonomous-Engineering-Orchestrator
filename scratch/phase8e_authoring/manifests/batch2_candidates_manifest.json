@@ -1,0 +1,452 @@
+[
+  {
+    "task_id": "p8e-calibration-07",
+    "title": "Event Subscription Filter Routing with Priority Dispatch",
+    "tier": "Tier 1",
+    "domain_family": "Event Broker & Subscription Routing",
+    "description": "Evolve the legacy event subscription engine to support structured attribute predicates (eq, in, gte) and priority-ordered subscriber delivery.",
+    "acceptance_criteria": [
+      "Attribute rules with eq, in, and gte operators filter events accurately",
+      "Subscribers are invoked in descending order of registered priority"
+    ],
+    "invariant_criteria": [
+      "Events created without explicit attributes retain backward compatibility",
+      "Unregistered subscribers never receive events and are cleanly evicted"
+    ],
+    "initial_file_hashes": {
+      "src/event_schema.py": "0829dffc54ee9579cdb8bcf09343875191aef6e3d14b4de83681a8b013b66231",
+      "src/filter_engine.py": "19cfea215d7695dd83a4f8147617cca21428302169ee31ff0f5cd51aecfdcea9",
+      "src/subscription_router.py": "cea66e3ff55113346b86c037c84d81d8ca63e5703bc0a31443334a4cb3a00f8f"
+    },
+    "reference_file_hashes": {
+      "src/event_schema.py": "2af22adf96740ab5dbf48577a54daa68c66d22b021ef192d223ea785fb3a6d13",
+      "src/filter_engine.py": "f4c3af3c2125c769d44e8f816ddbae05a49ce63bbc0e7b11a89ce80cb0ebc181",
+      "src/subscription_router.py": "8dc260fc080269be386698aa37743285947183b3e6185e14b86bcadbb01b3403"
+    },
+    "test_acceptance_hash": "b7d175e884db0bebd4cf3e8d269d6b5fec6d104630383ed5abd112086f27b26d",
+    "test_invariants_hash": "690b5fdf9b54a692bcb97d5d084595717165a33c16b756b833e9382a6e870e39",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/event_schema.py",
+      "src/filter_engine.py",
+      "src/subscription_router.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-calibration-07",
+      "tier": "Tier 1",
+      "domain_family": "Event Broker & Subscription Routing",
+      "affected_files_count": 3,
+      "relevant_modules_count": 3,
+      "dependency_graph_characteristics": "Hierarchical event pipeline: subscription_router -> filter_engine -> event_schema",
+      "cross_boundary_contracts": "Event object attributes dictionary, predicate evaluation rules, priority-ordered subscriber queues",
+      "state_concurrency_requirements": "Synchronous event routing with priority dispatch ordering and clean subscription unregistration",
+      "expected_reasoning_horizon": "Simultaneous update across Event model, predicate evaluation engine, and router dispatch sorting",
+      "expected_non_local_failure_modes": "Patching router without updating event schema causes AttributeError on event.attributes; updating schema without filter engine drops predicate matches",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows missing attribute in router, prompting local default dict insertion that fails downstream predicate filter engine assertions",
+      "why_not_merely_more_tokens": "Structural multi-module contract evolution across schema, filter, and router; token count is small but requires simultaneous coordination"
+    }
+  },
+  {
+    "task_id": "p8e-calibration-08",
+    "title": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+    "tier": "Tier 1",
+    "domain_family": "Observability & Streaming Metrics",
+    "description": "Extend metric aggregation pipeline to compute p95, min, and max across independent tag dimensions with late-arrival bounds.",
+    "acceptance_criteria": [
+      "Aggregated metrics compute min, max, count, sum, and p95 correctly",
+      "Tag dimensions group metrics into isolated time-window buckets"
+    ],
+    "invariant_criteria": [
+      "Metrics arriving beyond late-arrival grace period are safely dropped",
+      "Flushing empty or newly initialized collector produces zero aggregations"
+    ],
+    "initial_file_hashes": {
+      "src/metric_types.py": "739e5e82c9ed65e048d0a1f114860c3ecc9275a32def603e70e4f3dc4428bb0e",
+      "src/window_bucket.py": "78304b7b0b62a7cb37fab65c0c98a55489ea551db302b663c1e331c34094f2d3",
+      "src/telemetry_collector.py": "4a5260f07fea4d244753f1d963f285e5ad8b461598c9f4eb69763c447fa01ea3"
+    },
+    "reference_file_hashes": {
+      "src/metric_types.py": "15a180ec4cb332efa54676fd330a91f4116b03c49281dc75109a2ac841d61015",
+      "src/window_bucket.py": "4e3268457514747bf6499844a5f5163010c890dae7e5594c6555f5de30501850",
+      "src/telemetry_collector.py": "4db70d87245b42d2472022d9318474f039065ad64bc2f9186b97b85875e5ec83"
+    },
+    "test_acceptance_hash": "d58a6a88d79daa13d7db6e7e6b2173659c3139d7af911c3452013341855fdb5e",
+    "test_invariants_hash": "aa0bf6ad27dda6ae00416a77c53057af7755a88c7fa5e755a76d123cd7eb1490",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/metric_types.py",
+      "src/window_bucket.py",
+      "src/telemetry_collector.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-calibration-08",
+      "tier": "Tier 1",
+      "domain_family": "Observability & Streaming Metrics",
+      "affected_files_count": 3,
+      "relevant_modules_count": 3,
+      "dependency_graph_characteristics": "Stream aggregation graph: telemetry_collector -> window_bucket -> metric_types",
+      "cross_boundary_contracts": "MetricPoint and AggregatedMetric dataclass schemas, fixed window division, quantile and tag calculation",
+      "state_concurrency_requirements": "Sequential time series sample insertion with window boundary closure and late-arrival filtering",
+      "expected_reasoning_horizon": "Reconciling summary dataclass fields, bucket sample retention, and collector tag grouping",
+      "expected_non_local_failure_modes": "Collector tags aggregation fails if AggregatedMetric is not updated with tag metadata; percentiles fail if window bucket does not retain sample values",
+      "why_int5_alone_insufficient": "INT-5 localized traceback highlights missing p95 field in AggregatedMetric, prompting a fake static field without implementing sample sorting in window_bucket",
+      "why_not_merely_more_tokens": "Tightly coupled stream aggregation contract requiring coordinated updates across data models, bucketing algorithms, and collection orchestrator"
+    }
+  },
+  {
+    "task_id": "p8e-calibration-09",
+    "title": "Cost-Weighted Cache Coordinator with LRU Multi-Index",
+    "tier": "Tier 1",
+    "domain_family": "Distributed Caching & Indexing",
+    "description": "Implement cost-weighted capacity tracking, LRU access re-ordering, and TTL invalidation across cache coordinator and index.",
+    "acceptance_criteria": [
+      "Cache enforces max_cost_bytes limit by evicting least recently used entries",
+      "Entries past ttl_seconds are invalidated on read and release byte capacity"
+    ],
+    "invariant_criteria": [
+      "Cache current_cost_bytes never exceeds max_cost_bytes under any insertion pattern",
+      "Items exceeding total cache capacity are rejected without wiping existing entries"
+    ],
+    "initial_file_hashes": {
+      "src/cache_entry.py": "958c610cf4025ebf9bcc90a75041d93611e0ab3204859648a637d047d0732e10",
+      "src/lru_index.py": "fbacd38a901b7375cc589b8cdec36f2898d89bfe1dbd171417f5071fdddfba0c",
+      "src/cache_coordinator.py": "0b6dae46c4b1b521ea08a559aa6294cf90c608f9cf7c32484435645520b48475"
+    },
+    "reference_file_hashes": {
+      "src/cache_entry.py": "fcb3a4a0340ce561e05bd410adb83959a435e8bc915d95a53135653c996180ab",
+      "src/lru_index.py": "95c51a17aed77c8f392b28965da8976437dcc4db4bba3d70c4dba85525739243",
+      "src/cache_coordinator.py": "d214813ce8620a54d21539d0f96190e764f42d95b21c9cc4e86f2030b551a09c"
+    },
+    "test_acceptance_hash": "d9f63d3472dbe98e733fc55f756971c678c9df818e437e516f1de1e1c18dd1d4",
+    "test_invariants_hash": "d992a34522f368a62e8421519d1dc0d8d6c9cae46feb2219e3edaf7e49b256c4",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/cache_entry.py",
+      "src/lru_index.py",
+      "src/cache_coordinator.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-calibration-09",
+      "tier": "Tier 1",
+      "domain_family": "Distributed Caching & Indexing",
+      "affected_files_count": 3,
+      "relevant_modules_count": 3,
+      "dependency_graph_characteristics": "Coordinated cache layers: cache_coordinator -> lru_index -> cache_entry",
+      "cross_boundary_contracts": "CacheEntry metadata schema with cost and TTL, double-linked LRU ordering, capacity-constrained coordinator",
+      "state_concurrency_requirements": "Order-preserving cache eviction under cumulative byte-cost thresholds and active TTL validation",
+      "expected_reasoning_horizon": "Synchronizing TTL eviction triggers in coordinator with cost-aware doubly-linked eviction index",
+      "expected_non_local_failure_modes": "Updating coordinator without cost fields in CacheEntry fails; patching index without coordinator TTL checking evicts valid entries instead of expired ones",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows memory limit exceeded in coordinator, leading to an edit that purges all keys without updating the LRU index recency state",
+      "why_not_merely_more_tokens": "Requires simultaneous contract updates across entry metadata, weighted LRU index, and coordinator eviction policies"
+    }
+  },
+  {
+    "task_id": "p8e-calibration-10",
+    "title": "Two-Phase Saga Orchestrator with Topological Compensation",
+    "tier": "Tier 2",
+    "domain_family": "Distributed Transactions & Sagas",
+    "description": "Implement reverse-order step compensation and failure lifecycle state machine across workflow orchestrator, journal, and workers.",
+    "acceptance_criteria": [
+      "Failed workflow triggers compensation of previous completed steps in exact reverse order",
+      "Successful workflow marks COMPLETED without invoking undo routines"
+    ],
+    "invariant_criteria": [
+      "An unhandled error inside a compensation step sets job state to COMPENSATION_FAILED",
+      "An empty worker list completes immediately with valid COMPLETED state"
+    ],
+    "initial_file_hashes": {
+      "src/job_state.py": "905798b1d9b5e807daa41a6bda3293a294075869e8c11124047a6ff91c3422a8",
+      "src/compensation_journal.py": "a35a69492a52689a9424d57dfa4e4d061538f0968029ec6128b07c0e5b833fb1",
+      "src/task_worker.py": "0686eca17e32f58f7a43cafebc9aeaeb1ec79bbf16ff6032790dcc7002fb1c77",
+      "src/job_orchestrator.py": "ee8ef57836316012676213abc433fdd785271d8ff9b6c64bfe1d78b185f9c5ec"
+    },
+    "reference_file_hashes": {
+      "src/job_state.py": "e77d6997c244d1366c73bae14d38e085d1007c86b6b5c6a0ecb8c7a202c04e52",
+      "src/compensation_journal.py": "5e64709b33dd4a20d7907783f762ddffb00f729567399d66a528fdd1700f3727",
+      "src/task_worker.py": "2db533deb87ffc02d6f5a5ade1c76ba257648b395ebec5d7736351fd985fbed1",
+      "src/job_orchestrator.py": "894b0f374e53d569fc71debdc4fc61477a660dcb4dc236b2779a36db2408c27f"
+    },
+    "test_acceptance_hash": "c97ba1b17c64999dc978a9e032587471be73b9b28ed6c48820703b754d15def0",
+    "test_invariants_hash": "d52e097de797020ea1f1a98c949bf23d10a55a289e4e580799fc2476342f23e3",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/job_state.py",
+      "src/compensation_journal.py",
+      "src/task_worker.py",
+      "src/job_orchestrator.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-calibration-10",
+      "tier": "Tier 2",
+      "domain_family": "Distributed Transactions & Sagas",
+      "affected_files_count": 4,
+      "relevant_modules_count": 4,
+      "dependency_graph_characteristics": "Saga orchestration graph: job_orchestrator -> compensation_journal -> task_worker -> job_state",
+      "cross_boundary_contracts": "Job and Step states (COMPENSATING, COMPENSATED), Journal inverse compensation registry, topological rollback",
+      "state_concurrency_requirements": "Sequential multi-step workflow execution with failover to reverse-order compensation and idempotent retries",
+      "expected_reasoning_horizon": "Coordinating failure detection in orchestrator with inverse action persistence in journal and state tracking",
+      "expected_non_local_failure_modes": "Failure in task worker leaves upstream step effects active if journal does not record compensations; orchestrator crashes if compensation state transitions are not defined",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows the step 3 execution exception, leading to a try-except in the worker that suppresses the failure without triggering rollback of steps 1 and 2",
+      "why_not_merely_more_tokens": "Requires implementing a four-component distributed saga pattern with topological compensation semantics"
+    }
+  },
+  {
+    "task_id": "p8e-calibration-11",
+    "title": "Hierarchical Lock Arbiter with Cycle-Based Deadlock Detection",
+    "tier": "Tier 2",
+    "domain_family": "Concurrency Control & Deadlock Prevention",
+    "description": "Implement shared/exclusive lock compatibility modes and DFS cycle detection in wait-for graph with automatic victim abort.",
+    "acceptance_criteria": [
+      "Shared read locks can be concurrently acquired while exclusive locks enforce mutual exclusion",
+      "Circular dependencies in wait-for graph trigger DeadlockException and abort victim transaction"
+    ],
+    "invariant_criteria": [
+      "An exclusive lock denies both shared and exclusive concurrent acquisition attempts",
+      "Releasing all active locks on a resource restores immediate availability for new acquisitions"
+    ],
+    "initial_file_hashes": {
+      "src/resource_graph.py": "403e9fde8c270861bf476f0ad8a228fa2e101367345f00f717472b579d49ab19",
+      "src/lock_grant.py": "9f7eb573e3af6c1f2d514afc64a124695aaf6ed55282ba69b941b70eb1a689ce",
+      "src/wait_for_detector.py": "7c6eec0d1bdf1b95d10afcd93a4471ce14912ab93b005bdc3b972f36c1efcc16",
+      "src/arbiter.py": "9eaf85a3ff2d86535cf14acb5f391bd31285d57a0e5fbc38c766c4eba9056f6d"
+    },
+    "reference_file_hashes": {
+      "src/resource_graph.py": "648beb86b5edce2d9df12a903fea7294206ff59739f28be89e89c8c10d157e96",
+      "src/lock_grant.py": "a493a70cd5c8367fc4f8482a8f33a54226e4b31f068420a631c7132565501c30",
+      "src/wait_for_detector.py": "01f9478d3ea2a60377d4481769c42d7942cc2f4223eb9783303055ec6c036330",
+      "src/arbiter.py": "564ceb37077a9ff5b1b8a58a5b2beca86e39c9574caa3707f9d8f87e5e60c798"
+    },
+    "test_acceptance_hash": "8d9f69f56e28cd1a838b90ef1c0251562b08a7184065d0c83836362aa540cb74",
+    "test_invariants_hash": "d13a4e59b094b8cc87f41afb3649cbaf5a64a78c9e611f7068e86ed4b8dab5c1",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/resource_graph.py",
+      "src/lock_grant.py",
+      "src/wait_for_detector.py",
+      "src/arbiter.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-calibration-11",
+      "tier": "Tier 2",
+      "domain_family": "Concurrency Control & Deadlock Prevention",
+      "affected_files_count": 4,
+      "relevant_modules_count": 4,
+      "dependency_graph_characteristics": "Lock arbitration graph: arbiter -> wait_for_detector -> lock_grant -> resource_graph",
+      "cross_boundary_contracts": "SHARED and EXCLUSIVE lock grant semantics, wait-for cycle graph detection, victim transaction abort",
+      "state_concurrency_requirements": "Concurrent multi-transaction lock acquisition, non-blocking shared reads, mutual exclusion on writes, and cycle abort",
+      "expected_reasoning_horizon": "Integrating shared/exclusive lock compatibility with dependency graph cycle detection in the arbiter",
+      "expected_non_local_failure_modes": "Granting lock without checking wait-for graph causes deadlock; patching arbiter without shared lock support in lock_grant causes read-read concurrency blocks",
+      "why_int5_alone_insufficient": "INT-5 localized traceback shows deadlock timeout; patching arbiter to simply grant all locks violates mutual exclusion invariants on shared/exclusive modes",
+      "why_not_merely_more_tokens": "Requires formal multi-resource concurrency coordinator with Tarjan/DFS cycle detection and grant mode tables"
+    }
+  },
+  {
+    "task_id": "p8e-calibration-12",
+    "title": "Resilient Connection Pool with Circuit Breaker and Graceful Drain",
+    "tier": "Tier 2",
+    "domain_family": "Resilient Connection Management & Fault Tolerance",
+    "description": "Implement three-state circuit breaker (CLOSED/OPEN/HALF_OPEN), faulty connection isolation, and graceful pool drain.",
+    "acceptance_criteria": [
+      "Consecutive health failures trip circuit breaker to OPEN, rejecting new acquires until HALF_OPEN reset",
+      "Pool drain marks in-flight leases as DRAINING and blocks new acquires until clean closure"
+    ],
+    "invariant_criteria": [
+      "Pool never allocates more connections than configured max_size limit",
+      "Connections flagged as FAULTY are isolated from normal lease rotation"
+    ],
+    "initial_file_hashes": {
+      "src/connection_state.py": "957bcc17444311abca54b830f66580d5a39b6e40375af659e8b717f7203969dc",
+      "src/circuit_breaker.py": "e6b2fffc126dc51e6fba7a1ef0eae6855c78e0e39d2d3b4291a3ea45d60fe8f5",
+      "src/health_monitor.py": "cdb63d895065ed5ac6f6b925e17f8ae4d0298ddede09708ee4d996d994b6fc75",
+      "src/connection_pool.py": "41bebc4e35efda469b82d2f2ae8b9e92f926e38d8ea8bd90b9dbf51919c27ffb"
+    },
+    "reference_file_hashes": {
+      "src/connection_state.py": "81536931f71dcee60e2dbf916040a0c5fca60b8d4e7c327a3414ca4f0315ca79",
+      "src/circuit_breaker.py": "028261379b649c5cbed916b9f74ed22bc8281fab3ef1a21608332b6b9461a661",
+      "src/health_monitor.py": "7168edf4a11082c99a625d95317a8a0071fc7e1871e094e78d803eace94a5dcd",
+      "src/connection_pool.py": "66a73bde03214e6f667d6daae5d7916728f06e3bf5f5030924597f12810bebdd"
+    },
+    "test_acceptance_hash": "14eb86192dc3151ccf8a9ddc4805ee2e1122bc7539b6f58476e8b874cc9b3cca",
+    "test_invariants_hash": "fb7f3cb352f1e072dff14468bf09d526a1d01d15d46f68592aadc12e9fb2865f",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/connection_state.py",
+      "src/circuit_breaker.py",
+      "src/health_monitor.py",
+      "src/connection_pool.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-calibration-12",
+      "tier": "Tier 2",
+      "domain_family": "Resilient Connection Management & Fault Tolerance",
+      "affected_files_count": 4,
+      "relevant_modules_count": 4,
+      "dependency_graph_characteristics": "Stateful pool architecture: connection_pool -> health_monitor -> circuit_breaker -> connection_state",
+      "cross_boundary_contracts": "ConnectionState lifecycle enum, CircuitBreaker state transitions (CLOSED, OPEN, HALF_OPEN), graceful drain timeout",
+      "state_concurrency_requirements": "Lease borrowing/return, failover to HALF_OPEN canary trial on reset timeout, and non-destructive pool drain",
+      "expected_reasoning_horizon": "Reconciling connection state transitions with circuit breaker trip triggers and graceful drain queuing",
+      "expected_non_local_failure_modes": "Failing to handle HALF_OPEN in circuit breaker permanently locks pool; pool shutdown aborts active leases if drain state is missing in connection_state",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows CircuitBreakerOpenError, leading to an edit that bypasses circuit checking entirely, violating isolation invariants",
+      "why_not_merely_more_tokens": "Requires synchronized coordination of a 4-state lifecycle machine, trip/reset timers, and async drain protocols"
+    }
+  },
+  {
+    "task_id": "p8e-calibration-13",
+    "title": "Bi-Directional Schema Evolution with Dual-Writing and Divergence Guard",
+    "tier": "Tier 3",
+    "domain_family": "Schema Evolution & Dual-Write Systems",
+    "description": "Implement loss-less bi-directional schema migration adapter, dual-write synchronization with divergence tracking, and unified query facade.",
+    "acceptance_criteria": [
+      "Writes to legacy V1 schema automatically populate modern V2 schema and vice-versa",
+      "Clients querying V1 or V2 retrieve accurate synthesized representations across both stores"
+    ],
+    "invariant_criteria": [
+      "Single-word names and partial addresses are handled without indexing exceptions",
+      "Dual-writer maintains zero divergence during valid cross-version mutations"
+    ],
+    "initial_file_hashes": {
+      "src/v1_schema.py": "58f6fc3240f4dd7c8d982171f750de76f70f6e4bcadc8b028be8f85a6584ae87",
+      "src/v2_schema.py": "de04a85ff62986219add04e6fa91f6631de58677257ed6214692ea71b675fef9",
+      "src/migration_adapter.py": "71f32e68ef4db5d4618a41e46cf4b6a007a804bcc5b83bc2de131024eb3a8232",
+      "src/dual_writer.py": "7b64cc9519a73c200d3a584dc8f2272f309f446e5110aa48baed7bfd2fe4c681",
+      "src/schema_facade.py": "68501e47fd64d8bd70b129f80562800bbcda0f5a11043c7dbf2b7c7af711d714"
+    },
+    "reference_file_hashes": {
+      "src/v1_schema.py": "21dfda1f3a4b066545924116b2a1ebddc42ccf93c56693f7255851bc2ced50f6",
+      "src/v2_schema.py": "34817de4110818d40d026373f21b6c0da771ebfc19a355869d16a4cb67c4ab33",
+      "src/migration_adapter.py": "a32910736c49dac1ae0285958b13ca512b451e9ccca5ddf70132288f26648060",
+      "src/dual_writer.py": "9786915a6fd5508ae7cdbf529eed231215ef0773232018dffbf6f886690b02bf",
+      "src/schema_facade.py": "20e75f9ce87680433df78a87dbdac5b40b7eaf35a8f2461fe945c08ceb74ecfd"
+    },
+    "test_acceptance_hash": "936d7baa240a05d69345c3f42fc2c09bc5b9ca1f1f7fc19bdf8a2b48955f3216",
+    "test_invariants_hash": "3bb2b9d65f4b45281992cb208e00dcabb744518e817adf5f9f6a7ff0b35a1f3e",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/v1_schema.py",
+      "src/v2_schema.py",
+      "src/migration_adapter.py",
+      "src/dual_writer.py",
+      "src/schema_facade.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-calibration-13",
+      "tier": "Tier 3",
+      "domain_family": "Schema Evolution & Dual-Write Systems",
+      "affected_files_count": 5,
+      "relevant_modules_count": 5,
+      "dependency_graph_characteristics": "Dual-write facade pattern: schema_facade -> dual_writer -> migration_adapter -> (v1_schema, v2_schema)",
+      "cross_boundary_contracts": "Bi-directional V1/V2 schema conversion contracts, dual-write divergence detection, unified query facade",
+      "state_concurrency_requirements": "Dual-write consistency across shadow storage, divergence logging, and transparent cross-version queries",
+      "expected_reasoning_horizon": "Reconciling multi-module schema mapping with dual-store divergence detection and unified client facades",
+      "expected_non_local_failure_modes": "V1->V2 transform without bi-directional V2->V1 breaks dual-writing; patching facade alone leaves data store inconsistent",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows missing last_name in V2 adapter; patching V2 alone fails when dual_writer attempts V2->V1 backward synchronization",
+      "why_not_merely_more_tokens": "Requires synchronized coordination of 5 distinct modules supporting loss-less bi-directional schema evolution"
+    }
+  },
+  {
+    "task_id": "p8e-calibration-14",
+    "title": "Event Sourcing Aggregate with Snapshot Checkpointing and Concurrency Guard",
+    "tier": "Tier 3",
+    "domain_family": "Event Sourcing & CQRS Projections",
+    "description": "Implement optimistic concurrency sequence enforcement, snapshot state checkpoints, and aggregate business rule invariants.",
+    "acceptance_criteria": [
+      "Aggregates can be reconstituted from snapshot checkpoints plus forward-replayed events",
+      "Event store raises ConcurrencyConflictError when appending events with out-of-order sequence numbers"
+    ],
+    "invariant_criteria": [
+      "Business rule violations (insufficient funds, frozen account) abort without corrupting sequence numbers",
+      "Reconstituted aggregate state precisely matches uninterrupted active execution state"
+    ],
+    "initial_file_hashes": {
+      "src/event_envelope.py": "2d45a4bc5688e9f667f1c11dca973bab041a62c76c9ceb941fc228ebb42eed41",
+      "src/event_store.py": "cc68369b4c944415e6c215591a71b75a0c7a122c7b8dbcd1bc153f4a790c81ca",
+      "src/snapshot_manager.py": "6c94836bc2caf4653d4ad07dcc8747a6fddd23400ab81c767e8e2ce472a0685a",
+      "src/projection_engine.py": "fbc1c205de14354e1020e00f031229a6ef54b080ae68871be73925d276760c78",
+      "src/aggregate_root.py": "eb2e8f1476728da94553cceb72203eef0f3d92e1da65dec51f171b455fd5c420"
+    },
+    "reference_file_hashes": {
+      "src/event_envelope.py": "be8c4ed0fabc1fc30e1bf009651cde9705cd2556b429f55e899c74a8d55e53ad",
+      "src/event_store.py": "d3f16197c44d8ad3a041ee9929533b1cb511b2e50bce15a457438a5bdc30974a",
+      "src/snapshot_manager.py": "83b71ed63f9d4685ce2e098c7de66c2c4d92d4fa2c18daa1dc6289365917877c",
+      "src/projection_engine.py": "7ab39feaca8f601cd8116c7fa56dcf89aa0ce07a5930894a03d4389c09068fcb",
+      "src/aggregate_root.py": "13d50d321a22b2e215682992da419bebf8cba9cf20a68825ef47d65e69f75851"
+    },
+    "test_acceptance_hash": "54c1bac43e4db75cf71e8cb313efe23cf788a37600e73bf4dc719147da753e6b",
+    "test_invariants_hash": "187a8f31c7b0edb6d6d5e86bd9bf23c91ffaa0daf1441a353682cbe5d987f3d3",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/event_envelope.py",
+      "src/event_store.py",
+      "src/snapshot_manager.py",
+      "src/projection_engine.py",
+      "src/aggregate_root.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-calibration-14",
+      "tier": "Tier 3",
+      "domain_family": "Event Sourcing & CQRS Projections",
+      "affected_files_count": 5,
+      "relevant_modules_count": 5,
+      "dependency_graph_characteristics": "CQRS pipeline: aggregate_root -> projection_engine -> snapshot_manager -> event_store -> event_envelope",
+      "cross_boundary_contracts": "Versioned EventEnvelope schema, optimistic concurrency sequence checking, snapshot checkpoints, state reconstitution",
+      "state_concurrency_requirements": "Strict monotonically increasing sequence numbers, conflict rejection, and snapshot-bounded event replay",
+      "expected_reasoning_horizon": "Reconciling sequence validation across event store, snapshot persistence, and domain aggregate business logic",
+      "expected_non_local_failure_modes": "Snapshot manager missing sequence check causes duplicate event replay; event store missing sequence lock allows conflicting writes",
+      "why_int5_alone_insufficient": "INT-5 localized traceback highlights balance mismatch during replay, tempting an in-place mutation in the aggregate without fixing replay boundary in projection_engine",
+      "why_not_merely_more_tokens": "Requires multi-component consistency across event envelope, store concurrency, snapshot manager, projection engine, and domain aggregate"
+    }
+  },
+  {
+    "task_id": "p8e-calibration-15",
+    "title": "Plugin Extension System with Least-Privilege Sandboxing and Leak Guard",
+    "tier": "Tier 3",
+    "domain_family": "Plugin Architecture & Capability Sandboxing",
+    "description": "Implement capability verification against system policies, handle leak tracking on plugin teardown, and dependency validation.",
+    "acceptance_criteria": [
+      "Plugins requesting undeclared or system-denied capabilities raise CapabilityDeniedError",
+      "Plugins leaving unclosed resource handles trigger ResourceLeakError on unload"
+    ],
+    "invariant_criteria": [
+      "Plugins with unmet dependencies are blocked from registration with MissingDependencyError",
+      "Plugins performing clean handle closure unload without raising errors"
+    ],
+    "initial_file_hashes": {
+      "src/plugin_contract.py": "9a8a6370c7b198954df1914e0b978ff7b1de1491a436dfa9fc7cff6c970bc722",
+      "src/sandbox_policy.py": "2b8a2e01dcd89baa42f51d4297ec45e522b6f101bf27bcdaa5d7bb1c6c68513a",
+      "src/resource_tracker.py": "2a4812de5fb971e77f7f29c981a108eb8102f010ef3b99ef224fff19f5932a50",
+      "src/plugin_runtime.py": "c0aecd07d81c40007798cf3014ff08f104ca8a18c91cd34bbef6f379e2b13ae5",
+      "src/extension_manager.py": "b59b583276fd48cbfd994d5c1e05e8d01ea021fe110333d6ba015f1adb902caf"
+    },
+    "reference_file_hashes": {
+      "src/plugin_contract.py": "d63b79fd3fb559de6d7463998ebfd8ad6cb6b5e288ad7fec7cc61f5ec094c889",
+      "src/sandbox_policy.py": "ce613cd12d66ae6be3549e5cbb3036c08e26f27932495d2f4a96fdf697c87270",
+      "src/resource_tracker.py": "c30e57dc80af167823ef52441688e0f80b259af0ef8a37a2d16ae82f657a41ca",
+      "src/plugin_runtime.py": "105731db6e4e1a4989b0badedaa897df352ef9a0485b2549126a79f0a4609a3f",
+      "src/extension_manager.py": "3f95723145cb554f2ef99deefb1f05d669e2136d0dd83d65d21ec2c05283be71"
+    },
+    "test_acceptance_hash": "e243621f51346eb073b49235d8d53fa437643efb56bc591486e2a8d181b8e9e8",
+    "test_invariants_hash": "ef3d14c7a26b9f0d71d79397c0967c4eeb33209ff2e5a947401eef73d7a70dde",
+    "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+    "expected_files": [
+      "src/plugin_contract.py",
+      "src/sandbox_policy.py",
+      "src/resource_tracker.py",
+      "src/plugin_runtime.py",
+      "src/extension_manager.py"
+    ],
+    "difficulty_record": {
+      "task_id": "p8e-calibration-15",
+      "tier": "Tier 3",
+      "domain_family": "Plugin Architecture & Capability Sandboxing",
+      "affected_files_count": 5,
+      "relevant_modules_count": 5,
+      "dependency_graph_characteristics": "Modular runtime system: extension_manager -> plugin_runtime -> resource_tracker -> sandbox_policy -> plugin_contract",
+      "cross_boundary_contracts": "IPlugin capability declaration, sandbox permission verification, resource leak detection, topological dependency order",
+      "state_concurrency_requirements": "Sandboxed plugin execution with handle tracking, leak audit upon unload, and clean lifecycle teardown",
+      "expected_reasoning_horizon": "Coordinating capability verification with resource handle tracking and dependency resolution across 5 modules",
+      "expected_non_local_failure_modes": "Plugin executes without capability check if sandbox_policy is bypassed; unclosed handles cause leak audit failure if resource_tracker is uncoordinated",
+      "why_int5_alone_insufficient": "INT-5 localized traceback highlights a capability error in runtime, prompting local permission bypass that causes subsequent resource leak detection and lifecycle tests to fail",
+      "why_not_merely_more_tokens": "Requires simultaneous architecture coordination across plugin interfaces, sandbox policies, resource trackers, and extension lifecycles"
+    }
+  }
+]

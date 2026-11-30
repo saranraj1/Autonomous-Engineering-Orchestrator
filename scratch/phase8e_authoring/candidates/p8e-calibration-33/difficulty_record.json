@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-33",
+  "tier": "Tier 1",
+  "domain_family": "Telemetry & Structural Observability",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Hierarchical logger cascade: RedactionPolicy <- LogRecordFormatter <- CascadeLogger",
+  "cross_boundary_contracts": "Case-insensitive redaction matching, recursive JSON sanitization traversal, threshold level filtering",
+  "state_concurrency_requirements": "Synchronous log capture buffer and deterministic parent propagation",
+  "expected_reasoning_horizon": "Recursive tree traversal for data sanitization, regex substitution, multi-node logger threshold propagation",
+  "expected_non_local_failure_modes": "Fixing regex redaction without recursive JSON traversal leaves nested keys unmasked; fixing threshold in logger leaves formatter leaking sensitive strings",
+  "why_int5_alone_insufficient": "Requires simultaneous coordination across regex masking rules, JSON serializer traversal, and threshold cascade trees",
+  "why_not_merely_more_tokens": "Requires rigorous case-insensitive security redaction and hierarchical threshold guarantees across 3 coupled modules"
+}

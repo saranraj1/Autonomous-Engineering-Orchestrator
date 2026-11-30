@@ -1,0 +1,49 @@
+{
+  "task_id": "p8e-candidate-04",
+  "title": "Resilient Leased Lock Manager with Auto-Renewal Heartbeat",
+  "tier": "Tier 2",
+  "domain_family": "State-Machine Correctness",
+  "description": "Synchronize lease state transitions, TTL expirations, and auto-renewal between lock manager and heartbeat worker.",
+  "acceptance_criteria": [
+    "LockManager.acquire must allocate leased locks with monotonic fencing tokens",
+    "HeartbeatWorker.heartbeat_tick must auto-renew active leases before TTL expiry"
+  ],
+  "invariant_criteria": [
+    "Mutual exclusion must prevent concurrent holders while lease is active",
+    "Releasing an expired lease must not release a lock acquired by a subsequent client",
+    "Fencing tokens must be strictly monotonically increasing"
+  ],
+  "initial_file_hashes": {
+    "src/clock.py": "4bfb506a6e5c989a751254f8c8191bbbf4b09725bdf14c0f47e1a87cdd7c5370",
+    "src/lease.py": "4ca40c42174d285c818d29cbd236ce4a1166e17a5bb1ec2245846ff72abd70c1",
+    "src/heartbeat.py": "2770aad56227684274ed276b23d2c11db47534b73fe71260ae0dedd8d99b7212",
+    "src/lock_manager.py": "5729b12650a7cdc4bab1151aebe4bc54e5ed88dfb08074336f6597f954a0dfa2"
+  },
+  "reference_file_hashes": {
+    "src/clock.py": "4bfb506a6e5c989a751254f8c8191bbbf4b09725bdf14c0f47e1a87cdd7c5370",
+    "src/lease.py": "4ca40c42174d285c818d29cbd236ce4a1166e17a5bb1ec2245846ff72abd70c1",
+    "src/heartbeat.py": "3f6ebc2a899e8b96224f6d809d0323f8d68e373d7ddd54048c01cb319aad5df7",
+    "src/lock_manager.py": "15926076b19ea7283546f7aabee2affb53ed52e4e3bf2ce708f72d72c733b03f"
+  },
+  "test_acceptance_hash": "d906ac8b6e2032716c5466447f756871c68afd036ff6ccd96ed4da07e28258cf",
+  "test_invariants_hash": "3993eba885b622dd6d5fff4be3e23a4a4cb2929363072d96598ebf4e7fc15925",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/heartbeat.py",
+    "src/lock_manager.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-candidate-04",
+    "tier": "Tier 2",
+    "domain_family": "State-Machine Correctness",
+    "affected_files_count": 4,
+    "relevant_modules_count": 4,
+    "dependency_graph_characteristics": "Monotonic clock drives lease lifecycle across lock manager and heartbeat worker",
+    "cross_boundary_contracts": "Lease state transition enum, HeartbeatWorker renewal callbacks, FencingToken monotonicity",
+    "state_concurrency_requirements": "Time-based lease expiration, mutual exclusion, fencing token generation, and split-brain prevention",
+    "expected_reasoning_horizon": "Synchronizing lease state machine across background heartbeat and lock manager clock checks",
+    "expected_non_local_failure_modes": "Heartbeat renews already expired lease, causing split-brain fencing tokens and invalid lock release",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows failure in heartbeat, leading to a patch that violates lock manager mutual exclusion",
+    "why_not_merely_more_tokens": "State-machine transitions require coordinated handling across clock, lease, lock manager, and heartbeat"
+  }
+}

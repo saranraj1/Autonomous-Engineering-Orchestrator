@@ -1,0 +1,53 @@
+{
+  "task_id": "p8e-calibration-18",
+  "title": "Zero-Downtime Online Schema Migration with Dual-Column Shadowing and Backfill",
+  "tier": "Tier 3",
+  "domain_family": "Database Migrations & Storage Engines",
+  "description": "Implement zero-downtime online schema migration with shadow writing, idempotent backfill, and cutover safety verification.",
+  "acceptance_criteria": [
+    "MigrationCoordinator orchestrates through SHADOW_WRITE, BACKFILL, and CUTOVER phases",
+    "In CUTOVER phase, read_effective_column returns transformed values for all rows"
+  ],
+  "invariant_criteria": [
+    "Cutover is rejected with MigrationSafetyError if backfill is incomplete",
+    "Concurrent live updates take precedence and are not overwritten by backfill"
+  ],
+  "initial_file_hashes": {
+    "src/table_schema.py": "2118bcd23cc433b06546e47da4f071c2c69378abb9a2e40d1ab01b62422fb64f",
+    "src/record_codec.py": "cb12ae155ad953158f11ff0d622cb825aa2affc63331f3f41664fc25646ddf51",
+    "src/shadow_writer.py": "b6b1f638ca0f752fc7e87c7393c002f21429f31e1e70567cf61f7318769345a4",
+    "src/backfill_cursor.py": "f60e7b8737e23d6b04aedd43f249cb5facbca8aadc6c02851ff8c41635441e0e",
+    "src/migration_coordinator.py": "780edfe00e722fbaca05a86f794b1922bc4cd056a6f18fa33b4ea76eaf22e544"
+  },
+  "reference_file_hashes": {
+    "src/table_schema.py": "5651bd1bc4cf8a70876ccfd1131e210326cdccd0ceb0a33a212baec64df6d10e",
+    "src/record_codec.py": "86d1fbe6e1d887ec84c258ce0455e1a1c0a87e1bbb9e656b4c24c8feccbe5405",
+    "src/shadow_writer.py": "5f79cb10d7095a6d9624d6d7077266bbad8dca4f62fefbe42c35d9d807e57fcb",
+    "src/backfill_cursor.py": "2fd47d9cbb9385363d7bf76232e814e5a3942e49ebef795042abb095f721aba2",
+    "src/migration_coordinator.py": "e96755951f5f891f43db409fe55641f80b2a91da97db0af41de6387df19b3524"
+  },
+  "test_acceptance_hash": "8d8464e1216659286431e1d4d25fd5cb7ab7f8b4e1fa7b0b1ffd49c26c23e1f5",
+  "test_invariants_hash": "d5998a484bddb2a586c90580fed14545d43cd44abdf707fcdb7ccd8f7805594a",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/backfill_cursor.py",
+    "src/migration_coordinator.py",
+    "src/record_codec.py",
+    "src/shadow_writer.py",
+    "src/table_schema.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-18",
+    "tier": "Tier 3",
+    "domain_family": "Database Migrations & Storage Engines",
+    "affected_files_count": 5,
+    "relevant_modules_count": 5,
+    "dependency_graph_characteristics": "Online migration pipeline: migration_coordinator -> (shadow_writer, backfill_cursor, table_schema, record_codec)",
+    "cross_boundary_contracts": "Schema shadow metadata dictionary, RecordCodec transform contract, MigrationSafetyError protocol",
+    "state_concurrency_requirements": "Concurrent write mirroring, backfill idempotency, multi-phase lifecycle state machine (SHADOW_WRITE -> BACKFILL -> CUTOVER)",
+    "expected_reasoning_horizon": "Synchronizing synchronous dual-write interceptor, asynchronous batch backfill, and strict cutover gate across 5 files",
+    "expected_non_local_failure_modes": "Patching coordinator alone leaves shadow writes unmirrored on update; patching shadow writer alone fails backfill idempotency check",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows MigrationSafetyError or assertion failure in coordinator, hiding the 5-file dual-write coordination requirement",
+    "why_not_merely_more_tokens": "Requires understanding data migration lifecycles, shadow writes, and non-blocking backfill coordination across the entire storage layer"
+  }
+}

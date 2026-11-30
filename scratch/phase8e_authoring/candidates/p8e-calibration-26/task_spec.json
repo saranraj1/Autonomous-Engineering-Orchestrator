@@ -1,0 +1,47 @@
+{
+  "task_id": "p8e-calibration-26",
+  "title": "Bounded Circular Ring-Buffer with Watermark Event Notifications and Backpressure Signaling",
+  "tier": "Tier 1",
+  "domain_family": "Producer-Consumer Buffering & Flow Control",
+  "description": "Implement bounded circular ring buffer with head/tail index wrapping, watermark hysteresis event alerts, and backpressure error signaling.",
+  "acceptance_criteria": [
+    "Elements pushed to circular buffer are retrieved in strict FIFO ordering",
+    "Crossing high and low fill thresholds triggers HIGH_WATERMARK and LOW_WATERMARK event notifications"
+  ],
+  "invariant_criteria": [
+    "Offering items beyond buffer capacity raises BackpressureExceededError without corrupting buffer state",
+    "Failed overflow offers leave existing elements intact and queue depth unchanged"
+  ],
+  "initial_file_hashes": {
+    "src/watermark_notifier.py": "3ce2ec08d330cb9a5dad5044b51a666438f9094232622e7fee1b58e99148d6d5",
+    "src/ring_buffer_core.py": "47d88af3512c572b2d5128a47e01165cf6b05799961121ad116cf05676c50f2f",
+    "src/channel_flow_controller.py": "245b73cd6036e672f9882b0078146ce0b86b78bbfcc3bb1057d2ebe081f475b0"
+  },
+  "reference_file_hashes": {
+    "src/watermark_notifier.py": "0b4f9182bba56d37c76e87f861607aaa0a2d658026dc658f3614307cec3ec5c3",
+    "src/ring_buffer_core.py": "afd7c7f8a7d4d337c5ac781ba4fe7872c564f68d105f490aa80b6a4a92fecd4f",
+    "src/channel_flow_controller.py": "06ecc8a6ffa161196fb90a5645d389c1703d53d05684e8e2d0a358c0469257ad"
+  },
+  "test_acceptance_hash": "0c8b27718656d10a34a16356b83b3db9c9e06906f5e54165ad32323d55b0dde4",
+  "test_invariants_hash": "c03c40844913b94bb2ce34a2b6a44d688116fd04d36f5c91c3e485bd1b7c2925",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/channel_flow_controller.py",
+    "src/ring_buffer_core.py",
+    "src/watermark_notifier.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-26",
+    "tier": "Tier 1",
+    "domain_family": "Producer-Consumer Buffering & Flow Control",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Producer-consumer pipeline: channel_flow_controller -> (ring_buffer_core, watermark_notifier)",
+    "cross_boundary_contracts": "BackpressureExceededError contract, WatermarkNotifier alert states, RingBuffer pointer arithmetic",
+    "state_concurrency_requirements": "Head/tail circular array indexing coordinated with watermark hysteresis threshold tracking",
+    "expected_reasoning_horizon": "Synchronizing circular buffer head/tail wrap, backpressure overflow protection, and watermark alert transitions across 3 files",
+    "expected_non_local_failure_modes": "Patching controller without circular pointer wrap causes buffer leakage; patching buffer without watermark evaluation drops flow control signals",
+    "why_int5_alone_insufficient": "INT-5 localized trace only catches buffer full index error, inducing local array resizing that destroys circular capacity and backpressure contracts",
+    "why_not_merely_more_tokens": "Requires understanding circular array arithmetic, backpressure flow semantics, and hysteresis threshold event tracking across 3 modules"
+  }
+}

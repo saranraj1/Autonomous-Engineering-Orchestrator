@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-38",
+  "tier": "Tier 1",
+  "domain_family": "Constraint Satisfaction & Dependency Resolution",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Hierarchical solver pipeline (solver -> evaluator -> semver parser)",
+  "cross_boundary_contracts": "Semantic version parsing tuple and comparator protocol across solver modules",
+  "state_concurrency_requirements": "Stateless deterministic range intersection and resolution algebra",
+  "expected_reasoning_horizon": "SemVer 2.0 range bounds and multi-constraint intersection across 3 modules",
+  "expected_non_local_failure_modes": "Single-file patch to parser or evaluator breaks caret bounds or resolution order",
+  "why_int5_alone_insufficient": "Local traceback does not expose multi-version range conflict semantics",
+  "why_not_merely_more_tokens": "Requires rigorous algebraic SemVer comparison and constraint handling across 3 files"
+}

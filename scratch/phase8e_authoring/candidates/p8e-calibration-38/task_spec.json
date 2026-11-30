@@ -1,0 +1,49 @@
+{
+  "task_id": "p8e-calibration-38",
+  "title": "Semantic Version Range Constraint Solver & Compatibility Matrix",
+  "tier": "Tier 1",
+  "domain_family": "Constraint Satisfaction & Dependency Resolution",
+  "description": "Implement a SemVer 2.0 dependency constraint solver supporting caret, tilde, and comparison operators with multi-constraint intersection across 3 files.",
+  "acceptance_criteria": [
+    "Solver resolves highest available version satisfying multiple intersecting constraints.",
+    "Caret (^) and tilde (~) range operators enforce correct SemVer 2.0 upper bound limits.",
+    "Unsatisfiable constraint combinations raise VersionConflictError with descriptive message."
+  ],
+  "invariant_criteria": [
+    "SemVer comparison enforces numerical precedence rather than lexical string comparison.",
+    "Zero-major caret constraints (^0.2.3) strictly forbid minor version increments (>=0.3.0).",
+    "Parser correctly extracts major, minor, patch, and prerelease components without data loss."
+  ],
+  "initial_file_hashes": {
+    "src/semver_solver/solver.py": "5d3834ac5d583e37c9542fd930abc17bf5d3635f649f6a5e17b2f3f949767814",
+    "src/semver_solver/version_parser.py": "9d86877659cfbb90fa4b955fbf019197d188df2dc6e08e2b70d332f7677eaaec",
+    "src/semver_solver/constraint_evaluator.py": "7de1ed8695c02619be60df24344291dad282f2a57b1c77b0d1ac7ff332b8df7d"
+  },
+  "reference_file_hashes": {
+    "src/semver_solver/solver.py": "343f46ef1302888e93d7e32209ccce307bf745423a0eb0ee40cf58eb8b477021",
+    "src/semver_solver/version_parser.py": "a93c3e158ca5f3be97c964a8f5b025de25bf013c1b1f7efda2f9ec4aef107f91",
+    "src/semver_solver/constraint_evaluator.py": "c5d798264bb946979fe4d0a6ae8d0f6f9a8e200ea191acc82041aaed659fb028"
+  },
+  "test_acceptance_hash": "cb7503fda2655c3119c175d1cafff52389364d635df746a0acfd9b5d65f18ba7",
+  "test_invariants_hash": "7b813732e3c26f2c7a7c7453703e7cfdafedf3aa8d9391fe7d499db7889b4eac",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/semver_solver/solver.py",
+    "src/semver_solver/version_parser.py",
+    "src/semver_solver/constraint_evaluator.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-38",
+    "tier": "Tier 1",
+    "domain_family": "Constraint Satisfaction & Dependency Resolution",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Hierarchical solver pipeline (solver -> evaluator -> semver parser)",
+    "cross_boundary_contracts": "Semantic version parsing tuple and comparator protocol across solver modules",
+    "state_concurrency_requirements": "Stateless deterministic range intersection and resolution algebra",
+    "expected_reasoning_horizon": "SemVer 2.0 range bounds and multi-constraint intersection across 3 modules",
+    "expected_non_local_failure_modes": "Single-file patch to parser or evaluator breaks caret bounds or resolution order",
+    "why_int5_alone_insufficient": "Local traceback does not expose multi-version range conflict semantics",
+    "why_not_merely_more_tokens": "Requires rigorous algebraic SemVer comparison and constraint handling across 3 files"
+  }
+}

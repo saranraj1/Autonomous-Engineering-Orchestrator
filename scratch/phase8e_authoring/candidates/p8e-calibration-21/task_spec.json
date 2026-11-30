@@ -1,0 +1,50 @@
+{
+  "task_id": "p8e-calibration-21",
+  "title": "Priority Task Queue with Exponential Retry Backoff and Dead-Letter Isolation",
+  "tier": "Tier 2",
+  "domain_family": "Asynchronous Task Queues & Schedulers",
+  "description": "Implement priority task queue dispatcher with exponential retry backoff delay and dead-letter quarantine isolation.",
+  "acceptance_criteria": [
+    "Tasks are dispatched strictly in descending priority order",
+    "Failed tasks are rescheduled with exponential retry backoff timestamps"
+  ],
+  "invariant_criteria": [
+    "Tasks exceeding max retry limits are quarantined in dead-letter queue and never dropped",
+    "Tasks scheduled in the future are never dispatched ahead of their scheduled epoch"
+  ],
+  "initial_file_hashes": {
+    "src/task_envelope.py": "3c116ca0928eda28044a87b3d6218b5ca28845b2d007c72eebfffe326e0c4dda",
+    "src/priority_heap.py": "467b643f350a177ab9642711537f1ab8f157a88c5c0ec6664764227e98e1474a",
+    "src/retry_backoff_policy.py": "1b0635edee839af07ae0bc7a7c035c72a41611c191d154b4c57cd8db001fb480",
+    "src/queue_dispatcher.py": "b517e9b4e4f7638ea83ddb4e4119142a4c9f3396ac6bf4b3004fe5aea4213f6c"
+  },
+  "reference_file_hashes": {
+    "src/task_envelope.py": "e4fa3d3fbccb4dc6e1d62a7ddb710dd85ff8e2f56ced90e209ea38e1ebb44c00",
+    "src/priority_heap.py": "4dbab01a5a3e58826530a8d599f68d632f7ab3b58b4b7c916e39acab800c5d17",
+    "src/retry_backoff_policy.py": "26c0ccdade5cd0c64a583105deaec05d72f75654e2e0d2f012fd04c92e283fb8",
+    "src/queue_dispatcher.py": "aef8cf62394108afdc5afa12d93e8e5788cb4577c41b51c09612018b56edfd03"
+  },
+  "test_acceptance_hash": "a0d018674a14649b53b9ecff1863485d3fde8c4a687f5f78474762cca84e969b",
+  "test_invariants_hash": "680fabe4be7c2c47078d3d93304fbe08c47c55781d26beb32e9f20d2230b0751",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/priority_heap.py",
+    "src/queue_dispatcher.py",
+    "src/retry_backoff_policy.py",
+    "src/task_envelope.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-21",
+    "tier": "Tier 2",
+    "domain_family": "Asynchronous Task Queues & Schedulers",
+    "affected_files_count": 4,
+    "relevant_modules_count": 4,
+    "dependency_graph_characteristics": "Queue dispatch graph: queue_dispatcher -> (priority_heap, retry_backoff_policy, task_envelope)",
+    "cross_boundary_contracts": "TaskEnvelope state transitions, PriorityHeap scheduling contract, RetryBackoffPolicy exponential delay",
+    "state_concurrency_requirements": "Task lifecycle state machine (PENDING -> RUNNING -> DEAD_LETTER) with timestamp-gated priority heap order",
+    "expected_reasoning_horizon": "Synchronizing task attempts tracking, priority heap comparator, exponential backoff calculation, and dead-letter queue routing across 4 files",
+    "expected_non_local_failure_modes": "Patching dispatcher alone leaves priority ordering inverted; patching heap alone fails dead-letter retention on exhausted attempts",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure in dispatch_next, prompting local fix that ignores dead-letter quarantine and backoff policies",
+    "why_not_merely_more_tokens": "Requires coordinating priority heap ordering, exponential backoff mathematics, and error lifecycle state machines across 4 separate modules"
+  }
+}

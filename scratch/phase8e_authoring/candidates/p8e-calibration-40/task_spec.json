@@ -1,0 +1,52 @@
+{
+  "task_id": "p8e-calibration-40",
+  "title": "Bounded Work-Stealing Task Scheduler with Thief Contention Arbitration",
+  "tier": "Tier 2",
+  "domain_family": "Concurrent Scheduling & Work-Stealing",
+  "description": "Implement a multi-worker work-stealing scheduler with thread-safe deque LIFO/FIFO semantics and peer victim arbitration across 4 files.",
+  "acceptance_criteria": [
+    "Scheduler completes all submitted tasks across worker pool without dropping jobs.",
+    "Work-stealing distributes tasks across idle workers when one worker's deque is exhausted.",
+    "Scheduler shuts down cleanly without thread leaks or unhandled exception crashes."
+  ],
+  "invariant_criteria": [
+    "WorkDeque enforces LIFO owner pop and FIFO thief steal under concurrent access.",
+    "Thief arbiter strictly excludes the requesting thief ID from candidate victim selection.",
+    "Tasks execute exactly once with zero duplicate task completions across all workers."
+  ],
+  "initial_file_hashes": {
+    "src/stealing_scheduler/scheduler.py": "f42b3b25954d85ab530a3480228b697b1936d5894b1817f8627637903b71cf5f",
+    "src/stealing_scheduler/worker_thread.py": "394b3048ddbbcfa67b54ec1406bd06fb5bf8cc179c79179f927cb42e9e4d8207",
+    "src/stealing_scheduler/work_deque.py": "25e16320de98a64ac2a59c714c6d99f6135474ffa7332459f191755fd859c26a",
+    "src/stealing_scheduler/thief_arbiter.py": "e66b1cf4c56d37956e43fe73a933c1f351c331172f90a27738bf8799d4b8e866"
+  },
+  "reference_file_hashes": {
+    "src/stealing_scheduler/scheduler.py": "fcbbfd3308c6a4bf2d04fff2d00614511e5d62e26164506255db46d8a8e3299c",
+    "src/stealing_scheduler/worker_thread.py": "6a0641dbb0adad536af387d6e8c3e514cd302fffbd535ef7fac1c2e513176b37",
+    "src/stealing_scheduler/work_deque.py": "7b85740c14627f8e438b60862e393860604294df4aa67f197be40e841c85c546",
+    "src/stealing_scheduler/thief_arbiter.py": "1b36f0ce39ef76c2d70c0e96d95849ad772adab04cd2e894171c9462bd1d472d"
+  },
+  "test_acceptance_hash": "1ed10d5ed0afc955bd337856c4587dcc656e1123981c755a976f9318a681e8f8",
+  "test_invariants_hash": "f8de173b5cd558de51c71601eca140bc6a358af1ba28b1a422c13df323a773e0",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/stealing_scheduler/scheduler.py",
+    "src/stealing_scheduler/worker_thread.py",
+    "src/stealing_scheduler/work_deque.py",
+    "src/stealing_scheduler/thief_arbiter.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-40",
+    "tier": "Tier 2",
+    "domain_family": "Concurrent Scheduling & Work-Stealing",
+    "affected_files_count": 4,
+    "relevant_modules_count": 4,
+    "dependency_graph_characteristics": "Concurrent thread network (scheduler -> worker -> work_deque & thief_arbiter)",
+    "cross_boundary_contracts": "Chase-Lev work deque protocol and thread-safe steal contract across 4 modules",
+    "state_concurrency_requirements": "Multi-threaded LIFO owner pop versus FIFO thief steal without duplicate execution",
+    "expected_reasoning_horizon": "Thread synchronization and load-balancing coordination across 4 distinct modules",
+    "expected_non_local_failure_modes": "Single-file patch to deque or arbiter fails victim exclusion or duplicate task prevention",
+    "why_int5_alone_insufficient": "Local trace does not expose concurrency races or idle thread steal starvation",
+    "why_not_merely_more_tokens": "Requires coordinated work-stealing concurrency primitives across 4 coupled files"
+  }
+}

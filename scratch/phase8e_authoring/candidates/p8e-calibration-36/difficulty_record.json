@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-36",
+  "tier": "Tier 3",
+  "domain_family": "Database Internals & Transaction Isolation",
+  "affected_files_count": 5,
+  "relevant_modules_count": 5,
+  "dependency_graph_characteristics": "Multi-layered storage engine: TransactionContext, VersionRecord, UndoLog, IsolationEngine, MVCCStore",
+  "cross_boundary_contracts": "Snapshot active transaction tables, undo chain pointer manipulation, first-committer-wins write-write conflict checks",
+  "state_concurrency_requirements": "Snapshot isolation, repeatable reads, atomic commit timestamps, vacuum version pruning",
+  "expected_reasoning_horizon": "Temporal visibility evaluation across 4-case matrix, undo log traversal, write set buffering, safe garbage collection",
+  "expected_non_local_failure_modes": "Fixing visibility without undo log chaining causes snapshot read corruption; fixing write conflict without rollback cleanup leaves abandoned version pointers",
+  "why_int5_alone_insufficient": "Demands simultaneous mastery of database isolation theory, temporal version graphs, conflict arbitration, and memory reclamation across 5 modules",
+  "why_not_merely_more_tokens": "Requires exact adherence to Postgres/InnoDB style MVCC snapshot isolation semantics across 5 tightly coupled modules"
+}

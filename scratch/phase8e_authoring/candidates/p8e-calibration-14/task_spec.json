@@ -1,0 +1,53 @@
+{
+  "task_id": "p8e-calibration-14",
+  "title": "Event Sourcing Aggregate with Snapshot Checkpointing and Concurrency Guard",
+  "tier": "Tier 3",
+  "domain_family": "Event Sourcing & CQRS Projections",
+  "description": "Implement optimistic concurrency sequence enforcement, snapshot state checkpoints, and aggregate business rule invariants.",
+  "acceptance_criteria": [
+    "Aggregates can be reconstituted from snapshot checkpoints plus forward-replayed events",
+    "Event store raises ConcurrencyConflictError when appending events with out-of-order sequence numbers"
+  ],
+  "invariant_criteria": [
+    "Business rule violations (insufficient funds, frozen account) abort without corrupting sequence numbers",
+    "Reconstituted aggregate state precisely matches uninterrupted active execution state"
+  ],
+  "initial_file_hashes": {
+    "src/event_envelope.py": "2d45a4bc5688e9f667f1c11dca973bab041a62c76c9ceb941fc228ebb42eed41",
+    "src/event_store.py": "cc68369b4c944415e6c215591a71b75a0c7a122c7b8dbcd1bc153f4a790c81ca",
+    "src/snapshot_manager.py": "6c94836bc2caf4653d4ad07dcc8747a6fddd23400ab81c767e8e2ce472a0685a",
+    "src/projection_engine.py": "fbc1c205de14354e1020e00f031229a6ef54b080ae68871be73925d276760c78",
+    "src/aggregate_root.py": "eb2e8f1476728da94553cceb72203eef0f3d92e1da65dec51f171b455fd5c420"
+  },
+  "reference_file_hashes": {
+    "src/event_envelope.py": "be8c4ed0fabc1fc30e1bf009651cde9705cd2556b429f55e899c74a8d55e53ad",
+    "src/event_store.py": "d3f16197c44d8ad3a041ee9929533b1cb511b2e50bce15a457438a5bdc30974a",
+    "src/snapshot_manager.py": "83b71ed63f9d4685ce2e098c7de66c2c4d92d4fa2c18daa1dc6289365917877c",
+    "src/projection_engine.py": "7ab39feaca8f601cd8116c7fa56dcf89aa0ce07a5930894a03d4389c09068fcb",
+    "src/aggregate_root.py": "13d50d321a22b2e215682992da419bebf8cba9cf20a68825ef47d65e69f75851"
+  },
+  "test_acceptance_hash": "54c1bac43e4db75cf71e8cb313efe23cf788a37600e73bf4dc719147da753e6b",
+  "test_invariants_hash": "187a8f31c7b0edb6d6d5e86bd9bf23c91ffaa0daf1441a353682cbe5d987f3d3",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/event_envelope.py",
+    "src/event_store.py",
+    "src/snapshot_manager.py",
+    "src/projection_engine.py",
+    "src/aggregate_root.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-14",
+    "tier": "Tier 3",
+    "domain_family": "Event Sourcing & CQRS Projections",
+    "affected_files_count": 5,
+    "relevant_modules_count": 5,
+    "dependency_graph_characteristics": "CQRS pipeline: aggregate_root -> projection_engine -> snapshot_manager -> event_store -> event_envelope",
+    "cross_boundary_contracts": "Versioned EventEnvelope schema, optimistic concurrency sequence checking, snapshot checkpoints, state reconstitution",
+    "state_concurrency_requirements": "Strict monotonically increasing sequence numbers, conflict rejection, and snapshot-bounded event replay",
+    "expected_reasoning_horizon": "Reconciling sequence validation across event store, snapshot persistence, and domain aggregate business logic",
+    "expected_non_local_failure_modes": "Snapshot manager missing sequence check causes duplicate event replay; event store missing sequence lock allows conflicting writes",
+    "why_int5_alone_insufficient": "INT-5 localized traceback highlights balance mismatch during replay, tempting an in-place mutation in the aggregate without fixing replay boundary in projection_engine",
+    "why_not_merely_more_tokens": "Requires multi-component consistency across event envelope, store concurrency, snapshot manager, projection engine, and domain aggregate"
+  }
+}

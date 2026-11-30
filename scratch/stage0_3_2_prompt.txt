@@ -1,0 +1,156 @@
+<USER_REQUEST>
+/gstack # AEO Stage 0.3.2 — Python Script Argument Identification Audit
+
+## Role
+
+Act as a senior Python runtime-security engineer conducting a narrowly scoped adversarial audit of the existing Autonomous Engineering Orchestrator (AEO).
+
+The Stage 0.3.1 remediation added a pre-spawn check in `LocalWorkspaceActionRuntime._execute_command` that identifies a Python script argument by selecting the first token that does not begin with `-`.
+
+Audit whether this reliably identifies the actual script target for the Python invocation forms AEO permits.
+
+**This phase is audit-first. Do not modify production code unless the audit establishes a concrete defect and a minimal fix is explicitly authorized later.**
+
+## 1. Preserve Repository State
+
+Before inspection:
+
+1. Record the current branch, HEAD, and `git status --short`.
+2. Preserve all pre-existing changes, untracked files, tests, and reports.
+3. Do not reset, clean, stash, commit, or switch branches.
+4. Do not execute untrusted scripts outside isolated temporary directories.
+5. Do not use external APIs or model-provider calls.
+6. Do not run the overnight orchestrator or enable autonomous approval.
+
+Keep any temporary probes under `scratch/`. Do not overwrite historical reports.
+
+## 2. Trace the Actual Command Pipeline
+
+Inspect:
+
+- `src/runtime/local_action_runtime.py`
+- `src/policies/confinement.py`
+- `src/verification/engine.py`
+- All callers of `_execute_command`
+- All subprocess creation paths reachable from the affected runtime
+
+Trace the command from its original string through tokenization, policy validation, script-path identification, and `asyncio.create_subprocess_exec`.
+
+Determine whether policy validation and the pre-spawn check interpret the command identically. Identify the exact Python invocation forms that the existing allowlist permits.
+
+Do not assume that every token beginning with `-` is an option or that the first non-option token is always the script filename.
+
+## 3. Audit Python Invocation Forms
+
+At minimum, analyze the following cases against the actual parser and policy implementation:
+
+1. `python script.py`
+2. `python "script with spaces.py"`
+3. `python -u script.py`
+4. `python -W ignore script.py`
+5. `python -X dev script.py`
+6. `python -W ignore -X dev script.py`
+7. `python -m pytest`
+8. `python -m unittest`
+9. `python -c "..."`, if the policy can encounter it
+10. A script name beginning with `-`, if the invocation semantics and supported interface permit it
+11. Empty, malformed, or ambiguously quoted command strings
+12. Absolute in-workspace and out-of-workspace script paths
+13. Relative traversal, mixed separators, drive-letter paths, UNC paths, symlinks, and junctions where supported
+
+These are audit cases, not a requirement to expand AEO's supported command interface. Respect existing policy decisions and document unsupported forms.
+
+For each case, record:
+- Tokenized arguments.
+- What the actual Python invocation means.
+- Which token the current pre-spawn check identifies.
+- Whether policy validation agrees with the pre-spawn interpretation.
+- Whether an out-of-workspace script could evade the check.
+- Whether legitimate execution is incorrectly rejected.
+
+Use harmless scripts and temporary workspaces for behavioral probes. Never execute an escape payload.
+
+## 4. Check for a Concrete Security Defect
+
+Pay particular attention to options with values, including `-W` and `-X`. These may consume tokens that do not start with `-`, so a simplistic first-non-option heuristic may mistake an option value for the script path.
+
+Determine whether this is:
+- A real exploitable confinement gap.
+- A false-positive or compatibility defect only.
+- A theoretical concern that the existing command policy already prevents.
+
+Do not label a scenario exploitable without evidence that it is reachable through the real AEO execution path.
+
+Also inspect whether module execution and inline execution are intentionally handled differently from script execution. Do not accidentally treat a module name or inline code as a filesystem script path.
+
+## 5. Test Strategy
+
+Create an audit-only probe, if necessary:
+
+`scratch/test_stage0_3_2_python_argument_audit.py`
+
+The probe must not modify production code or existing tests.
+
+Prefer tests that exercise the real parser and confinement policy. Where practical, test the actual runtime path using harmless temporary scripts and a mocked subprocess boundary that captures the exact executable and argument vector without launching unsafe commands.
+
+Verify both security and compatibility:
+- Out-of-workspace script targets must be denied.
+- Legitimate in-workspace script targets must remain permitted.
+- Approved module invocations must retain their intended policy behavior.
+- Option values must not be mistaken for script paths.
+- Malformed commands must fail closed.
+- Policy checks and pre-spawn checks must agree on the target.
+
+Clearly distinguish unit-level observations from end-to-end execution evidence. Do not claim cross-platform behavior was tested unless it was actually tested on that platform.
+
+## 6. Deliverable
+
+Create:
+
+`scratch/reports/aeo_stage0_3_2_python_argument_audit.md`
+
+If the file already exists, preserve it and create a versioned alternative.
+
+Include:
+- Repository baseline and initial working-tree state.
+- Source files and execution paths inspected.
+- Supported invocation forms discovered.
+- An adversarial test matrix with PASS / FAIL / NOT TESTED.
+- Concrete source references for each finding.
+- Security impact and reachability analysis.
+- Any compatibility regressions.
+- Exact test commands, exit codes, and logs.
+- A clear separation between confirmed defects, unverified concerns, and out-of-scope risks.
+
+Use one final verdict:
+
+- `NO_ACTIONABLE_DEFECT_FOUND`
+- `DEFECT_CONFIRMED_MINIMAL_FIX_REQUIRED`
+- `INCONCLUSIVE_INSUFFICIENT_EVIDENCE`
+
+Do not claim complete sandboxing or production readiness.
+
+## 7. Strictly Out of Scope
+
+Do not implement a parser rewrite or modify production code in this phase.
+
+Do not:
+- Begin Stage 0.4 or implement the session watchdog.
+- Enable overnight autonomous execution.
+- Enable autonomous plan approval.
+- Change worktree recovery behavior.
+- Add browsing or network isolation.
+- Perform unrelated refactoring.
+- Create Git commits or change branches.
+
+**Stop after the audit report. Summarize the verdict and any confirmed defect, then wait for explicit authorization before implementing a fix.**
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-19T21:21:18+05:30.
+
+The user has mentioned some items in the form @[ITEM]. Here is extra information about the items that were mentioned by the user, in the order that they appear:
+
+/gstack is a [Slash Command]:
+<SKILL>The user requested you read and use the "gstack" skill. The path to the skill file is:
+C:\Users\tamil\.gemini\config\skills\_gstack-command\SKILL.md</SKILL>
+</ADDITIONAL_METADATA>

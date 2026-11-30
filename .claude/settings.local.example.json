@@ -1,0 +1,10 @@
+{
+  "note": "Example only. Do not place secrets in this file.",
+  "permissions": {
+    "default": "ask"
+  },
+  "project": {
+    "constitution": ".agent/constitution",
+    "policies": ".agent/policies"
+  }
+}

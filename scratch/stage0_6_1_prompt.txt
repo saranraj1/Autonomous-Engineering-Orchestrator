@@ -1,0 +1,255 @@
+<USER_REQUEST>
+/gstack # AEO — Stage 0.6.1: Real OS Isolation Qualification
+
+## Mission
+
+Proceed with Stage 0.6.1 of the Autonomous Engineering Orchestrator (AEO).
+
+The objective is to complete the real-world Windows OS isolation qualification for Option B, building directly on the existing Stage 0.6.0 implementation.
+
+**DO NOT rebuild the architecture. DO NOT introduce unrelated features. DO NOT weaken existing security boundaries to make tests pass.**
+
+The current status is:
+
+- Option A: Active execution strategy.
+- Option B: Implemented and awaiting explicit provisioning approval.
+- Full regression: 1,135 passed, 17 skipped, 0 failures.
+- 15 Option B real-worker isolation tests remain skipped pending provisioning.
+- Unattended overnight execution: Strictly rejected.
+- Human-authorized merge approval: Mandatory.
+
+## 1. Initial Repository Audit
+
+Before making changes:
+
+1. Inspect the current Git working tree and branch.
+2. Review the Stage 0.6.0 qualification report.
+3. Inspect all modified provisioning, rollback, worker-launcher, authorization, and test files.
+4. Verify that the implementation matches the documented security boundaries.
+5. Identify existing test coverage and remaining gaps.
+
+Do not assume that previous agent reports are proof of current repository state.
+
+Preserve existing work. Do not overwrite unrelated changes.
+
+## 2. Explicit Provisioning Approval Gate
+
+Prepare a provisioning preflight report containing:
+
+- Required administrative privileges.
+- Local account creation and configuration.
+- Secondary Logon service requirements.
+- Exact filesystem permissions to be modified.
+- Security descriptors before and after provisioning.
+- Provisioning receipt location and integrity requirements.
+- Rollback procedure and recovery conditions.
+- Potential impact on the host environment.
+
+**CRITICAL:**
+
+Do not create the `aeo-worker` account, change machine-wide ACLs, modify service configuration, or execute elevated commands without explicit human authorization.
+
+Prepare the checklist and wait for approval if provisioning has not already been authorized.
+
+Never silently switch execution strategies.
+
+## 3. Real Worker Isolation Qualification
+
+After explicit approval and successful provisioning, execute all 15 previously skipped tests in:
+
+`tests/test_stage0_6_0_isolated_execution.py`
+
+Verify:
+
+### Process identity
+- Worker executes under the dedicated `aeo-worker` account.
+- Worker SID differs from the orchestrator SID.
+- Process identity is verified empirically, not inferred from configuration.
+
+### Filesystem confinement
+- Worker can read and modify its assigned worktree.
+- Worker cannot modify orchestrator source code.
+- Worker cannot access signing authority secrets.
+- Worker cannot modify `.git/config` or `.git/hooks`.
+- Worker cannot modify sibling task worktrees.
+- Worker cannot escape the permitted working directory through alternate paths or symlinks.
+
+### Trusted integration
+- Worker cannot issue its own trusted merge authorization.
+- Forged authorization is rejected.
+- Modified commits after authorization are rejected.
+- Only the trusted orchestrator can authorize integration.
+- Human approval remains mandatory.
+
+Capture actual access-denial evidence and process identity.
+
+Do not treat mocked permissions or simulated execution as OS isolation verification.
+
+## 4. Adversarial and Failure Testing
+
+Extend existing tests only where genuine gaps exist.
+
+Investigate:
+
+- Worker process crashes.
+- Forced termination.
+- Execution timeouts.
+- Repeated worker launches.
+- Concurrent worker execution.
+- Partial provisioning failures.
+- Corrupted provisioning receipts.
+- Missing provisioning receipts.
+- Account SID mismatches.
+- ACL modification after provisioning.
+- Unexpected service startup failures.
+- Rollback during interrupted execution.
+
+Verify that all failure conditions produce controlled, fail-closed behavior.
+
+Do not introduce silent fallback to Option A when Option B fails.
+
+## 5. Rollback and Recovery Qualification
+
+Verify the complete lifecycle:
+
+Provision → Launch → Execute → Terminate → Rollback → Verify.
+
+Confirm:
+
+- Only the dedicated worker account is removed.
+- Only worker-related ACL entries are removed.
+- Independent administrative permissions remain intact.
+- Missing or corrupted receipts cause safe aborts.
+- Repeated rollback is safe.
+- No credentials or signing keys are exposed.
+- No unrelated host configuration is modified.
+
+If rollback cannot safely complete, stop and provide explicit manual recovery instructions.
+
+## 6. Regression and Test Provenance
+
+Run:
+
+### Focused security suites
+
+`python -m pytest tests/test_stage0_6_0_isolated_execution.py tests/test_signing_authority_isolation.py tests/test_durable_authorization_and_concurrency.py tests/test_pilot_negative_paths.py tests/test_rollback_state_safety.py -v`
+
+### Full repository regression
+
+`python -m pytest tests/ -p no:cov -o addopts="" -q`
+
+Report:
+
+- Tests collected.
+- Tests passed.
+- Tests skipped.
+- Tests failed.
+- Errors.
+- Execution duration.
+- Exit code.
+- Exact reason for every skipped test.
+
+Distinguish between:
+1. Implemented.
+2. Unit-tested.
+3. Simulated.
+4. Empirically verified on Windows.
+5. Not verified.
+
+Never report skipped tests as passed.
+
+## 7. Security Invariants — Non-Negotiable
+
+The following existing architectural decisions must remain intact:
+
+- Option A remains available as the current execution strategy.
+- Option B must use genuine OS-level identity separation.
+- Trusted authorization remains outside worker control.
+- Worker-generated credentials cannot become trusted authority.
+- Merge authorization remains bound to the reviewed commit.
+- Human approval remains mandatory.
+- No unattended overnight execution.
+- No silent execution-mode fallback.
+- No unauthorized machine-wide security modifications.
+- Rollback must preserve unrelated administrative state.
+
+Do not weaken any of these invariants to obtain passing tests.
+
+## 8. Documentation and Deliverables
+
+Create a comprehensive report:
+
+`aeo_stage_0_6_1_real_os_isolation_qualification_20261030.md`
+
+Include:
+
+1. Executive summary.
+2. Baseline architecture and changes.
+3. Provisioning approval record.
+4. Windows environment details.
+5. Actual worker identity and SID evidence.
+6. Filesystem isolation results.
+7. Adversarial test results.
+8. Failure and recovery testing.
+9. Rollback verification.
+10. Full regression metrics.
+11. Remaining security risks.
+12. Final qualification decision.
+
+Update existing project documentation and progress records without duplicating or contradicting previous qualification reports.
+
+## 9. Final Qualification Criteria
+
+Option B can be classified as OS-isolation qualified only when:
+
+- Provisioning has been explicitly approved and completed.
+- All 15 previously skipped real-worker tests pass.
+- Distinct worker identity is empirically verified.
+- Required filesystem restrictions are demonstrated.
+- Adversarial authorization boundaries remain intact.
+- Rollback and recovery tests pass.
+- Full regression completes without failures.
+
+If any criterion remains unmet, clearly identify the outstanding gap.
+
+Use one of these final statuses:
+
+- `OPTION_B_QUALIFIED`
+- `OPTION_B_QUALIFICATION_BLOCKED`
+- `OPTION_B_QUALIFICATION_INCOMPLETE`
+
+Do not claim production readiness merely because the test suite passes.
+
+## 10. Execution Discipline
+
+Work incrementally.
+
+After each major step:
+
+1. Inspect the changes.
+2. Run the relevant tests.
+3. Review security implications.
+4. Preserve working functionality.
+5. Record evidence.
+
+Do not perform unrelated refactoring.
+
+Do not stop after writing a plan if the required actions are authorized and executable.
+
+If explicit approval is required, stop at that gate and provide the exact approval request.
+
+### Final Objective
+
+Establish whether AEO Option B provides genuine, independently enforced Windows OS isolation in actual execution—not merely a well-designed permission model or passing unit tests.
+
+**Security evidence over claims. Actual isolation over simulated success. Human authority over autonomous privilege escalation.**
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-30T13:09:00+05:30.
+
+The user has mentioned some items in the form @[ITEM]. Here is extra information about the items that were mentioned by the user, in the order that they appear:
+
+/gstack is a [Slash Command]:
+<SKILL>The user requested you read and use the "gstack" skill. The path to the skill file is:
+C:\Users\tamil\.gemini\config\skills\_gstack-command\SKILL.md</SKILL>
+</ADDITIONAL_METADATA>

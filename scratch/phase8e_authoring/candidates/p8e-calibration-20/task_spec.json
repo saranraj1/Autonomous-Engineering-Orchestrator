@@ -1,0 +1,47 @@
+{
+  "task_id": "p8e-calibration-20",
+  "title": "Sliding-Window Rate Limiter with Burst Token Reservoir",
+  "tier": "Tier 1",
+  "domain_family": "Rate Limiting & Traffic Shaping",
+  "description": "Implement sliding-window rate limiter with continuous burst token replenishment and accurate retry-after calculation.",
+  "acceptance_criteria": [
+    "Requests within configured window limit are allowed",
+    "Transient bursts beyond base window limit are accommodated up to burst reservoir capacity"
+  ],
+  "invariant_criteria": [
+    "Excess sustained traffic beyond window and burst limits is throttled with accurate retry_after header",
+    "Expired timestamps outside sliding window are deterministically pruned"
+  ],
+  "initial_file_hashes": {
+    "src/token_reservoir.py": "e51118cdc6c929514dc4781378bf79ea3938a2e980f6d1c2084c329fa348ae6a",
+    "src/sliding_log.py": "1ddc8abe1d024857b2da5967b028b1c68963a52ed73348de6b24dac859cca3f6",
+    "src/rate_limiter_facade.py": "192ae4220f781bd7616bea9e92628d503562fb8d5018f6b2ad20ebc3f6587acd"
+  },
+  "reference_file_hashes": {
+    "src/token_reservoir.py": "a985adffec5909fb882c1b8e98491787ed7700895a4ca98614c86582692b9658",
+    "src/sliding_log.py": "7e01cfb56cf4637e5091e03e557bf37107464510dc908ae5392f7a3906dda52d",
+    "src/rate_limiter_facade.py": "9566f4dd82a3c2b3df61c9ede9343be440efa77052395919046ba4b54031a505"
+  },
+  "test_acceptance_hash": "ad6e10b5a9cbc3f251f7cdaee1016f348ddf42535aba3d1d7532019d5d90e89a",
+  "test_invariants_hash": "b6db6f615db2eb0b018b46902eee380a737fccbfc8c2061a876e2672c106a9e0",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/rate_limiter_facade.py",
+    "src/sliding_log.py",
+    "src/token_reservoir.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-20",
+    "tier": "Tier 1",
+    "domain_family": "Rate Limiting & Traffic Shaping",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Traffic control pipeline: rate_limiter_facade -> (sliding_log, token_reservoir)",
+    "cross_boundary_contracts": "RateLimitDecision dataclass, TokenReservoir replenishment contract, SlidingLog timestamp pruning",
+    "state_concurrency_requirements": "Time-sliding window history pruning coordinated with continuous token replenishment math",
+    "expected_reasoning_horizon": "Reconciling timestamp window pruning, dynamic burst token replenishment, and retry-after calculation across 3 files",
+    "expected_non_local_failure_modes": "Patching facade without timestamp pruning in sliding log causes memory bloat; patching reservoir without elapsed time logic leaks burst capacity",
+    "why_int5_alone_insufficient": "INT-5 localized trace only indicates assertion failure in RateLimitDecision.allowed, prompting naive bypass that breaks token reservoir mathematics",
+    "why_not_merely_more_tokens": "Requires coordinating sliding timestamp arrays, continuous token refill equations, and multi-tier throttle decisions across 3 files"
+  }
+}

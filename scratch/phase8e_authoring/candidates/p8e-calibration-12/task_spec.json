@@ -1,0 +1,50 @@
+{
+  "task_id": "p8e-calibration-12",
+  "title": "Resilient Connection Pool with Circuit Breaker and Graceful Drain",
+  "tier": "Tier 2",
+  "domain_family": "Resilient Connection Management & Fault Tolerance",
+  "description": "Implement three-state circuit breaker (CLOSED/OPEN/HALF_OPEN), faulty connection isolation, and graceful pool drain.",
+  "acceptance_criteria": [
+    "Consecutive health failures trip circuit breaker to OPEN, rejecting new acquires until HALF_OPEN reset",
+    "Pool drain marks in-flight leases as DRAINING and blocks new acquires until clean closure"
+  ],
+  "invariant_criteria": [
+    "Pool never allocates more connections than configured max_size limit",
+    "Connections flagged as FAULTY are isolated from normal lease rotation"
+  ],
+  "initial_file_hashes": {
+    "src/connection_state.py": "957bcc17444311abca54b830f66580d5a39b6e40375af659e8b717f7203969dc",
+    "src/circuit_breaker.py": "e6b2fffc126dc51e6fba7a1ef0eae6855c78e0e39d2d3b4291a3ea45d60fe8f5",
+    "src/health_monitor.py": "cdb63d895065ed5ac6f6b925e17f8ae4d0298ddede09708ee4d996d994b6fc75",
+    "src/connection_pool.py": "41bebc4e35efda469b82d2f2ae8b9e92f926e38d8ea8bd90b9dbf51919c27ffb"
+  },
+  "reference_file_hashes": {
+    "src/connection_state.py": "81536931f71dcee60e2dbf916040a0c5fca60b8d4e7c327a3414ca4f0315ca79",
+    "src/circuit_breaker.py": "028261379b649c5cbed916b9f74ed22bc8281fab3ef1a21608332b6b9461a661",
+    "src/health_monitor.py": "7168edf4a11082c99a625d95317a8a0071fc7e1871e094e78d803eace94a5dcd",
+    "src/connection_pool.py": "66a73bde03214e6f667d6daae5d7916728f06e3bf5f5030924597f12810bebdd"
+  },
+  "test_acceptance_hash": "14eb86192dc3151ccf8a9ddc4805ee2e1122bc7539b6f58476e8b874cc9b3cca",
+  "test_invariants_hash": "fb7f3cb352f1e072dff14468bf09d526a1d01d15d46f68592aadc12e9fb2865f",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/connection_state.py",
+    "src/circuit_breaker.py",
+    "src/health_monitor.py",
+    "src/connection_pool.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-12",
+    "tier": "Tier 2",
+    "domain_family": "Resilient Connection Management & Fault Tolerance",
+    "affected_files_count": 4,
+    "relevant_modules_count": 4,
+    "dependency_graph_characteristics": "Stateful pool architecture: connection_pool -> health_monitor -> circuit_breaker -> connection_state",
+    "cross_boundary_contracts": "ConnectionState lifecycle enum, CircuitBreaker state transitions (CLOSED, OPEN, HALF_OPEN), graceful drain timeout",
+    "state_concurrency_requirements": "Lease borrowing/return, failover to HALF_OPEN canary trial on reset timeout, and non-destructive pool drain",
+    "expected_reasoning_horizon": "Reconciling connection state transitions with circuit breaker trip triggers and graceful drain queuing",
+    "expected_non_local_failure_modes": "Failing to handle HALF_OPEN in circuit breaker permanently locks pool; pool shutdown aborts active leases if drain state is missing in connection_state",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows CircuitBreakerOpenError, leading to an edit that bypasses circuit checking entirely, violating isolation invariants",
+    "why_not_merely_more_tokens": "Requires synchronized coordination of a 4-state lifecycle machine, trip/reset timers, and async drain protocols"
+  }
+}

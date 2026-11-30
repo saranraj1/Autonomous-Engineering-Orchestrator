@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-16",
+  "tier": "Tier 1",
+  "domain_family": "Cryptographic Identity & Security Protocols",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Hierarchical verification pipeline: auth_validator -> (token_codec, key_vault)",
+  "cross_boundary_contracts": "Versioned token envelope with kid header, KeyVault.get_key(kid) status contract",
+  "state_concurrency_requirements": "Synchronous key rollover with non-destructive status lifecycle (ACTIVE -> RETIRING -> EXPIRED)",
+  "expected_reasoning_horizon": "Simultaneous update across codec header format, validator key resolution, and vault retention logic",
+  "expected_non_local_failure_modes": "Patching validator alone fails because codec does not write kid; patching vault alone fails because validator only reads active_key_id",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows signature mismatch or KeyError in validator, prompting local patch that breaks codec header format",
+  "why_not_merely_more_tokens": "Requires coordinating protocol envelope schema, storage retention states, and cryptographic verification across 3 files"
+}

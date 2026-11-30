@@ -1,0 +1,119 @@
+{
+  "p8e-calibration-07": {
+    "task_id": "p8e-calibration-07",
+    "tier": "Tier 1",
+    "domain_family": "Event Broker & Subscription Routing",
+    "workspace_hash": "6e69902320e986b05139a7f199c0fcb4692789491695d975c3ffd0447eb13bde",
+    "manifest_hash": "f67fb9c23c7a57e9b5700d98e379fb9571b74dd89a8e8d1c603fdaa9f4a71cc8",
+    "test_hashes": {
+      "test_acceptance.py": "b7d175e884db0bebd4cf3e8d269d6b5fec6d104630383ed5abd112086f27b26d",
+      "test_invariants.py": "690b5fdf9b54a692bcb97d5d084595717165a33c16b756b833e9382a6e870e39"
+    },
+    "experimental_eligible": true,
+    "qualification_timestamp": "2026-09-30T16:23:36.090694+00:00"
+  },
+  "p8e-calibration-08": {
+    "task_id": "p8e-calibration-08",
+    "tier": "Tier 1",
+    "domain_family": "Observability & Streaming Metrics",
+    "workspace_hash": "d52087820331410698be93a199773b0c522101a189ce0ae414dca5ccd30c2f6a",
+    "manifest_hash": "387d2ec552bbb0ab2216c8bcb5a30dd704e21898be41f61dba6c52b14103e43a",
+    "test_hashes": {
+      "test_acceptance.py": "d58a6a88d79daa13d7db6e7e6b2173659c3139d7af911c3452013341855fdb5e",
+      "test_invariants.py": "aa0bf6ad27dda6ae00416a77c53057af7755a88c7fa5e755a76d123cd7eb1490"
+    },
+    "experimental_eligible": true,
+    "qualification_timestamp": "2026-09-30T16:23:57.471748+00:00"
+  },
+  "p8e-calibration-09": {
+    "task_id": "p8e-calibration-09",
+    "tier": "Tier 1",
+    "domain_family": "Distributed Caching & Indexing",
+    "workspace_hash": "85f1bcc1bdd62425565b05300dff56ad07d8d44ac64018b85af8b20a490ec965",
+    "manifest_hash": "d69c6f36b9117db1edd372e421817b01ed655a17804b4ca6d10f0e0c966381af",
+    "test_hashes": {
+      "test_acceptance.py": "d9f63d3472dbe98e733fc55f756971c678c9df818e437e516f1de1e1c18dd1d4",
+      "test_invariants.py": "d992a34522f368a62e8421519d1dc0d8d6c9cae46feb2219e3edaf7e49b256c4"
+    },
+    "experimental_eligible": false,
+    "qualification_timestamp": "2026-09-30T16:24:18.057361+00:00"
+  },
+  "p8e-calibration-10": {
+    "task_id": "p8e-calibration-10",
+    "tier": "Tier 2",
+    "domain_family": "Distributed Transactions & Sagas",
+    "workspace_hash": "740b2a2e7405ec3be696852439d46c53e217071871928290e3b20c468aa4856f",
+    "manifest_hash": "2161cdf8b089645b866b9fcdeef002f275f13ba2662c94630d622dc391079330",
+    "test_hashes": {
+      "test_acceptance.py": "c97ba1b17c64999dc978a9e032587471be73b9b28ed6c48820703b754d15def0",
+      "test_invariants.py": "d52e097de797020ea1f1a98c949bf23d10a55a289e4e580799fc2476342f23e3"
+    },
+    "experimental_eligible": true,
+    "qualification_timestamp": "2026-09-30T16:24:42.145522+00:00"
+  },
+  "p8e-calibration-11": {
+    "task_id": "p8e-calibration-11",
+    "tier": "Tier 2",
+    "domain_family": "Concurrency Control & Deadlock Prevention",
+    "workspace_hash": "55409b4cf068a69abd5c2f63e4b84d23fcc1fa0f1c38b21c57583479eb93d496",
+    "manifest_hash": "5f8f4b4509400933b7effb32371c0f70006353862e1b0e026165c8e14f635c3e",
+    "test_hashes": {
+      "test_acceptance.py": "8d9f69f56e28cd1a838b90ef1c0251562b08a7184065d0c83836362aa540cb74",
+      "test_invariants.py": "d13a4e59b094b8cc87f41afb3649cbaf5a64a78c9e611f7068e86ed4b8dab5c1"
+    },
+    "experimental_eligible": true,
+    "qualification_timestamp": "2026-09-30T16:25:07.527795+00:00"
+  },
+  "p8e-calibration-12": {
+    "task_id": "p8e-calibration-12",
+    "tier": "Tier 2",
+    "domain_family": "Resilient Connection Management & Fault Tolerance",
+    "workspace_hash": "a77a22ce9cd43c691b814c28ee6b2323b95be4a767264619db7d629a42a5e4b6",
+    "manifest_hash": "7c09ff75ce221d41788b9e88e4aae89dc94fbf891dd582919aa02371451a2655",
+    "test_hashes": {
+      "test_acceptance.py": "14eb86192dc3151ccf8a9ddc4805ee2e1122bc7539b6f58476e8b874cc9b3cca",
+      "test_invariants.py": "fb7f3cb352f1e072dff14468bf09d526a1d01d15d46f68592aadc12e9fb2865f"
+    },
+    "experimental_eligible": true,
+    "qualification_timestamp": "2026-09-30T16:25:32.148251+00:00"
+  },
+  "p8e-calibration-13": {
+    "task_id": "p8e-calibration-13",
+    "tier": "Tier 3",
+    "domain_family": "Schema Evolution & Dual-Write Systems",
+    "workspace_hash": "be18073b9ecb18d91e184c041fc709029261444467cbcd79a081e4bc8bc79f68",
+    "manifest_hash": "37b3fa61d6c1d3dcc6060bcdfd42b171006ea7b7036d4cdc699a577cda05ad40",
+    "test_hashes": {
+      "test_acceptance.py": "936d7baa240a05d69345c3f42fc2c09bc5b9ca1f1f7fc19bdf8a2b48955f3216",
+      "test_invariants.py": "3bb2b9d65f4b45281992cb208e00dcabb744518e817adf5f9f6a7ff0b35a1f3e"
+    },
+    "experimental_eligible": true,
+    "qualification_timestamp": "2026-09-30T16:26:00.525652+00:00"
+  },
+  "p8e-calibration-14": {
+    "task_id": "p8e-calibration-14",
+    "tier": "Tier 3",
+    "domain_family": "Event Sourcing & CQRS Projections",
+    "workspace_hash": "ac8c190b2cd5825546d815f027c6495b7e5284c21fb3e95635a36ca6289e2517",
+    "manifest_hash": "7b2b38e53bcebf82252213f996374eec6a3b33d424b84b1921be0552746d4280",
+    "test_hashes": {
+      "test_acceptance.py": "54c1bac43e4db75cf71e8cb313efe23cf788a37600e73bf4dc719147da753e6b",
+      "test_invariants.py": "187a8f31c7b0edb6d6d5e86bd9bf23c91ffaa0daf1441a353682cbe5d987f3d3"
+    },
+    "experimental_eligible": true,
+    "qualification_timestamp": "2026-09-30T16:26:30.358551+00:00"
+  },
+  "p8e-calibration-15": {
+    "task_id": "p8e-calibration-15",
+    "tier": "Tier 3",
+    "domain_family": "Plugin Architecture & Capability Sandboxing",
+    "workspace_hash": "3ac983dd176f1884142ad2f26e639370ccc2bd6116eb8158c554bbab9990efc2",
+    "manifest_hash": "e9800ecf8700dc35a380ab0b416dc6866135cad64588eee5d7469cf2c7a75e97",
+    "test_hashes": {
+      "test_acceptance.py": "e243621f51346eb073b49235d8d53fa437643efb56bc591486e2a8d181b8e9e8",
+      "test_invariants.py": "ef3d14c7a26b9f0d71d79397c0967c4eeb33209ff2e5a947401eef73d7a70dde"
+    },
+    "experimental_eligible": true,
+    "qualification_timestamp": "2026-09-30T16:26:59.361459+00:00"
+  }
+}

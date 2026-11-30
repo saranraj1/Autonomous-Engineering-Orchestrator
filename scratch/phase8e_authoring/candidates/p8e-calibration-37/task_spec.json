@@ -1,0 +1,49 @@
+{
+  "task_id": "p8e-calibration-37",
+  "title": "Reservoir Sampling Stream with Dynamic Replacement Probabilities",
+  "tier": "Tier 1",
+  "domain_family": "Streaming Probabilistic Data Structures",
+  "description": "Implement an unbounded stream reservoir sampler using Algorithm R with dynamic replacement probabilities, strict capacity bounds, and slot replacement integrity across 3 files.",
+  "acceptance_criteria": [
+    "Sampler maintains exactly capacity K elements on unbounded stream input.",
+    "Algorithm R uniform replacement math replaces slots in [0, K-1] with probability K/n.",
+    "Invalid non-positive capacity values raise ValueError on initialization."
+  ],
+  "invariant_criteria": [
+    "Buffer capacity boundary strictly prevents overflow beyond K elements.",
+    "Slot replacement outside [0, K-1] raises IndexError and preserves buffer integrity.",
+    "Probability engine returns valid slot bounds and deterministic PRNG behavior."
+  ],
+  "initial_file_hashes": {
+    "src/sampler/sampler.py": "7af5335c70e815cd08ff5f76ef6e31ddef4ff73c734b09dcfe9bd968399eeb96",
+    "src/sampler/reservoir_buffer.py": "8fa5ff2e10df5bec7f490a74ba9b79948b12a0730509090a8eca34798903a3c5",
+    "src/sampler/probability_engine.py": "a6a770a056a380b60e32c3086c13abe876e65aca267b1b06cc74028eefdd59ae"
+  },
+  "reference_file_hashes": {
+    "src/sampler/sampler.py": "17ea1fcc3a5612209c55c94c1e76a2040e7dd355f087cda1fa8f87ac75387058",
+    "src/sampler/reservoir_buffer.py": "bcfee5a867a1a1dd8bd0560fdf3ca36babd892c938f8450350ff3a70ec5411a5",
+    "src/sampler/probability_engine.py": "584f0f358492c0efd89eb3649b99867cc7976d600be70eeb7ffe84730d9894de"
+  },
+  "test_acceptance_hash": "a8d64e3591b321c41a31db946d913648e70178ff3d872d73a7c8302f562f9d9b",
+  "test_invariants_hash": "b3bb318d279c9e541f0e4b21e8da7bcc3fe24d6b65c8d03e5fde5b7e68a1159a",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/sampler/sampler.py",
+    "src/sampler/reservoir_buffer.py",
+    "src/sampler/probability_engine.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-37",
+    "tier": "Tier 1",
+    "domain_family": "Streaming Probabilistic Data Structures",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Stream pipeline with facade delegating to buffer and PRNG engine",
+    "cross_boundary_contracts": "Typed replacement decision (bool, int) synchronized across buffer and facade",
+    "state_concurrency_requirements": "Sequential stream processing with deterministic pseudorandom sampling state",
+    "expected_reasoning_horizon": "Algorithm R uniform sampling probability coordination across stream boundaries",
+    "expected_non_local_failure_modes": "Single-file patch to buffer or engine fails stream distribution or slot invariance",
+    "why_int5_alone_insufficient": "Local trace does not expose non-uniformity across stream or capacity leakage",
+    "why_not_merely_more_tokens": "Requires coordinated probabilistic index replacement math across 3 coupled files"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "task_id": "p8e-calibration-16",
+  "title": "Cryptographic Key Rotation with Versioned Token Verifier",
+  "tier": "Tier 1",
+  "domain_family": "Cryptographic Identity & Security Protocols",
+  "description": "Migrate bearer token pipeline to versioned key identifiers with zero-downtime key rotation grace period.",
+  "acceptance_criteria": [
+    "TokenCodec.encode embeds kid and AuthValidator validates active key tokens",
+    "AuthValidator validates retiring key tokens during rotation grace period"
+  ],
+  "invariant_criteria": [
+    "Tampered token signatures are deterministically rejected with ValueError",
+    "Tokens referencing expired or unknown key identifiers are rejected with ValueError"
+  ],
+  "initial_file_hashes": {
+    "src/key_vault.py": "c4e9a9cf2d78171df54317794d10cdc24544e960f224b47e5d31165a8743a009",
+    "src/token_codec.py": "0fb38bef5de5e5d94c30ec87fd11ba87116481fa997fc1e3aca9ffaa01d8ce27",
+    "src/auth_validator.py": "238b36a73205b884cca1f4c493a1848dc8b010ecf04cc6268317043e21a61478"
+  },
+  "reference_file_hashes": {
+    "src/key_vault.py": "316615eaad416522806e1da340a64625c49471330e1b6dd9e3ca681c2350b862",
+    "src/token_codec.py": "4ae6d56badac78d23b453a488233f3b609c92cd59e01e9a45b456051935595ca",
+    "src/auth_validator.py": "e1979c84c40d1536c2fec50f10ebe87f075877e21e5c0afc5ad1b3e9099eafcd"
+  },
+  "test_acceptance_hash": "6d2c41bc2114b5c265df01f67ac2343d7e80fb79eeee2a8c7a3aa69dbb491f63",
+  "test_invariants_hash": "e8c1fbaede84aac181e4bcb69183eae5793f257a0958057c2a2218487c2a0ff9",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/auth_validator.py",
+    "src/key_vault.py",
+    "src/token_codec.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-16",
+    "tier": "Tier 1",
+    "domain_family": "Cryptographic Identity & Security Protocols",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Hierarchical verification pipeline: auth_validator -> (token_codec, key_vault)",
+    "cross_boundary_contracts": "Versioned token envelope with kid header, KeyVault.get_key(kid) status contract",
+    "state_concurrency_requirements": "Synchronous key rollover with non-destructive status lifecycle (ACTIVE -> RETIRING -> EXPIRED)",
+    "expected_reasoning_horizon": "Simultaneous update across codec header format, validator key resolution, and vault retention logic",
+    "expected_non_local_failure_modes": "Patching validator alone fails because codec does not write kid; patching vault alone fails because validator only reads active_key_id",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows signature mismatch or KeyError in validator, prompting local patch that breaks codec header format",
+    "why_not_merely_more_tokens": "Requires coordinating protocol envelope schema, storage retention states, and cryptographic verification across 3 files"
+  }
+}

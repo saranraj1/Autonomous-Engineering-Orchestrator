@@ -1,0 +1,317 @@
+{
+  "manifest_version": "1.0.0-Phase8E.7",
+  "description": "Batch 6 calibration candidates (p8e-calibration-31 to 36)",
+  "candidates": {
+    "p8e-calibration-31": {
+      "task_id": "p8e-calibration-31",
+      "title": "Varint and TLV Binary Serialization Codec with Adler-32 Checksum Guard",
+      "tier": "Tier 1",
+      "domain_family": "Binary Codecs & Wire Framing",
+      "description": "Implement unsigned 64-bit LEB128 varint codec, TLV packet serialization with Adler-32 checksum, and streaming chunk unpacker.",
+      "acceptance_criteria": [
+        "Unsigned integers roundtrip through VarintCodec across small, multi-byte, and 64-bit boundary values",
+        "TLVPacket serializes and deserializes payloads with valid Adler-32 checksums",
+        "TLVStreamUnpacker reassembles complete packets across fragmented streaming chunks"
+      ],
+      "invariant_criteria": [
+        "Corrupted payloads with mismatched Adler-32 checksums are rejected with TLVChecksumError",
+        "Truncated varint stream bytes raise IncompleteBufferError",
+        "Varint values exceeding 64 bits raise VarintOverflowError",
+        "Malformed negative tags raise MalformedTagError"
+      ],
+      "initial_file_hashes": {
+        "src/varint_codec.py": "e576446c4c791673b681da1df25a421e84bf02f2bc492f05c952ba999ca9ab0b",
+        "src/tlv_packet.py": "1ecf3ec26e56a57768c240d7c046dc4e75c8f8e70ead3972f8f45ea87c3062ad",
+        "src/tlv_stream_unpacker.py": "266e5144f5b27e0496f615dc9d73023151298d0e9956c2ea2c6a7ed4865b0a6d"
+      },
+      "reference_file_hashes": {
+        "src/varint_codec.py": "0eeb853aa0c66dc771b6c54f342b4e341847a6159d4c709cfbe0298c3b24beab",
+        "src/tlv_packet.py": "19cff0a3fc80e7a854102db193e5b40a284e35f7d9de4f8ad8240ef1c641b66b",
+        "src/tlv_stream_unpacker.py": "bb21937ccd5ac43eca90d017ba5f8bf965e470987beac7ae2d4e59f486bd4f80"
+      },
+      "test_acceptance_hash": "fed60c0c7929861004633cc34637934e261bed23704b5e559ba659b6b08389c8",
+      "test_invariants_hash": "b743906d84414cb01a14241fbbd82117dba4ef61489454d024f0bc8acbf05cd3",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/varint_codec.py",
+        "src/tlv_packet.py",
+        "src/tlv_stream_unpacker.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-31",
+        "tier": "Tier 1",
+        "domain_family": "Binary Codecs & Wire Framing",
+        "affected_files_count": 3,
+        "relevant_modules_count": 3,
+        "dependency_graph_characteristics": "Linear stream pipeline: VarintCodec <- TLVPacket <- TLVStreamUnpacker",
+        "cross_boundary_contracts": "Varint continuation bit & buffer offset math, Adler-32 framing envelope, stream reassembly buffer",
+        "state_concurrency_requirements": "Single-threaded streaming state buffer; strict deterministic byte offsets",
+        "expected_reasoning_horizon": "Multi-byte varint shift calculation, checksum range slicing, chunked stream reassembly",
+        "expected_non_local_failure_modes": "Fixing varint parsing without unpacker buffer retention leaves stream chunking broken; fixing checksum without length framing fails on multi-byte payloads",
+        "why_int5_alone_insufficient": "Requires simultaneous coordination across wire bit manipulation, checksum calculation, and stream state preservation",
+        "why_not_merely_more_tokens": "Demands exact adherence to LEB128 continuation semantics and Adler-32 checksum bounds across 3 coupled modules"
+      }
+    },
+    "p8e-calibration-32": {
+      "task_id": "p8e-calibration-32",
+      "title": "Dependency Injection Container with Scope Lifecycle Guards and Cycle Detection",
+      "tier": "Tier 1",
+      "domain_family": "Inversion of Control & Container Lifecycles",
+      "description": "Implement hierarchical dependency injection container with transient/singleton/scoped lifecycles, circular dependency detection, and scope disposal.",
+      "acceptance_criteria": [
+        "Transient registrations yield fresh instances upon each resolution",
+        "Singleton registrations yield identical instances across scopes",
+        "Scoped registrations yield identical instances within a scope context and distinct instances across different scopes",
+        "Disposing a scope context executes cleanup on scoped instances"
+      ],
+      "invariant_criteria": [
+        "Unregistered service types raise ServiceNotFoundError",
+        "Cyclic dependencies in registration graphs raise CircularDependencyError",
+        "Resolving scoped services without an active ScopeContext raises ScopeRequiredError",
+        "Accessing services from a disposed scope raises DisposedScopeError"
+      ],
+      "initial_file_hashes": {
+        "src/service_descriptor.py": "4870dbf950b40179bad546738039080b56922b8b2051b126b100349159a56d1e",
+        "src/scope_context.py": "79d1de883b90e776732aa7ac084102ab802edfc433c87b439bc3067777187e98",
+        "src/di_container.py": "603baf8723dd3a33ef9aa9dbaf9ba6b869200dd9ca04814a6dab4d51f8303297"
+      },
+      "reference_file_hashes": {
+        "src/service_descriptor.py": "fa0b3af807c9df530c28e9f45821631100734ae2f146b809c238ad8b8a47fc75",
+        "src/scope_context.py": "dbf4bd162cb29fad64291acf29ba0db18a8dedccb38ad04b380c72ce7a6cefd1",
+        "src/di_container.py": "cc0f4871e9a3722ff0556d52bc11c897284ee716dd8df877603fb670bc0be847"
+      },
+      "test_acceptance_hash": "5d57d6afc2e305728b08ad1d2e2dacfa89ffb10bfc3e822f11349ef72ce7d3a7",
+      "test_invariants_hash": "8ab4725ce26aa6b9ca4b9d08ba75e79ff7e058a5afc5ea297c6428173d0ce158",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/service_descriptor.py",
+        "src/scope_context.py",
+        "src/di_container.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-32",
+        "tier": "Tier 1",
+        "domain_family": "Inversion of Control & Container Lifecycles",
+        "affected_files_count": 3,
+        "relevant_modules_count": 3,
+        "dependency_graph_characteristics": "Hierarchical dependency injection tree with cyclic DFS checks and scope contexts",
+        "cross_boundary_contracts": "Lifetime enum categorization, scope cache lookups, circular graph detection chains",
+        "state_concurrency_requirements": "Scope lifetime isolation and deterministic cleanup on scope exit",
+        "expected_reasoning_horizon": "Recursive dependency resolution, cycle tracking via ancestor call chains, scope disposal cascades",
+        "expected_non_local_failure_modes": "Fixing scope context without cycle detection in container causes recursion overflows; fixing lifetime enum without scope cache stores scoped instances globally",
+        "why_int5_alone_insufficient": "Requires non-local integration of scope contexts, dependency recursion chains, and descriptor registration",
+        "why_not_merely_more_tokens": "Requires rigorous graph traversal cycle detection and scope-isolated lifetime semantics across 3 cooperating modules"
+      }
+    },
+    "p8e-calibration-33": {
+      "task_id": "p8e-calibration-33",
+      "title": "Hierarchical Log Redaction Filter and Severity Threshold Cascade",
+      "tier": "Tier 1",
+      "domain_family": "Telemetry & Structural Observability",
+      "description": "Implement regex pattern masking, recursive dictionary sanitization, structured log record formatting, and hierarchical logger threshold propagation.",
+      "acceptance_criteria": [
+        "Sensitive tokens and configured dictionary keys are replaced with redaction masks",
+        "Nested dictionary structures are recursively sanitized without mutating original input payloads",
+        "Log records format correctly into structured JSON strings with timestamps and metadata",
+        "Parent logger records and child logger records propagate along the hierarchy respecting thresholds"
+      ],
+      "invariant_criteria": [
+        "Malformed log records with empty messages or invalid levels raise InvalidLogRecordError",
+        "Unknown log level strings raise InvalidLogLevelError",
+        "Sub-threshold records are discarded deterministically without invocation of redaction or emission handlers"
+      ],
+      "initial_file_hashes": {
+        "src/redaction_policy.py": "1e6578174c1ea9e23884cdc03cb240e8f4a8e966433121ceaacd1fb87ded0cd2",
+        "src/log_record_formatter.py": "bc2af78a3f96cc677f6297933005f05b70c24a9b0e5d1f035da494e8c559d0cb",
+        "src/cascade_logger.py": "df94b3feafb494f5e4330c4a025df57b2802f8212fc844083ae9d9ff9ca467ff"
+      },
+      "reference_file_hashes": {
+        "src/redaction_policy.py": "3ff240de58a6a87f5e806ca03476d893531b4448988ceb080927f2fc6a5aaa11",
+        "src/log_record_formatter.py": "7ac3a62c9f6d46949906a2b6bb5774b6166050d1ecd406e4cbc0a3b6c29668e9",
+        "src/cascade_logger.py": "fca619e2b196859d087ccd4296804317e4ccd9fc2997d2f843232174367640dd"
+      },
+      "test_acceptance_hash": "46a4489db41a97f8f0c4c322363acb2a0236c04a6e6a6b028242cb783feb8efd",
+      "test_invariants_hash": "266d850e15f36d87483ebbc514af2d2e09a421827205cbf8d1b9f71fc3cc5715",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/redaction_policy.py",
+        "src/log_record_formatter.py",
+        "src/cascade_logger.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-33",
+        "tier": "Tier 1",
+        "domain_family": "Telemetry & Structural Observability",
+        "affected_files_count": 3,
+        "relevant_modules_count": 3,
+        "dependency_graph_characteristics": "Hierarchical logger cascade: RedactionPolicy <- LogRecordFormatter <- CascadeLogger",
+        "cross_boundary_contracts": "Case-insensitive redaction matching, recursive JSON sanitization traversal, threshold level filtering",
+        "state_concurrency_requirements": "Synchronous log capture buffer and deterministic parent propagation",
+        "expected_reasoning_horizon": "Recursive tree traversal for data sanitization, regex substitution, multi-node logger threshold propagation",
+        "expected_non_local_failure_modes": "Fixing regex redaction without recursive JSON traversal leaves nested keys unmasked; fixing threshold in logger leaves formatter leaking sensitive strings",
+        "why_int5_alone_insufficient": "Requires simultaneous coordination across regex masking rules, JSON serializer traversal, and threshold cascade trees",
+        "why_not_merely_more_tokens": "Requires rigorous case-insensitive security redaction and hierarchical threshold guarantees across 3 coupled modules"
+      }
+    },
+    "p8e-calibration-34": {
+      "task_id": "p8e-calibration-34",
+      "title": "HTTP Content Negotiation Matrix with Quality Factor Resolution and Wildcard Specificity",
+      "tier": "Tier 1",
+      "domain_family": "HTTP Protocols & Header Negotiation",
+      "description": "Implement RFC 7231 HTTP Accept header media type parser, matrix quality matcher with wildcard specificity scoring, and server content negotiator.",
+      "acceptance_criteria": [
+        "Accept headers parse into structured MediaType instances with type, subtype, and quality factors",
+        "Exact media type matches take precedence over subtype wildcards and universal wildcards",
+        "Quality factors weight preferences accurately and select the optimal server-supported representation"
+      ],
+      "invariant_criteria": [
+        "Malformed Accept header tokens raise MalformedMediaTypeError",
+        "Quality factors outside 0.0 to 1.0 range raise InvalidQualityFactorError",
+        "Zero quality (q=0) explicitly excludes matching types from consideration",
+        "Unmatchable client requests raise NotAcceptableError (HTTP 406)"
+      ],
+      "initial_file_hashes": {
+        "src/media_type.py": "104026184a01a34741540ec0bed66d4daa0caafa26445a207a03f4ae3b1924df",
+        "src/q_matrix_matcher.py": "60eae62db19344dcf26ddf0b0a72b75674991c84ef796c4a8ce261359b6cbf38",
+        "src/content_negotiator.py": "8bb6be1284e103cfb056e31ebec4f8dd3a3546c40b88560c73f6a3b81e674d62"
+      },
+      "reference_file_hashes": {
+        "src/media_type.py": "bd34613c9f8ef10ccc6db45b81fcd6fe486e3d7066bdac66d03243740c423401",
+        "src/q_matrix_matcher.py": "687c1fc08ddbcabf91870c3e1178cf998e35e488afc3079149f21f98179bb5b5",
+        "src/content_negotiator.py": "0e08a74d2c7d7064f18b17285000d4313abf757c47ef48f0613d6327b7d81629"
+      },
+      "test_acceptance_hash": "b78cc4ee91f4b2f6fcdf1bcff8a32f501726f946cbc043164855e11e6f392c05",
+      "test_invariants_hash": "b0b5693c5c2a69d0a5a10ab4ff2e35710cc28fd4b534bd84a86bfb5f8fbb7556",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/media_type.py",
+        "src/q_matrix_matcher.py",
+        "src/content_negotiator.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-34",
+        "tier": "Tier 1",
+        "domain_family": "HTTP Protocols & Header Negotiation",
+        "affected_files_count": 3,
+        "relevant_modules_count": 3,
+        "dependency_graph_characteristics": "Hierarchical evaluation pipeline: MediaType <- QMatrixMatcher <- ContentNegotiator",
+        "cross_boundary_contracts": "Quality factor float parsing and scoring, specificity weight tuples, HTTP 406 rejection triggers",
+        "state_concurrency_requirements": "Stateless determinism and strict RFC 7231 content negotiation precedence",
+        "expected_reasoning_horizon": "Mime parameter parsing, wildcard match hierarchy, tuple sorting on (q, specificity, server_pref)",
+        "expected_non_local_failure_modes": "Fixing quality parsing without specificity ranking breaks wildcard tie-breakers; fixing negotiator fallback without QMatrix match logic causes 406 errors on valid wildcards",
+        "why_int5_alone_insufficient": "Requires cohesive multi-file coordination across RFC 7231 header parsing, matrix preference scoring, and rejection signaling",
+        "why_not_merely_more_tokens": "Demands exact adherence to specificity ranking and quality factor bounds across 3 coupled modules"
+      }
+    },
+    "p8e-calibration-35": {
+      "task_id": "p8e-calibration-35",
+      "title": "Consistent Hash Ring with Virtual Nodes, Partition Routing, and Replica Placement",
+      "tier": "Tier 2",
+      "domain_family": "Distributed Systems & Partition Routing",
+      "description": "Implement consistent hashing ring with virtual node distribution, deterministic SHA-256 token hashing, multi-replica clockwise placement, and partition migration planning.",
+      "acceptance_criteria": [
+        "Keys route deterministically to owning physical nodes via virtual node token placement",
+        "Multi-replica routing returns distinct physical node assignments clockwise along the ring",
+        "Departing nodes trigger precise migration plans reassigning only affected partition keys to remaining nodes"
+      ],
+      "invariant_criteria": [
+        "Routing requests on an empty hash ring raise EmptyRingError",
+        "Registering duplicate node IDs raises DuplicateNodeError",
+        "Requesting more replicas than available physical nodes raises InsufficientNodesError",
+        "Empty or whitespace-only node identifiers raise InvalidNodeError"
+      ],
+      "initial_file_hashes": {
+        "src/virtual_node.py": "55eb4c395f84bc65cd035bb0d4b503dd03d8e6282e2620f5065383e4b6a2478d",
+        "src/hash_ring.py": "b49316c839929cb0197a248dff61b516c7324c7b063788a6e849c68e09197025",
+        "src/replica_router.py": "ab0af3c7e8c10bd7be3eb3d025e2780bdf597e6455e4fc70c7f2d0b1c0962cb8",
+        "src/partition_coordinator.py": "bd09ea009b4c558ca5b95fbe600936cfb81e02d7f987883ddbc4d520066a4335"
+      },
+      "reference_file_hashes": {
+        "src/virtual_node.py": "ef58b2df85c1a743d07f268663658a56bbf9afa4388fb8682119ae7204000ee2",
+        "src/hash_ring.py": "d9779835bf93f439879f1a475d82bf35e0eba3e8626b347856dfa04951f6193e",
+        "src/replica_router.py": "26fe8ecbb24ebb1bb57c83ec4314019524991732cce95faeb5eeea8c8bc7ed02",
+        "src/partition_coordinator.py": "b6d9269b4a85aed86b10c3c9525a1748a88b9bcbe4f1fa1ebe803027f03f768a"
+      },
+      "test_acceptance_hash": "25cf9f9f7ad89ac4744bdaf8b13bd608e1dc10a8cd35b85da6183d9eceb48e58",
+      "test_invariants_hash": "b1988da50e2547940f1d21b0e7ed75ff55b69874b6498d484c82180ac3985ecb",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/virtual_node.py",
+        "src/hash_ring.py",
+        "src/replica_router.py",
+        "src/partition_coordinator.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-35",
+        "tier": "Tier 2",
+        "domain_family": "Distributed Systems & Partition Routing",
+        "affected_files_count": 4,
+        "relevant_modules_count": 4,
+        "dependency_graph_characteristics": "Ring topology with vnode token hashing, binary bisect search, and replica deduplication",
+        "cross_boundary_contracts": "SHA-256 vnode token calculation, integer ring wrap-around, distinct replica set guarantees",
+        "state_concurrency_requirements": "Deterministic token ordering, stateful node membership management, migration plan isolation",
+        "expected_reasoning_horizon": "Virtual node dispersion on 32-bit integer ring, clockwise successor search with wrap-around, replica deduplication across collocated vnodes",
+        "expected_non_local_failure_modes": "Fixing vnode hashing without ring wrap-around drops high-hash keys; fixing wrap-around without router physical deduplication assigns multiple replicas to the same physical server",
+        "why_int5_alone_insufficient": "Demands cross-module synchronization across deterministic hashing, sorted ring search, physical node deduplication, and topology rebalancing",
+        "why_not_merely_more_tokens": "Requires rigorous consistent hashing mathematical invariants across 4 coupled modules"
+      }
+    },
+    "p8e-calibration-36": {
+      "task_id": "p8e-calibration-36",
+      "title": "Multi-Version Concurrency Control (MVCC) Storage Engine with Snapshot Isolation and Undo Log",
+      "tier": "Tier 3",
+      "domain_family": "Database Internals & Transaction Isolation",
+      "description": "Implement multi-version concurrency control storage engine with transaction contexts, monotonic timestamps, undo log records, snapshot isolation visibility rules, and write-write conflict detection.",
+      "acceptance_criteria": [
+        "Transactions read consistent snapshots based on read timestamps without seeing uncommitted or later writes",
+        "Committed transactions update versions and write-ahead undo logs enabling rollback",
+        "Concurrent writes to the same key trigger write-write conflict exceptions",
+        "Aborted transactions roll back uncommitted changes cleanly restoration prior versions"
+      ],
+      "invariant_criteria": [
+        "Reading non-existent keys in a valid transaction raises KeyNotFoundError",
+        "Operations on already committed or aborted transactions raise TransactionClosedError",
+        "Writing to a key concurrently updated by another active transaction raises SerializationConflictError",
+        "Corrupt or non-positive transaction IDs raise InvalidTransactionError"
+      ],
+      "initial_file_hashes": {
+        "src/transaction_context.py": "eaf5194daef02e1730d344bf47e0d41423e8088efb597023e3ab2b95d53c4697",
+        "src/version_record.py": "d15c32bce500fefeb1d411967744f2e356932c14fcf11a5e6a92d4e7c1583938",
+        "src/undo_log.py": "21cd911f9eeb16c189dd3dbf64127583c63e0d0aff0f50b97a56acedfd568b0a",
+        "src/isolation_engine.py": "df50da86ba597dea59e73d137ccaff8f518c02c157b5a3cba1cb8233c8bc8af6",
+        "src/mvcc_store.py": "a60e29d9fff6ccd46462f89aa8210fc06f18a1645e06a86106e379eb8b892e3d"
+      },
+      "reference_file_hashes": {
+        "src/transaction_context.py": "628b527b57181f2dd0596f983f9ea465f7f4a4788645c63e0b80c00985e96e25",
+        "src/version_record.py": "57c53911d3842d6c8cca3dcfa8829612a7373cc3bc7e1008e34d24f15abb9ea3",
+        "src/undo_log.py": "b1c2355ea1e2afbb4b0a33a64f4ae154f0a81c765406464fa1545831db983863",
+        "src/isolation_engine.py": "4ea362511c597692299283b5f85c1eb51edbd212189ad579b236613e7c582b8e",
+        "src/mvcc_store.py": "f025f0d5fa29135f61fe7296c9a915af277c8b82164cedb94539622300b8d949"
+      },
+      "test_acceptance_hash": "5fe498145ede3c3c47ad6ef7d132dc21ff3502dd2e93f09d466d5c8db6fb816b",
+      "test_invariants_hash": "2991b66405768ec85ce82db8fa160d800ed57f51e37829c98c42d081f020e950",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/transaction_context.py",
+        "src/version_record.py",
+        "src/undo_log.py",
+        "src/isolation_engine.py",
+        "src/mvcc_store.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-36",
+        "tier": "Tier 3",
+        "domain_family": "Database Internals & Transaction Isolation",
+        "affected_files_count": 5,
+        "relevant_modules_count": 5,
+        "dependency_graph_characteristics": "Multi-layered storage engine: TransactionContext, VersionRecord, UndoLog, IsolationEngine, MVCCStore",
+        "cross_boundary_contracts": "Snapshot active transaction tables, undo chain pointer manipulation, first-committer-wins write-write conflict checks",
+        "state_concurrency_requirements": "Snapshot isolation, repeatable reads, atomic commit timestamps, vacuum version pruning",
+        "expected_reasoning_horizon": "Temporal visibility evaluation across 4-case matrix, undo log traversal, write set buffering, safe garbage collection",
+        "expected_non_local_failure_modes": "Fixing visibility without undo log chaining causes snapshot read corruption; fixing write conflict without rollback cleanup leaves abandoned version pointers",
+        "why_int5_alone_insufficient": "Demands simultaneous mastery of database isolation theory, temporal version graphs, conflict arbitration, and memory reclamation across 5 modules",
+        "why_not_merely_more_tokens": "Requires exact adherence to Postgres/InnoDB style MVCC snapshot isolation semantics across 5 tightly coupled modules"
+      }
+    }
+  }
+}

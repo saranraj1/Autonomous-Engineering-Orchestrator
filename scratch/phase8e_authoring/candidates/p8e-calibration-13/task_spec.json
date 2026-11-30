@@ -1,0 +1,53 @@
+{
+  "task_id": "p8e-calibration-13",
+  "title": "Bi-Directional Schema Evolution with Dual-Writing and Divergence Guard",
+  "tier": "Tier 3",
+  "domain_family": "Schema Evolution & Dual-Write Systems",
+  "description": "Implement loss-less bi-directional schema migration adapter, dual-write synchronization with divergence tracking, and unified query facade.",
+  "acceptance_criteria": [
+    "Writes to legacy V1 schema automatically populate modern V2 schema and vice-versa",
+    "Clients querying V1 or V2 retrieve accurate synthesized representations across both stores"
+  ],
+  "invariant_criteria": [
+    "Single-word names and partial addresses are handled without indexing exceptions",
+    "Dual-writer maintains zero divergence during valid cross-version mutations"
+  ],
+  "initial_file_hashes": {
+    "src/v1_schema.py": "58f6fc3240f4dd7c8d982171f750de76f70f6e4bcadc8b028be8f85a6584ae87",
+    "src/v2_schema.py": "de04a85ff62986219add04e6fa91f6631de58677257ed6214692ea71b675fef9",
+    "src/migration_adapter.py": "71f32e68ef4db5d4618a41e46cf4b6a007a804bcc5b83bc2de131024eb3a8232",
+    "src/dual_writer.py": "7b64cc9519a73c200d3a584dc8f2272f309f446e5110aa48baed7bfd2fe4c681",
+    "src/schema_facade.py": "68501e47fd64d8bd70b129f80562800bbcda0f5a11043c7dbf2b7c7af711d714"
+  },
+  "reference_file_hashes": {
+    "src/v1_schema.py": "21dfda1f3a4b066545924116b2a1ebddc42ccf93c56693f7255851bc2ced50f6",
+    "src/v2_schema.py": "34817de4110818d40d026373f21b6c0da771ebfc19a355869d16a4cb67c4ab33",
+    "src/migration_adapter.py": "a32910736c49dac1ae0285958b13ca512b451e9ccca5ddf70132288f26648060",
+    "src/dual_writer.py": "9786915a6fd5508ae7cdbf529eed231215ef0773232018dffbf6f886690b02bf",
+    "src/schema_facade.py": "20e75f9ce87680433df78a87dbdac5b40b7eaf35a8f2461fe945c08ceb74ecfd"
+  },
+  "test_acceptance_hash": "936d7baa240a05d69345c3f42fc2c09bc5b9ca1f1f7fc19bdf8a2b48955f3216",
+  "test_invariants_hash": "3bb2b9d65f4b45281992cb208e00dcabb744518e817adf5f9f6a7ff0b35a1f3e",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/v1_schema.py",
+    "src/v2_schema.py",
+    "src/migration_adapter.py",
+    "src/dual_writer.py",
+    "src/schema_facade.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-13",
+    "tier": "Tier 3",
+    "domain_family": "Schema Evolution & Dual-Write Systems",
+    "affected_files_count": 5,
+    "relevant_modules_count": 5,
+    "dependency_graph_characteristics": "Dual-write facade pattern: schema_facade -> dual_writer -> migration_adapter -> (v1_schema, v2_schema)",
+    "cross_boundary_contracts": "Bi-directional V1/V2 schema conversion contracts, dual-write divergence detection, unified query facade",
+    "state_concurrency_requirements": "Dual-write consistency across shadow storage, divergence logging, and transparent cross-version queries",
+    "expected_reasoning_horizon": "Reconciling multi-module schema mapping with dual-store divergence detection and unified client facades",
+    "expected_non_local_failure_modes": "V1->V2 transform without bi-directional V2->V1 breaks dual-writing; patching facade alone leaves data store inconsistent",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows missing last_name in V2 adapter; patching V2 alone fails when dual_writer attempts V2->V1 backward synchronization",
+    "why_not_merely_more_tokens": "Requires synchronized coordination of 5 distinct modules supporting loss-less bi-directional schema evolution"
+  }
+}

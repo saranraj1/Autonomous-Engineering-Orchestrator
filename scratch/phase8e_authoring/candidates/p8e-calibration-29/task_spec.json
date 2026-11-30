@@ -1,0 +1,50 @@
+{
+  "task_id": "p8e-calibration-29",
+  "title": "Partitioned Key-Value Store with Multi-Version Vector Concurrency Control and Write-Conflict Rollback",
+  "tier": "Tier 2",
+  "domain_family": "Distributed Concurrency & Version Vector Coordination",
+  "description": "Implement partitioned store coordinator with version vector clock causality, conflict detection, staged writes, and atomic commit/rollback.",
+  "acceptance_criteria": [
+    "Transactions modifying multiple partition shards commit atomically across all targets",
+    "Sequential updates with dominating version vectors advance state deterministically"
+  ],
+  "invariant_criteria": [
+    "Concurrent conflicting writes with non-dominating vectors are rejected with WriteConflictError",
+    "Aborted or rolled-back transactions leave committed partition storage completely unmodified"
+  ],
+  "initial_file_hashes": {
+    "src/version_vector.py": "b5ab6ac8282ee115ffc5bb6c183eb11601f52baaf28956c6341f8bf5b467c2c8",
+    "src/partition_shard.py": "ee116da424d17d035b319c50ecb285938e8bff0af224450962963fe4545d245f",
+    "src/conflict_detector.py": "a4546a53c8a57ac01118f7b3453683352e38a65a1a28f987c6dae13da8fea03d",
+    "src/transaction_coordinator.py": "5bb7552fa14c3094193596f3354187a1e8189f5bdeccd289bfd96dee5f830c7b"
+  },
+  "reference_file_hashes": {
+    "src/version_vector.py": "cb1f3c28edcd5c951307aea7d1f14b2e427517ae326da93ce053a49bcd04bead",
+    "src/partition_shard.py": "280e420eb391e6e5aa6e69d03ed283e438b2f6a6919e8b473a534e92027caeef",
+    "src/conflict_detector.py": "4b5549c804cad61d185ecf79a532051a55b4387555051add4f8ec2e3e46ddccd",
+    "src/transaction_coordinator.py": "c5f40356bdd3ac6d8cdad5f657f376cc637d1a279cdc962ffb78b55c84bed900"
+  },
+  "test_acceptance_hash": "4a979173aaf910b98955667a3c33adc3974d0de6e49b0149e08d4fe0ac3310d5",
+  "test_invariants_hash": "21eab91ce608807fb27166764e85f640bdcb9021c6ebb8056f5b4aa5f7d8a6c9",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/conflict_detector.py",
+    "src/partition_shard.py",
+    "src/transaction_coordinator.py",
+    "src/version_vector.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-29",
+    "tier": "Tier 2",
+    "domain_family": "Distributed Concurrency & Version Vector Coordination",
+    "affected_files_count": 4,
+    "relevant_modules_count": 4,
+    "dependency_graph_characteristics": "Coordinator star graph: transaction_coordinator -> (conflict_detector, partition_shard, version_vector)",
+    "cross_boundary_contracts": "VersionVector causality comparison protocol, WriteConflictError schema, Shard staging lifecycle",
+    "state_concurrency_requirements": "Multi-partition staged write buffers with version vector causality conflict detection and atomic rollback",
+    "expected_reasoning_horizon": "Synchronizing vector clock dominance checks, partition write staging, atomic multi-shard commit, and conflict abort across 4 files",
+    "expected_non_local_failure_modes": "Patching coordinator without staging applies partial dirty writes; patching shard without vector dominance checks accepts conflicting updates",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows WriteConflictError assertion failure, inducing local patch that skips vector causality validation",
+    "why_not_merely_more_tokens": "Requires coordinating version vector causality mathematics, multi-partition atomic staging, and rollback isolation across 4 distinct modules"
+  }
+}

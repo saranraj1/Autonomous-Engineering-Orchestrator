@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-07",
+  "tier": "Tier 1",
+  "domain_family": "Event Broker & Subscription Routing",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Hierarchical event pipeline: subscription_router -> filter_engine -> event_schema",
+  "cross_boundary_contracts": "Event object attributes dictionary, predicate evaluation rules, priority-ordered subscriber queues",
+  "state_concurrency_requirements": "Synchronous event routing with priority dispatch ordering and clean subscription unregistration",
+  "expected_reasoning_horizon": "Simultaneous update across Event model, predicate evaluation engine, and router dispatch sorting",
+  "expected_non_local_failure_modes": "Patching router without updating event schema causes AttributeError on event.attributes; updating schema without filter engine drops predicate matches",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows missing attribute in router, prompting local default dict insertion that fails downstream predicate filter engine assertions",
+  "why_not_merely_more_tokens": "Structural multi-module contract evolution across schema, filter, and router; token count is small but requires simultaneous coordination"
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-12",
+  "tier": "Tier 2",
+  "domain_family": "Resilient Connection Management & Fault Tolerance",
+  "affected_files_count": 4,
+  "relevant_modules_count": 4,
+  "dependency_graph_characteristics": "Stateful pool architecture: connection_pool -> health_monitor -> circuit_breaker -> connection_state",
+  "cross_boundary_contracts": "ConnectionState lifecycle enum, CircuitBreaker state transitions (CLOSED, OPEN, HALF_OPEN), graceful drain timeout",
+  "state_concurrency_requirements": "Lease borrowing/return, failover to HALF_OPEN canary trial on reset timeout, and non-destructive pool drain",
+  "expected_reasoning_horizon": "Reconciling connection state transitions with circuit breaker trip triggers and graceful drain queuing",
+  "expected_non_local_failure_modes": "Failing to handle HALF_OPEN in circuit breaker permanently locks pool; pool shutdown aborts active leases if drain state is missing in connection_state",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows CircuitBreakerOpenError, leading to an edit that bypasses circuit checking entirely, violating isolation invariants",
+  "why_not_merely_more_tokens": "Requires synchronized coordination of a 4-state lifecycle machine, trip/reset timers, and async drain protocols"
+}

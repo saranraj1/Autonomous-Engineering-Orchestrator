@@ -1,0 +1,872 @@
+<USER_REQUEST>
+# PHASE 8E.8 — POST-BATCH-6 PORTFOLIO & REMAINING-CAPACITY AUDIT
+## NO NEW CANDIDATE AUTHORING
+## NO LIVE MODEL INFERENCE
+## NO A/B/C EXECUTION
+## NO BENCHMARK FREEZE
+## PREPARE THE CONTROLLED BATCH-7 AUTHORING PLAN ONLY
+
+You are continuing construction of the Phase 8E benchmark under the
+locked:
+
+    Phase-8.2-Hardened
+    v1.2.0-PREREGISTERED-LOCKED
+
+Phase 8E.7 / Batch 6 is complete.
+
+Current cumulative state:
+
+    Total candidates authored: 36
+    Eligible: 30
+    Rejected: 6
+
+Eligible tier allocation:
+
+    Tier 1: 12 / 20
+    Tier 2:  9 / 20
+    Tier 3:  9 / 20
+
+Remaining eligible tasks required:
+
+    Tier 1: 8
+    Tier 2: 11
+    Tier 3: 11
+
+    Total remaining: 30
+
+Batch 6 result:
+
+    6 authored
+    6 eligible
+    0 rejected
+
+including:
+
+    4 / 4 Tier-1 eligible
+    1 / 1 Tier-2 eligible
+    1 / 1 Tier-3 eligible
+
+Batch-6 two-cycle reproducibility:
+
+    100% deterministic parity
+
+Live model inference:
+
+    0
+
+Provider quota:
+
+    $0.00
+
+IMPORTANT:
+
+Batch 6 must NOT be rerun merely because this audit identifies wording,
+portfolio, or planning issues.
+
+============================================================
+PRIMARY OBJECTIVE
+============================================================
+
+DO NOT author Batch 7 yet.
+
+The purpose of Phase 8E.8 is to perform a post-Batch-6 methodological
+audit before additional candidate construction.
+
+Determine:
+
+1. whether the four newly instantiated Tier-1 families materially
+   strengthen evidence for remaining Tier-1 capacity;
+
+2. whether the remaining Tier-1 structural-family pool is sufficient
+   for the remaining 8 eligible Tier-1 slots;
+
+3. whether Tier-2 and Tier-3 structural diversity is sufficient for
+   their remaining 11 + 11 slots;
+
+4. whether the current 30 eligible tasks contain hidden structural
+   duplication;
+
+5. whether any qualification-pipeline weakness was exposed by Batch 6;
+
+6. what exact candidate allocation and structural families should be
+   used for Batch 7.
+
+This is an AUDIT AND PLANNING PHASE.
+
+It is not candidate authoring.
+
+============================================================
+PART 1 — VERIFY IMMUTABLE BASELINES
+============================================================
+
+Before analysis verify:
+
+    scratch/PHASE_8E_EXPERIMENT_DESIGN.md
+
+SHA-256:
+
+    a92ee70bfaeffc43bddf607f4cfe24a0fe66bcd2558364bbe1c60935a4b86b91
+
+Phase 8D raw:
+
+    f0660e981253fa06cb93d772b85ed85816fc4ce9d2d0860aae64e2112632b665
+
+Phase 8D analysis:
+
+    6d1d576b531ba28c03b852968658fe520c237799164e789825c1bf5329a783d0
+
+If any mismatch:
+
+    STOP.
+
+Also verify:
+
+    exactly 36 candidate workspaces exist;
+    candidates 01–30 remain unchanged;
+    Batch-6 candidates 31–36 exist;
+    exactly 30 candidates are eligible;
+    exactly 6 candidates remain rejected.
+
+Do not modify any candidate during this audit.
+
+============================================================
+PART 2 — CORRECT REPORT TERMINOLOGY
+============================================================
+
+Correct methodological wording in the Phase 8E.7 reporting layer
+WITHOUT altering the underlying qualification results.
+
+Do NOT silently erase historical wording.
+
+Preserve the original report or create a versioned correction/addendum.
+
+------------------------------------------------------------
+2A — Rejected candidate registry
+------------------------------------------------------------
+
+Do NOT call the six historical rejected candidates:
+
+    negative controls
+
+unless they were prospectively designed and preregistered as such.
+
+Use:
+
+    historical rejected-candidate audit registry
+
+or:
+
+    qualification-failure registry
+
+Describe its purpose as:
+
+    failure-typology analysis
+    qualification-pipeline regression testing
+    methodological traceability
+
+The six rejected candidates remain rejected.
+
+------------------------------------------------------------
+2B — Qualification meaning
+------------------------------------------------------------
+
+Add explicitly:
+
+    "Gate-pass status establishes eligibility under the frozen
+    construction protocol. It does not establish task difficulty,
+    model discrimination, benchmark sensitivity, or model-performance
+    validity."
+
+Do not equate:
+
+    11/11 gates PASS
+
+with:
+
+    experimentally useful difficulty.
+
+------------------------------------------------------------
+2C — Gate-7 wording
+------------------------------------------------------------
+
+Replace universal language such as:
+
+    "confirming that local patching cannot satisfy the cross-module
+    invariants"
+
+with:
+
+    "Under the defined Gate-7 single-file intervention procedure,
+    no tested single-file intervention satisfied the complete oracle."
+
+Gate 7 is empirical evidence.
+
+It is not a formal impossibility proof.
+
+============================================================
+PART 3 — RECONSTRUCT CURRENT ELIGIBLE PORTFOLIO
+============================================================
+
+Audit all 30 eligible candidates.
+
+For every eligible candidate record:
+
+    candidate_id
+    tier
+    domain_family
+    structural_archetype
+    target_file_count
+    relevant_module_count
+    dependency_topology
+    contract_type
+    state/lifecycle mechanism
+    synchronization mechanism
+    failure_propagation mechanism
+    recovery mechanism
+    compatibility mechanism
+    oracle structure
+    Gate-7 intervention structure
+    nearest structural neighbor
+
+Do not rely only on task titles.
+
+Inspect actual candidate specifications, manifests, difficulty records,
+oracles, and structural metadata.
+
+============================================================
+PART 4 — STRUCTURAL SIMILARITY AUDIT
+============================================================
+
+Compare the 30 eligible candidates structurally.
+
+Do NOT use domain-name difference as evidence of independence.
+
+Compare:
+
+    dependency topology
+    cross-boundary contracts
+    state coupling
+    lifecycle coupling
+    synchronization
+    failure propagation
+    rollback/recovery
+    compatibility constraints
+    oracle mechanisms
+    intervention topology
+
+Classify relevant candidate pairs as:
+
+    DISTINCT
+    RELATED_BUT_DISTINCT
+    NEAR_DUPLICATE
+    DUPLICATE
+
+Existing monitored clusters must remain visible:
+
+    saga / transaction coordination cluster
+    plugin / sandbox cluster
+
+Search for NEW clusters introduced by Batch 6.
+
+In particular, inspect whether:
+
+    p8e-calibration-31
+    p8e-calibration-32
+    p8e-calibration-33
+    p8e-calibration-34
+    p8e-calibration-35
+    p8e-calibration-36
+
+are structurally too close to any previous eligible task.
+
+Do not automatically invalidate a task merely because it is RELATED.
+
+Flag only evidence-supported duplication concerns.
+
+============================================================
+PART 5 — BATCH-6 TIER-1 EVIDENCE UPDATE
+============================================================
+
+The previous Phase 8E.6 audit identified structural-family capacity but
+did not demonstrate that all proposed families could become eligible
+tasks.
+
+Batch 6 instantiated four proposed Tier-1 families:
+
+    FAM-02
+    FAM-04
+    FAM-05
+    FAM-08
+
+All four passed the complete qualification pipeline.
+
+Treat this as empirical construction evidence.
+
+However:
+
+    4 / 4 qualification
+
+must NOT be converted into:
+
+    expected future qualification probability
+    estimated future pass rate
+    guaranteed remaining capacity
+
+Explicitly distinguish:
+
+    proposed structural family
+    instantiated candidate
+    qualified candidate
+    remaining unvalidated family
+
+============================================================
+PART 6 — REMAINING TIER-1 CAPACITY
+============================================================
+
+Current:
+
+    Tier 1 eligible = 12
+    Tier 1 target   = 20
+    Tier 1 remaining = 8
+
+Re-audit the remaining uninstantiated Tier-1 structural families from
+Phase 8E.6.
+
+For every remaining family record:
+
+    family_id
+    structural_archetype
+    nearest existing eligible candidate
+    dependency topology
+    failure propagation
+    state/lifecycle mechanism
+    synchronization mechanism
+    expected oracle pattern
+    expected Gate-7 structure
+    structural distinction rationale
+    duplication risk
+    qualification risk
+    candidate capacity
+
+Candidate capacity categories:
+
+    SINGLE_INSTANCE
+    MULTI_INSTANCE_WITH_CLEAR_STRUCTURAL_SEPARATION
+    INSUFFICIENT_EVIDENCE
+
+Do not credit multiple task capacity unless the structural distinction
+between instances can be demonstrated before task authoring.
+
+============================================================
+PART 7 — TIER-1 CAPACITY STATUS
+============================================================
+
+Use one of:
+
+    TIER1_CAPACITY_SUPPORTED
+    TIER1_CAPACITY_NOT_YET_SUPPORTED
+    TIER1_CAPACITY_INSUFFICIENT
+
+Definitions:
+
+TIER1_CAPACITY_SUPPORTED
+
+    At least 8 remaining structurally independent candidate
+    opportunities are currently defensible, with sufficient additional
+    structural slack to tolerate plausible qualification rejection
+    without weakening the frozen criteria.
+
+TIER1_CAPACITY_NOT_YET_SUPPORTED
+
+    At least some additional Tier-1 capacity is plausible, but the
+    evidence does not yet establish sufficient remaining structural
+    opportunities and rejection slack for all 8 remaining eligible
+    slots.
+
+TIER1_CAPACITY_INSUFFICIENT
+
+    Filling the remaining 8 slots would currently require duplication,
+    artificial construction, or weakening the frozen Tier-1 criteria.
+
+Do NOT choose SUPPORTED merely because Batch 6 achieved 4/4.
+
+============================================================
+PART 8 — TIER-2 CAPACITY AUDIT
+============================================================
+
+Current:
+
+    Tier 2 eligible = 9
+    Tier 2 target   = 20
+    Tier 2 remaining = 11
+
+Perform the same structural-capacity audit for Tier 2.
+
+This is important because previous authoring attention was concentrated
+on Tier 1.
+
+Identify:
+
+    represented structural families
+    duplicate clusters
+    underrepresented mechanisms
+    remaining plausible families
+    structural slack
+    qualification risks
+
+Use one of:
+
+    TIER2_CAPACITY_SUPPORTED
+    TIER2_CAPACITY_NOT_YET_SUPPORTED
+    TIER2_CAPACITY_INSUFFICIENT
+
+Do NOT assume Tier 2 has sufficient capacity merely because it contains
+complex tasks.
+
+============================================================
+PART 9 — TIER-3 CAPACITY AUDIT
+============================================================
+
+Current:
+
+    Tier 3 eligible = 9
+    Tier 3 target   = 20
+    Tier 3 remaining = 11
+
+Perform the same audit.
+
+Pay particular attention to whether Tier-3 candidates repeatedly rely
+on:
+
+    transaction semantics
+    rollback
+    distributed state
+    workflow orchestration
+    persistence
+
+If several tasks share those concepts, determine whether their actual
+dependency/failure topology is distinct.
+
+Use:
+
+    TIER3_CAPACITY_SUPPORTED
+    TIER3_CAPACITY_NOT_YET_SUPPORTED
+    TIER3_CAPACITY_INSUFFICIENT
+
+============================================================
+PART 10 — PORTFOLIO MECHANISM COVERAGE
+============================================================
+
+Across all 30 eligible candidates create a mechanism coverage matrix.
+
+At minimum include:
+
+    linear pipelines
+    fan-out/fan-in
+    hierarchical graphs
+    DAGs
+    cyclic/ring structures
+    bipartite matching
+    event routing
+    configuration inheritance
+    serialization/framing
+    cache/state invalidation
+    lifecycle ownership
+    resource leasing
+    concurrency control
+    rollback/recovery
+    distributed consistency
+    persistence
+    protocol negotiation
+    observability transformations
+    security/capability boundaries
+    queue/scheduling behavior
+
+For each mechanism classify:
+
+    ABSENT
+    UNDERREPRESENTED
+    REPRESENTED
+    POTENTIALLY_OVERREPRESENTED
+
+Do not target equal counts mechanically.
+
+The purpose is structural diversity, not category balancing for its own
+sake.
+
+============================================================
+PART 11 — BATCH-6 QUALIFICATION PIPELINE AUDIT
+============================================================
+
+Audit Batch 6 qualification execution itself.
+
+Check:
+
+    PHASE8E_NONINFERENTIAL enforcement
+    oracle execution
+    Gate-7 intervention generation
+    Gate-10 reconstruction
+    subprocess diagnostics
+    candidate target-file declarations
+    reproducibility runner
+    temporary workspace cleanup
+    provider independence
+    network isolation
+
+Determine whether any qualification result depended on:
+
+    missing diagnostics
+    permissive assertions
+    hidden workspace state
+    test-order dependence
+    source-tree leakage
+    stale generated files
+    environment-specific behavior
+
+Do NOT rerun Batch 6 unless an actual qualification-integrity defect is
+identified.
+
+If a genuine harness defect is discovered:
+
+    document it;
+    STOP before modifying historical results.
+
+============================================================
+PART 12 — BATCH-6 REPRODUCIBILITY REVIEW
+============================================================
+
+Verify the reported two-cycle reproducibility evidence.
+
+For each Batch-6 candidate verify:
+
+    cycle 1 initial defect fails
+    cycle 1 reference solution passes
+    workspace destroyed
+    cycle 2 initial defect fails
+    cycle 2 reference solution passes
+
+Verify diagnostic capture includes enough information to interpret a
+future failure.
+
+Do not describe:
+
+    100% reproducibility parity
+
+as proof of general environmental independence.
+
+Describe only what the two-cycle reconstruction test establishes.
+
+============================================================
+PART 13 — REJECTION HISTORY
+============================================================
+
+Preserve the six rejected candidates as historical records.
+
+For each record:
+
+    candidate_id
+    tier
+    batch
+    failed_gate
+    failure_class
+    whether candidate defect
+    whether harness weakness exposed
+    governance action
+
+Candidate 25 remains:
+
+    REJECTED
+
+with forensic classification:
+
+    UNRESOLVED
+
+unless new pre-existing evidence already captured before this audit
+justifies a different classification.
+
+Do not rerun or repair Candidate 25.
+
+============================================================
+PART 14 — REJECTION SLACK
+============================================================
+
+Current historical counts:
+
+    authored = 36
+    eligible = 30
+    rejected = 6
+
+Calculate descriptive rejection history by:
+
+    overall
+    tier
+    batch
+    failed gate
+
+Do NOT fit a predictive probability model.
+
+Do NOT say:
+
+    "future rejection probability is X%."
+
+Use rejection history only for operational planning.
+
+For each tier calculate how many structurally distinct unvalidated
+candidate opportunities are available relative to remaining eligible
+slots.
+
+Report:
+
+    remaining slots
+    identified candidate opportunities
+    raw structural slack
+
+where:
+
+    raw structural slack =
+        identified independent candidate opportunities
+        - remaining eligible slots
+
+Do not equate raw structural slack with guaranteed rejection tolerance.
+
+============================================================
+PART 15 — BATCH-7 ALLOCATION
+============================================================
+
+Only after completing the audits above, design Batch 7.
+
+Do NOT author it.
+
+Batch 7 should contain exactly:
+
+    6 candidates
+
+Choose its tier allocation based on:
+
+    current 12 / 9 / 9 balance
+    remaining 8 / 11 / 11 requirements
+    structural capacity evidence
+    underrepresented mechanisms
+    duplication risk
+
+Do NOT automatically repeat:
+
+    4 Tier 1
+    1 Tier 2
+    1 Tier 3
+
+because Tier 1 is now ahead.
+
+Prefer restoring portfolio balance unless structural evidence provides
+a documented reason not to.
+
+A likely allocation may be:
+
+    2 Tier 1
+    2 Tier 2
+    2 Tier 3
+
+but this is NOT mandatory.
+
+The audit must justify the final allocation.
+
+============================================================
+PART 16 — BATCH-7 FAMILY SELECTION
+============================================================
+
+For each proposed Batch-7 candidate provide:
+
+    proposed_candidate_id
+    tier
+    structural_family
+    domain_family
+    structural_archetype
+    nearest existing candidate
+    exact distinction mechanism
+    expected target-file count
+    expected module count
+    expected dependency topology
+    expected failure propagation
+    expected oracle structure
+    expected Gate-7 intervention pattern
+    duplication risk
+    qualification risk
+    why this candidate improves portfolio diversity
+
+Do NOT implement any candidate.
+
+Do NOT create candidate folders.
+
+Do NOT create reference solutions.
+
+This is planning only.
+
+============================================================
+PART 17 — STOP CONDITIONS
+============================================================
+
+STOP immediately if:
+
+    frozen design hash changes
+    Phase 8D hashes change
+    an existing candidate is modified
+    a new candidate workspace is created
+    a rejected candidate is resurrected
+    live inference occurs
+    provider quota is consumed
+    A/B/C execution occurs
+    INT-5 execution occurs
+
+If evidence is insufficient:
+
+    report INSUFFICIENT_EVIDENCE.
+
+Do not guess merely to produce a Batch-7 plan.
+
+============================================================
+PART 18 — REQUIRED ARTIFACTS
+============================================================
+
+Create:
+
+    scratch/phase8e_authoring/reports/
+        phase8e8_post_batch6_audit.md
+        phase8e8_post_batch6_audit.json
+
+        phase8e8_structural_similarity_matrix.md
+        phase8e8_structural_similarity_matrix.json
+
+        phase8e8_mechanism_coverage.md
+        phase8e8_mechanism_coverage.json
+
+        phase8e8_remaining_capacity.md
+        phase8e8_remaining_capacity.json
+
+        phase8e8_qualification_pipeline_audit.md
+
+        phase8e8_rejection_history.md
+        phase8e8_rejection_history.json
+
+        phase8e8_batch7_plan.md
+        phase8e8_batch7_plan.json
+
+If correcting Phase 8E.7 wording, create an addendum/versioned artifact.
+
+Do not silently rewrite historical evidence.
+
+============================================================
+PART 19 — FINAL INTEGRITY VERIFICATION
+============================================================
+
+At completion verify again:
+
+    Phase 8E design hash unchanged
+    Phase 8D raw hash unchanged
+    Phase 8D analysis hash unchanged
+
+Verify:
+
+    exactly 36 candidate workspaces still exist
+    no candidate modified
+    30 eligible remain recorded
+    6 rejected remain recorded
+    Candidate 25 remains rejected
+    0 model calls
+    $0 provider quota
+    no A/B/C
+    no INT-5
+    no Batch-7 candidate authored
+
+============================================================
+FINAL REPORT MUST ANSWER
+============================================================
+
+Answer these directly:
+
+1. Is the Phase 8E.7 qualification record internally consistent?
+
+2. Were the three methodological wording issues corrected?
+
+3. Did Batch 6 expose any qualification-pipeline defect?
+
+4. Are all six Batch-6 candidates still defensibly eligible?
+
+5. Are any Batch-6 candidates near-duplicates of existing eligible
+   candidates?
+
+6. How many eligible tasks currently exist in each tier?
+
+7. How many remain required in each tier?
+
+8. How many structurally independent unvalidated candidate
+   opportunities remain in each tier?
+
+9. What is the raw structural slack for each tier?
+
+10. What is the current capacity status for:
+
+        Tier 1
+        Tier 2
+        Tier 3
+
+11. Is the existing 30-task eligible portfolio structurally diverse
+    enough to continue authoring without revising the frozen tier
+    definitions?
+
+12. What exact tier allocation should Batch 7 use?
+
+13. Which six structural families should Batch 7 instantiate?
+
+14. Why is each proposed Batch-7 task structurally distinct from its
+    nearest existing candidate?
+
+15. Is Phase 8E ready for Batch 7 authoring?
+
+Use:
+
+    READY_FOR_BATCH7_AUTHORING
+
+or:
+
+    NOT_READY_FOR_BATCH7_AUTHORING
+
+Do not author Batch 7.
+
+============================================================
+FINAL GOVERNANCE RULE
+============================================================
+
+The objective is not to manufacture enough tasks to reach N=60.
+
+The objective is to construct 60 independently defensible benchmark
+tasks under the frozen methodology.
+
+A successful Batch 6 does not justify relaxing scrutiny.
+
+A 4/4 Tier-1 qualification result is evidence that four proposed
+families could be successfully instantiated.
+
+It is not evidence that all remaining families will qualify.
+
+Qualification establishes construction eligibility.
+
+It does not establish model difficulty or benchmark discrimination.
+
+Structural diversity must be preserved even if doing so slows
+benchmark completion.
+
+STOP after the Phase 8E.8 audit and Batch-7 planning artifacts.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-01T15:50:11+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Production level projects\DOIP\src\routes\replay.tsx (LANGUAGE_TSX)
+Cursor is on line: 1
+Other open documents:
+- c:\Production level projects\DOIP\src\routes\replay.tsx (LANGUAGE_TSX)
+- c:\Production level projects\DOIP\src\routes\warroom.tsx (LANGUAGE_TSX)
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from None to Gemini 3.8 Flash (High). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>

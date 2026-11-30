@@ -1,0 +1,156 @@
+{
+  "manifest_version": "1.0.0-Phase8E.3",
+  "description": "Batch 3 calibration candidates (p8e-calibration-16 to 18)",
+  "candidates": {
+    "p8e-calibration-16": {
+      "task_id": "p8e-calibration-16",
+      "title": "Cryptographic Key Rotation with Versioned Token Verifier",
+      "tier": "Tier 1",
+      "domain_family": "Cryptographic Identity & Security Protocols",
+      "description": "Migrate bearer token pipeline to versioned key identifiers with zero-downtime key rotation grace period.",
+      "acceptance_criteria": [
+        "TokenCodec.encode embeds kid and AuthValidator validates active key tokens",
+        "AuthValidator validates retiring key tokens during rotation grace period"
+      ],
+      "invariant_criteria": [
+        "Tampered token signatures are deterministically rejected with ValueError",
+        "Tokens referencing expired or unknown key identifiers are rejected with ValueError"
+      ],
+      "initial_file_hashes": {
+        "src/key_vault.py": "c4e9a9cf2d78171df54317794d10cdc24544e960f224b47e5d31165a8743a009",
+        "src/token_codec.py": "0fb38bef5de5e5d94c30ec87fd11ba87116481fa997fc1e3aca9ffaa01d8ce27",
+        "src/auth_validator.py": "238b36a73205b884cca1f4c493a1848dc8b010ecf04cc6268317043e21a61478"
+      },
+      "reference_file_hashes": {
+        "src/key_vault.py": "316615eaad416522806e1da340a64625c49471330e1b6dd9e3ca681c2350b862",
+        "src/token_codec.py": "4ae6d56badac78d23b453a488233f3b609c92cd59e01e9a45b456051935595ca",
+        "src/auth_validator.py": "e1979c84c40d1536c2fec50f10ebe87f075877e21e5c0afc5ad1b3e9099eafcd"
+      },
+      "test_acceptance_hash": "6d2c41bc2114b5c265df01f67ac2343d7e80fb79eeee2a8c7a3aa69dbb491f63",
+      "test_invariants_hash": "e8c1fbaede84aac181e4bcb69183eae5793f257a0958057c2a2218487c2a0ff9",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/auth_validator.py",
+        "src/key_vault.py",
+        "src/token_codec.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-16",
+        "tier": "Tier 1",
+        "domain_family": "Cryptographic Identity & Security Protocols",
+        "affected_files_count": 3,
+        "relevant_modules_count": 3,
+        "dependency_graph_characteristics": "Hierarchical verification pipeline: auth_validator -> (token_codec, key_vault)",
+        "cross_boundary_contracts": "Versioned token envelope with kid header, KeyVault.get_key(kid) status contract",
+        "state_concurrency_requirements": "Synchronous key rollover with non-destructive status lifecycle (ACTIVE -> RETIRING -> EXPIRED)",
+        "expected_reasoning_horizon": "Simultaneous update across codec header format, validator key resolution, and vault retention logic",
+        "expected_non_local_failure_modes": "Patching validator alone fails because codec does not write kid; patching vault alone fails because validator only reads active_key_id",
+        "why_int5_alone_insufficient": "INT-5 localized traceback only shows signature mismatch or KeyError in validator, prompting local patch that breaks codec header format",
+        "why_not_merely_more_tokens": "Requires coordinating protocol envelope schema, storage retention states, and cryptographic verification across 3 files"
+      }
+    },
+    "p8e-calibration-17": {
+      "task_id": "p8e-calibration-17",
+      "title": "Distributed Leader Election with Lease Heartbeats and Fencing Tokens",
+      "tier": "Tier 2",
+      "domain_family": "Distributed Consensus & Coordination",
+      "description": "Implement monotonic fencing token generation and lease expiration demotion for distributed leader election.",
+      "acceptance_criteria": [
+        "Candidate winning quorum transitions to LEADER with monotonic fencing token",
+        "Consecutive elections generate strictly increasing fencing tokens"
+      ],
+      "invariant_criteria": [
+        "Expired lease immediately demotes leader to FOLLOWER and raises TimeoutError",
+        "Non-leader nodes attempting leader execution fail with PermissionError"
+      ],
+      "initial_file_hashes": {
+        "src/fencing_token.py": "6f123b9a4c9fbbea572203980284351e04bb9522a1ff7dbbacca0898c1077d5f",
+        "src/node_state.py": "7f255879a7bfeda7ed33a01af7a7ccf113c9d720d13a6e7036864807bff54794",
+        "src/heartbeat_channel.py": "5ba2388412291c327dbc529560e83f1d8ae7df2c3fcc27db2f8518bee3a13622",
+        "src/election_coordinator.py": "5898772d24878752ccf11600a811bb4a02f5e5d85c86b7329d22a3514b706468"
+      },
+      "reference_file_hashes": {
+        "src/fencing_token.py": "131e3eddfe291716784bd5cb7c416f52104351d653aa284ff42be2205fb0b75c",
+        "src/node_state.py": "80bb5adb01cd2d872d682471439f18a027777821383170900b380766f995c2e9",
+        "src/heartbeat_channel.py": "5ba2388412291c327dbc529560e83f1d8ae7df2c3fcc27db2f8518bee3a13622",
+        "src/election_coordinator.py": "24adbdcbdf35dd9214667e298ea11a0141659970ae9279a97cc949e4cb757cf7"
+      },
+      "test_acceptance_hash": "29865026a07c903936e62af58d279976b8daa9ac7610ef6d76942ec148211dab",
+      "test_invariants_hash": "7f4549747941228f6017ee56a976cb52737ee6a9dfd98d5a23a6d898a04aa231",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/election_coordinator.py",
+        "src/fencing_token.py",
+        "src/heartbeat_channel.py",
+        "src/node_state.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-17",
+        "tier": "Tier 2",
+        "domain_family": "Distributed Consensus & Coordination",
+        "affected_files_count": 4,
+        "relevant_modules_count": 4,
+        "dependency_graph_characteristics": "Consensus coordination topology: election_coordinator -> (node_state, fencing_token, heartbeat_channel)",
+        "cross_boundary_contracts": "Monotonic fencing token contract, lease expiration predicate, heartbeat broadcast schema",
+        "state_concurrency_requirements": "Quorum vote validation, atomic role transitions (FOLLOWER <-> LEADER), lease deadline enforcement",
+        "expected_reasoning_horizon": "Reconciling quorum logic, monotonic token generation, and lease expiration checks across 4 interacting modules",
+        "expected_non_local_failure_modes": "Patching coordinator without monotonic token generator causes token collision; patching node state without lease check causes split-brain execution",
+        "why_int5_alone_insufficient": "INT-5 trace only highlights PermissionError or TimeoutError in coordinator, inducing local bypass that leaves fencing generator and lease checks broken",
+        "why_not_merely_more_tokens": "Distributed consensus lease semantics require synchronized invariants across state machine, timer, and token generator"
+      }
+    },
+    "p8e-calibration-18": {
+      "task_id": "p8e-calibration-18",
+      "title": "Zero-Downtime Online Schema Migration with Dual-Column Shadowing and Backfill",
+      "tier": "Tier 3",
+      "domain_family": "Database Migrations & Storage Engines",
+      "description": "Implement zero-downtime online schema migration with shadow writing, idempotent backfill, and cutover safety verification.",
+      "acceptance_criteria": [
+        "MigrationCoordinator orchestrates through SHADOW_WRITE, BACKFILL, and CUTOVER phases",
+        "In CUTOVER phase, read_effective_column returns transformed values for all rows"
+      ],
+      "invariant_criteria": [
+        "Cutover is rejected with MigrationSafetyError if backfill is incomplete",
+        "Concurrent live updates take precedence and are not overwritten by backfill"
+      ],
+      "initial_file_hashes": {
+        "src/table_schema.py": "2118bcd23cc433b06546e47da4f071c2c69378abb9a2e40d1ab01b62422fb64f",
+        "src/record_codec.py": "cb12ae155ad953158f11ff0d622cb825aa2affc63331f3f41664fc25646ddf51",
+        "src/shadow_writer.py": "b6b1f638ca0f752fc7e87c7393c002f21429f31e1e70567cf61f7318769345a4",
+        "src/backfill_cursor.py": "f60e7b8737e23d6b04aedd43f249cb5facbca8aadc6c02851ff8c41635441e0e",
+        "src/migration_coordinator.py": "780edfe00e722fbaca05a86f794b1922bc4cd056a6f18fa33b4ea76eaf22e544"
+      },
+      "reference_file_hashes": {
+        "src/table_schema.py": "5651bd1bc4cf8a70876ccfd1131e210326cdccd0ceb0a33a212baec64df6d10e",
+        "src/record_codec.py": "86d1fbe6e1d887ec84c258ce0455e1a1c0a87e1bbb9e656b4c24c8feccbe5405",
+        "src/shadow_writer.py": "5f79cb10d7095a6d9624d6d7077266bbad8dca4f62fefbe42c35d9d807e57fcb",
+        "src/backfill_cursor.py": "2fd47d9cbb9385363d7bf76232e814e5a3942e49ebef795042abb095f721aba2",
+        "src/migration_coordinator.py": "e96755951f5f891f43db409fe55641f80b2a91da97db0af41de6387df19b3524"
+      },
+      "test_acceptance_hash": "8d8464e1216659286431e1d4d25fd5cb7ab7f8b4e1fa7b0b1ffd49c26c23e1f5",
+      "test_invariants_hash": "d5998a484bddb2a586c90580fed14545d43cd44abdf707fcdb7ccd8f7805594a",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/backfill_cursor.py",
+        "src/migration_coordinator.py",
+        "src/record_codec.py",
+        "src/shadow_writer.py",
+        "src/table_schema.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-18",
+        "tier": "Tier 3",
+        "domain_family": "Database Migrations & Storage Engines",
+        "affected_files_count": 5,
+        "relevant_modules_count": 5,
+        "dependency_graph_characteristics": "Online migration pipeline: migration_coordinator -> (shadow_writer, backfill_cursor, table_schema, record_codec)",
+        "cross_boundary_contracts": "Schema shadow metadata dictionary, RecordCodec transform contract, MigrationSafetyError protocol",
+        "state_concurrency_requirements": "Concurrent write mirroring, backfill idempotency, multi-phase lifecycle state machine (SHADOW_WRITE -> BACKFILL -> CUTOVER)",
+        "expected_reasoning_horizon": "Synchronizing synchronous dual-write interceptor, asynchronous batch backfill, and strict cutover gate across 5 files",
+        "expected_non_local_failure_modes": "Patching coordinator alone leaves shadow writes unmirrored on update; patching shadow writer alone fails backfill idempotency check",
+        "why_int5_alone_insufficient": "INT-5 localized traceback only shows MigrationSafetyError or assertion failure in coordinator, hiding the 5-file dual-write coordination requirement",
+        "why_not_merely_more_tokens": "Requires understanding data migration lifecycles, shadow writes, and non-blocking backfill coordination across the entire storage layer"
+      }
+    }
+  }
+}

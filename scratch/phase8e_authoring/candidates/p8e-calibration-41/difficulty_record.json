@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-41",
+  "tier": "Tier 3",
+  "domain_family": "Distributed Consensus & State Machine Replication",
+  "affected_files_count": 5,
+  "relevant_modules_count": 5,
+  "dependency_graph_characteristics": "Hierarchical consensus topology spanning node facade, RPC transport network, randomized timer, persistent log manager, and state machine.",
+  "cross_boundary_contracts": "Node coordinates AppendEntries/RequestVote RPC payloads, log entry index matching, and atomic state machine mutation commitments.",
+  "state_concurrency_requirements": "Cluster node state transitions between Follower, Candidate, and Leader roles with majority quorum tracking and monotonic term updates.",
+  "expected_reasoning_horizon": "Requires multi-file understanding of Raft consensus protocol rules, term monotonicity, log index matching, and state machine transitions.",
+  "expected_non_local_failure_modes": "Failure in timer prevents election triggering; failure in log manager corrupts commit index; failure in RPC transport drops cluster votes.",
+  "why_int5_alone_insufficient": "Single-turn localized edits fail because log commit advancement relies on coordinated transport matching and multi-file state updates.",
+  "why_not_merely_more_tokens": "Complexity arises from multi-node distributed consensus logic and quorum constraints rather than simple token expansion."
+}

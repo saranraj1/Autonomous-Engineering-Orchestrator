@@ -1,0 +1,53 @@
+{
+  "task_id": "p8e-calibration-24",
+  "title": "Hierarchical Workflow State Machine with Timed Event Transitions and Fork-Join Sync",
+  "tier": "Tier 3",
+  "domain_family": "Workflow Engines & Hierarchical State Machines",
+  "description": "Implement hierarchical workflow engine with conditional guard transitions, timer deadline expiration, and fork-join parallel barrier synchronization.",
+  "acceptance_criteria": [
+    "Workflow advances through sequential state transitions and completes parallel fork-join barriers",
+    "Timer deadline expiration automatically triggers timeout state transitions"
+  ],
+  "invariant_criteria": [
+    "Attempting to join before all parallel fork branches complete raises WorkflowTransitionError",
+    "Transitions with failing guard conditions are rejected and state remains unchanged"
+  ],
+  "initial_file_hashes": {
+    "src/state_context.py": "ab330cc6745b44552227499480641f518a0f054baf2801700876b904e6189b19",
+    "src/transition_rule.py": "60cf87a56f23d1c7b39c6902ee11d34fc2b221cd67fb0c8aad76efa369ebb2e3",
+    "src/timer_scheduler.py": "0a5bb3bc348762fbdfa4bda9240a22b822064dc6599808c462eeec969517adbd",
+    "src/fork_join_coordinator.py": "15293c110c49ff06af7f360434021065b63746238bf9b3b18de5b8dd6cf6cd01",
+    "src/workflow_engine.py": "069e1144346527e8789ff0c246c60e87a439c8ecce4ab7e8f512e2f39ca675ff"
+  },
+  "reference_file_hashes": {
+    "src/state_context.py": "52c77108b3fcd8cb39a1963dd3c3376e8e603bcada4f8cbefda7a4e9273503b6",
+    "src/transition_rule.py": "4ea66c473a3d3e0540c0cc4daecb46c8a6b5cedfc7c9fa31a8019105a660a4d5",
+    "src/timer_scheduler.py": "d240416c0dd5a5cb3102e52c3cc6ec5fd641b988e022d684128a4454d3e38e09",
+    "src/fork_join_coordinator.py": "9fe65243fe7d8363b5c06b82814c48d7b6b880f422dd93240655c43e7a519839",
+    "src/workflow_engine.py": "6fa4a2cda220c1038da047b52148302d870e36f5230e6448e10c3fa408be1c18"
+  },
+  "test_acceptance_hash": "2b9534d390b4204b7b499e3d40b1c91128d3e960a2b37412dd2ad32401727a2a",
+  "test_invariants_hash": "7a714ff4c7ebe357dd54ae937b859e913d503f68350141866c96c2d359d79c22",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/fork_join_coordinator.py",
+    "src/state_context.py",
+    "src/timer_scheduler.py",
+    "src/transition_rule.py",
+    "src/workflow_engine.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-24",
+    "tier": "Tier 3",
+    "domain_family": "Workflow Engines & Hierarchical State Machines",
+    "affected_files_count": 5,
+    "relevant_modules_count": 5,
+    "dependency_graph_characteristics": "Workflow DAG: workflow_engine -> (fork_join_coordinator, transition_rule, timer_scheduler, state_context)",
+    "cross_boundary_contracts": "TransitionRule guard predicate, ForkJoinCoordinator branch barrier contract, TimerScheduler deadline interface",
+    "state_concurrency_requirements": "Hierarchical state tree transitions, parallel barrier completion tracking, deadline timer expiration checks",
+    "expected_reasoning_horizon": "Synchronizing state context path, transition guard rules, parallel fork-join barrier, and timer scheduler across 5 files",
+    "expected_non_local_failure_modes": "Patching engine alone allows premature join transition; patching coordinator alone drops timer timeout transitions",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows WorkflowTransitionError in attempt_join, inducing local patch that bypasses multi-branch join barriers",
+    "why_not_merely_more_tokens": "Requires coordinating parallel branch synchronization, hierarchical state context, guard predicate contracts, and timer deadlines across 5 files"
+  }
+}

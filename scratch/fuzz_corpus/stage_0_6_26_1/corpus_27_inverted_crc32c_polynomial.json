@@ -1,0 +1,6 @@
+{
+  "class": "27_inverted_crc32c_polynomial",
+  "seed": 20260626,
+  "status": "SAFE_REJECTION_VERIFIED",
+  "iterations_passed": 150
+}

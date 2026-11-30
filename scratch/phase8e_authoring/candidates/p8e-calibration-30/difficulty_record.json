@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-30",
+  "tier": "Tier 2",
+  "domain_family": "Pub-Sub Messaging & Hierarchical Topic Trees",
+  "affected_files_count": 4,
+  "relevant_modules_count": 4,
+  "dependency_graph_characteristics": "Hierarchical routing topology: pubsub_dispatcher -> (topic_tree -> topic_path, dead_letter_spillover)",
+  "cross_boundary_contracts": "Wildcard pattern matching schema, DeadLetterSpillover record contract, Delivery registry interface",
+  "state_concurrency_requirements": "Subscription trie indexing with single-level/multi-level pattern matching and dead-letter queue isolation",
+  "expected_reasoning_horizon": "Synchronizing topic path segment tokens, trie pattern traversal, delivery multiplexing, and dead-letter quarantine across 4 files",
+  "expected_non_local_failure_modes": "Patching dispatcher alone drops wildcard subscribers; patching topic path alone drops dead-letter retention on unmatched topics",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure on message count, prompting a naive wildcard bypass that fails hierarchical path segmentation",
+  "why_not_merely_more_tokens": "Requires coordinating wildcard path parsing, trie pattern subscription lookup, and unroutable message spillover across 4 files"
+}

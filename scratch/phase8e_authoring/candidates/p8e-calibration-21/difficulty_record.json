@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-21",
+  "tier": "Tier 2",
+  "domain_family": "Asynchronous Task Queues & Schedulers",
+  "affected_files_count": 4,
+  "relevant_modules_count": 4,
+  "dependency_graph_characteristics": "Queue dispatch graph: queue_dispatcher -> (priority_heap, retry_backoff_policy, task_envelope)",
+  "cross_boundary_contracts": "TaskEnvelope state transitions, PriorityHeap scheduling contract, RetryBackoffPolicy exponential delay",
+  "state_concurrency_requirements": "Task lifecycle state machine (PENDING -> RUNNING -> DEAD_LETTER) with timestamp-gated priority heap order",
+  "expected_reasoning_horizon": "Synchronizing task attempts tracking, priority heap comparator, exponential backoff calculation, and dead-letter queue routing across 4 files",
+  "expected_non_local_failure_modes": "Patching dispatcher alone leaves priority ordering inverted; patching heap alone fails dead-letter retention on exhausted attempts",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure in dispatch_next, prompting local fix that ignores dead-letter quarantine and backoff policies",
+  "why_not_merely_more_tokens": "Requires coordinating priority heap ordering, exponential backoff mathematics, and error lifecycle state machines across 4 separate modules"
+}

@@ -1,0 +1,46 @@
+{
+  "task_id": "p8e-candidate-02",
+  "title": "Hierarchical Config Layer with Dynamic Fallbacks",
+  "tier": "Tier 1",
+  "domain_family": "Configuration Systems",
+  "description": "Synchronize hierarchical config loader legacy migrations with runtime store dot-notation queries.",
+  "acceptance_criteria": [
+    "load_hierarchical_config must migrate legacy flat keys before schema validation",
+    "ConfigStore.get must resolve nested dot-notation paths"
+  ],
+  "invariant_criteria": [
+    "Registered watchers on dot-paths must be notified on nested updates",
+    "validate_schema must reject non-integer server port with TypeError"
+  ],
+  "initial_file_hashes": {
+    "src/schema.py": "5b8de38e78ed8c1ae8fe43c919306d9441f1e9d0df28cbbffb61b529bb3e6819",
+    "src/loader.py": "b3bd767e61e16877e6a5fc54b759f06679eb2addc468167cf0080fc5245d9a63",
+    "src/store.py": "fcc4cd5d92abba9b36f33e3d719e712c3e936a7c80253db6d79f7a7558297182"
+  },
+  "reference_file_hashes": {
+    "src/schema.py": "5b8de38e78ed8c1ae8fe43c919306d9441f1e9d0df28cbbffb61b529bb3e6819",
+    "src/loader.py": "6ca4024c0c9737a92188bfca4078f916e50d99dd11a429651324675d4a340701",
+    "src/store.py": "0d02c32df3fa57908bcf1bae45ff1b746a0bcf820efe0667850534cf95f5ce06"
+  },
+  "test_acceptance_hash": "fd3b597629d88249fa3be537269abe2233f132ef8550681d0c6c724f841a7ffb",
+  "test_invariants_hash": "027f0f7eccd5956ebdaaa9804d6562d985c5c1d9f8b4c62a5063f15a8b86ce64",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/loader.py",
+    "src/store.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-candidate-02",
+    "tier": "Tier 1",
+    "domain_family": "Configuration Systems",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Layered config architecture: store depends on loader which validates via schema",
+    "cross_boundary_contracts": "ConfigSchema validation dict, migrate_legacy_keys dictionary mapping, dot-notation path accessor",
+    "state_concurrency_requirements": "Read-heavy runtime store with registered change watchers and atomic dictionary swapping",
+    "expected_reasoning_horizon": "Requires coordinated schema migration in loader and dot-notation lookup traversal in store",
+    "expected_non_local_failure_modes": "Modifying loader alone leaves store unable to resolve dot-notation paths, failing client queries",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows KeyError in store, resulting in a local patch that fails schema validation in loader",
+    "why_not_merely_more_tokens": "Complexity comes from cross-module schema synchronization across loader, schema, and store modules"
+  }
+}

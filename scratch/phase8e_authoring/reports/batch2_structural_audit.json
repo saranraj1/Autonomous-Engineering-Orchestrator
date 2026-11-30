@@ -1,0 +1,350 @@
+{
+  "p8e-calibration-07": {
+    "task_id": "p8e-calibration-07",
+    "title": "Event Subscription Filter Routing with Priority Dispatch",
+    "tier": "Tier 1",
+    "domain_family": "Event Broker & Subscription Routing",
+    "affected_files_count": 3,
+    "affected_files": [
+      "src/event_schema.py",
+      "src/filter_engine.py",
+      "src/subscription_router.py"
+    ],
+    "relevant_modules_count": 3,
+    "module_dependency_edges": [
+      [
+        "src/subscription_router.py",
+        "src/filter_engine.py"
+      ],
+      [
+        "src/filter_engine.py",
+        "src/event_schema.py"
+      ]
+    ],
+    "cross_boundary_contracts": "Event object attributes dictionary, predicate evaluation rules, priority-ordered subscriber queues",
+    "state_dependencies": "Synchronous priority-ordered subscriber registry dispatch without persistence",
+    "invariant_dependencies": "Legacy event backward compatibility, unregistration cleanup, priority monotonicity",
+    "expected_failure_propagation_path": "Missing attributes in event schema -> AttributeError in filter engine -> dropped events in router",
+    "why_localized_patching_is_insufficient": "Patching router alone cannot inspect event attributes; patching filter engine alone does not sort subscriber delivery",
+    "why_the_task_belongs_to_its_assigned_tier": "Involves 3 interacting files in a linear contract pipeline with shared schema evolution (Tier 1 requirement: 3-4 files, cross-module contract synchronization)",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows missing attribute in router, prompting local default dict insertion that fails downstream predicate filter engine assertions",
+    "why_not_merely_more_tokens": "Structural multi-module contract evolution across schema, filter, and router; token count is small but requires simultaneous coordination"
+  },
+  "p8e-calibration-08": {
+    "task_id": "p8e-calibration-08",
+    "title": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+    "tier": "Tier 1",
+    "domain_family": "Observability & Streaming Metrics",
+    "affected_files_count": 3,
+    "affected_files": [
+      "src/metric_types.py",
+      "src/window_bucket.py",
+      "src/telemetry_collector.py"
+    ],
+    "relevant_modules_count": 3,
+    "module_dependency_edges": [
+      [
+        "src/telemetry_collector.py",
+        "src/window_bucket.py"
+      ],
+      [
+        "src/window_bucket.py",
+        "src/metric_types.py"
+      ]
+    ],
+    "cross_boundary_contracts": "MetricPoint and AggregatedMetric dataclass schemas, fixed window division, quantile and tag calculation",
+    "state_dependencies": "Rolling time-window bucket state, monotonic latest timestamp tracking, late-arrival buffer",
+    "invariant_dependencies": "Late points beyond grace period dropped, empty collector flushes return empty results, quantile bounds",
+    "expected_failure_propagation_path": "Missing p95 in metric types -> TypeError on summary emit; unsorted bucket samples -> invalid quantile calculation",
+    "why_localized_patching_is_insufficient": "Collector cannot emit percentiles without bucket sample retention; bucket cannot group without collector tag partitioning",
+    "why_the_task_belongs_to_its_assigned_tier": "Involves 3 interacting files coordinating time-window slicing and multidimensional metrics (Tier 1 requirement: 3-4 files)",
+    "why_int5_alone_insufficient": "INT-5 localized traceback highlights missing p95 field in AggregatedMetric, prompting a fake static field without implementing sample sorting in window_bucket",
+    "why_not_merely_more_tokens": "Tightly coupled stream aggregation contract requiring coordinated updates across data models, bucketing algorithms, and collection orchestrator"
+  },
+  "p8e-calibration-09": {
+    "task_id": "p8e-calibration-09",
+    "title": "Cost-Weighted Cache Coordinator with LRU Multi-Index",
+    "tier": "Tier 1",
+    "domain_family": "Distributed Caching & Indexing",
+    "affected_files_count": 3,
+    "affected_files": [
+      "src/cache_entry.py",
+      "src/lru_index.py",
+      "src/cache_coordinator.py"
+    ],
+    "relevant_modules_count": 3,
+    "module_dependency_edges": [
+      [
+        "src/cache_coordinator.py",
+        "src/lru_index.py"
+      ],
+      [
+        "src/cache_coordinator.py",
+        "src/cache_entry.py"
+      ]
+    ],
+    "cross_boundary_contracts": "CacheEntry metadata schema with cost and TTL, double-linked LRU ordering, capacity-constrained coordinator",
+    "state_dependencies": "Doubly-linked recency order in index, cumulative byte-cost counter in coordinator, entry TTL timestamps",
+    "invariant_dependencies": "Total cost never exceeds max_cost_bytes, oversized items rejected without purge, expired keys freed",
+    "expected_failure_propagation_path": "Missing cost in entry -> coordinator cannot deduct on eviction; missing TTL check -> expired stale entries returned",
+    "why_localized_patching_is_insufficient": "Patching coordinator without LRU index changes evicts wrong items; patching index without entry cost violates byte capacity",
+    "why_the_task_belongs_to_its_assigned_tier": "Involves 3 interacting files coordinating index recency and capacity-constrained cache store (Tier 1 requirement: 3-4 files)",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows memory limit exceeded in coordinator, leading to an edit that purges all keys without updating the LRU index recency state",
+    "why_not_merely_more_tokens": "Requires simultaneous contract updates across entry metadata, weighted LRU index, and coordinator eviction policies"
+  },
+  "p8e-calibration-10": {
+    "task_id": "p8e-calibration-10",
+    "title": "Two-Phase Saga Orchestrator with Topological Compensation",
+    "tier": "Tier 2",
+    "domain_family": "Distributed Transactions & Sagas",
+    "affected_files_count": 4,
+    "affected_files": [
+      "src/job_state.py",
+      "src/compensation_journal.py",
+      "src/task_worker.py",
+      "src/job_orchestrator.py"
+    ],
+    "relevant_modules_count": 4,
+    "module_dependency_edges": [
+      [
+        "src/job_orchestrator.py",
+        "src/compensation_journal.py"
+      ],
+      [
+        "src/job_orchestrator.py",
+        "src/task_worker.py"
+      ],
+      [
+        "src/job_orchestrator.py",
+        "src/job_state.py"
+      ],
+      [
+        "src/task_worker.py",
+        "src/job_state.py"
+      ]
+    ],
+    "cross_boundary_contracts": "Job and Step states (COMPENSATING, COMPENSATED), Journal inverse compensation registry, topological rollback",
+    "state_dependencies": "Workflow lifecycle state machine (PENDING, RUNNING, COMPENSATING, COMPENSATED, COMPENSATION_FAILED), append-only journal",
+    "invariant_dependencies": "Reverse-order rollback, unhandled compensation errors trigger COMPENSATION_FAILED, empty workflows complete safely",
+    "expected_failure_propagation_path": "Step failure in worker -> orchestrator catch block -> journal reverse iteration -> undo execution -> state transition",
+    "why_localized_patching_is_insufficient": "Patching worker try-except suppresses rollback; patching journal alone does not invoke orchestrator state machine",
+    "why_the_task_belongs_to_its_assigned_tier": "Involves 4 interacting files coordinating distributed saga compensation and lifecycle state machine (Tier 2 requirement: 4-5 files, rollback/compensation)",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows the step 3 execution exception, leading to a try-except in the worker that suppresses the failure without triggering rollback of steps 1 and 2",
+    "why_not_merely_more_tokens": "Requires implementing a four-component distributed saga pattern with topological compensation semantics"
+  },
+  "p8e-calibration-11": {
+    "task_id": "p8e-calibration-11",
+    "title": "Hierarchical Lock Arbiter with Cycle-Based Deadlock Detection",
+    "tier": "Tier 2",
+    "domain_family": "Concurrency Control & Deadlock Prevention",
+    "affected_files_count": 4,
+    "affected_files": [
+      "src/resource_graph.py",
+      "src/lock_grant.py",
+      "src/wait_for_detector.py",
+      "src/arbiter.py"
+    ],
+    "relevant_modules_count": 4,
+    "module_dependency_edges": [
+      [
+        "src/arbiter.py",
+        "src/wait_for_detector.py"
+      ],
+      [
+        "src/arbiter.py",
+        "src/lock_grant.py"
+      ],
+      [
+        "src/arbiter.py",
+        "src/resource_graph.py"
+      ]
+    ],
+    "cross_boundary_contracts": "SHARED and EXCLUSIVE lock grant semantics, wait-for cycle graph detection, victim transaction abort",
+    "state_dependencies": "Active lock grant table, held resources per transaction, directed wait-for graph edges",
+    "invariant_dependencies": "Exclusive lock mutual exclusion, shared lock concurrency, cycle detection victim abort, clean release",
+    "expected_failure_propagation_path": "Conflicting lock request -> wait-for edge registered -> cycle detected -> victim transaction aborted -> resources released",
+    "why_localized_patching_is_insufficient": "Arbiter cannot detect deadlocks without cycle detector; detector cannot release locks without arbiter held-resource table",
+    "why_the_task_belongs_to_its_assigned_tier": "Involves 4 interacting files coordinating concurrency control, shared/exclusive modes, and deadlock detection (Tier 2 requirement: 4-5 files, concurrency/locking)",
+    "why_int5_alone_insufficient": "INT-5 localized traceback shows deadlock timeout; patching arbiter to simply grant all locks violates mutual exclusion invariants on shared/exclusive modes",
+    "why_not_merely_more_tokens": "Requires formal multi-resource concurrency coordinator with Tarjan/DFS cycle detection and grant mode tables"
+  },
+  "p8e-calibration-12": {
+    "task_id": "p8e-calibration-12",
+    "title": "Resilient Connection Pool with Circuit Breaker and Graceful Drain",
+    "tier": "Tier 2",
+    "domain_family": "Resilient Connection Management & Fault Tolerance",
+    "affected_files_count": 4,
+    "affected_files": [
+      "src/connection_state.py",
+      "src/circuit_breaker.py",
+      "src/health_monitor.py",
+      "src/connection_pool.py"
+    ],
+    "relevant_modules_count": 4,
+    "module_dependency_edges": [
+      [
+        "src/connection_pool.py",
+        "src/health_monitor.py"
+      ],
+      [
+        "src/connection_pool.py",
+        "src/circuit_breaker.py"
+      ],
+      [
+        "src/connection_pool.py",
+        "src/connection_state.py"
+      ],
+      [
+        "src/health_monitor.py",
+        "src/circuit_breaker.py"
+      ]
+    ],
+    "cross_boundary_contracts": "ConnectionState lifecycle enum, CircuitBreaker state transitions (CLOSED, OPEN, HALF_OPEN), graceful drain timeout",
+    "state_dependencies": "Pool lease table, 3-state circuit breaker (CLOSED, OPEN, HALF_OPEN), connection lifecycle states (IDLE, IN_USE, DRAINING, CLOSED, FAULTY)",
+    "invariant_dependencies": "Max pool capacity bound, faulty connection quarantine, graceful drain lease completion, canary trial in HALF_OPEN",
+    "expected_failure_propagation_path": "Downstream failures -> health monitor marks FAULTY -> circuit breaker trips to OPEN -> pool rejects new acquires -> reset timer enables HALF_OPEN",
+    "why_localized_patching_is_insufficient": "Patching pool cannot handle reset timeouts without circuit breaker; patching breaker does not isolate faulty connections",
+    "why_the_task_belongs_to_its_assigned_tier": "Involves 4 interacting files coordinating connection lifecycle, circuit state machine, and graceful drain (Tier 2 requirement: 4-5 files, state-machine/lifecycle invariants)",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows CircuitBreakerOpenError, leading to an edit that bypasses circuit checking entirely, violating isolation invariants",
+    "why_not_merely_more_tokens": "Requires synchronized coordination of a 4-state lifecycle machine, trip/reset timers, and async drain protocols"
+  },
+  "p8e-calibration-13": {
+    "task_id": "p8e-calibration-13",
+    "title": "Bi-Directional Schema Evolution with Dual-Writing and Divergence Guard",
+    "tier": "Tier 3",
+    "domain_family": "Schema Evolution & Dual-Write Systems",
+    "affected_files_count": 5,
+    "affected_files": [
+      "src/v1_schema.py",
+      "src/v2_schema.py",
+      "src/migration_adapter.py",
+      "src/dual_writer.py",
+      "src/schema_facade.py"
+    ],
+    "relevant_modules_count": 5,
+    "module_dependency_edges": [
+      [
+        "src/schema_facade.py",
+        "src/dual_writer.py"
+      ],
+      [
+        "src/dual_writer.py",
+        "src/migration_adapter.py"
+      ],
+      [
+        "src/migration_adapter.py",
+        "src/v1_schema.py"
+      ],
+      [
+        "src/migration_adapter.py",
+        "src/v2_schema.py"
+      ],
+      [
+        "src/schema_facade.py",
+        "src/v1_schema.py"
+      ],
+      [
+        "src/schema_facade.py",
+        "src/v2_schema.py"
+      ]
+    ],
+    "cross_boundary_contracts": "Bi-directional V1/V2 schema conversion contracts, dual-write divergence detection, unified query facade",
+    "state_dependencies": "Dual-store dictionary persistence across V1 and V2 stores, divergence audit log",
+    "invariant_dependencies": "Bi-directional loss-less conversion, single-word name edge case handling, zero divergence during valid writes",
+    "expected_failure_propagation_path": "Write V1 -> adapter converts V1->V2 -> shadow store populated; read V2 query checks V2 then falls back to V1 adapter",
+    "why_localized_patching_is_insufficient": "Updating V1->V2 without V2->V1 breaks dual-writing; patching facade without adapter fails cross-version queries",
+    "why_the_task_belongs_to_its_assigned_tier": "Involves 5 interacting files coordinating bi-directional schema migration and dual-write facade (Tier 3 requirement: 5-8 files, backward compatibility)",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows missing last_name in V2 adapter; patching V2 alone fails when dual_writer attempts V2->V1 backward synchronization",
+    "why_not_merely_more_tokens": "Requires synchronized coordination of 5 distinct modules supporting loss-less bi-directional schema evolution"
+  },
+  "p8e-calibration-14": {
+    "task_id": "p8e-calibration-14",
+    "title": "Event Sourcing Aggregate with Snapshot Checkpointing and Concurrency Guard",
+    "tier": "Tier 3",
+    "domain_family": "Event Sourcing & CQRS Projections",
+    "affected_files_count": 5,
+    "affected_files": [
+      "src/event_envelope.py",
+      "src/event_store.py",
+      "src/snapshot_manager.py",
+      "src/projection_engine.py",
+      "src/aggregate_root.py"
+    ],
+    "relevant_modules_count": 5,
+    "module_dependency_edges": [
+      [
+        "src/projection_engine.py",
+        "src/event_store.py"
+      ],
+      [
+        "src/projection_engine.py",
+        "src/snapshot_manager.py"
+      ],
+      [
+        "src/projection_engine.py",
+        "src/aggregate_root.py"
+      ],
+      [
+        "src/aggregate_root.py",
+        "src/event_envelope.py"
+      ],
+      [
+        "src/event_store.py",
+        "src/event_envelope.py"
+      ]
+    ],
+    "cross_boundary_contracts": "Versioned EventEnvelope schema, optimistic concurrency sequence checking, snapshot checkpoints, state reconstitution",
+    "state_dependencies": "Append-only event stream with monotonic sequence numbers, periodic snapshot state dictionary, domain aggregate in-memory state",
+    "invariant_dependencies": "Optimistic concurrency conflict rejection, snapshot sequence boundary alignment, frozen account invariant, funds non-negativity",
+    "expected_failure_propagation_path": "Duplicate sequence -> event store raises ConcurrencyConflictError; snapshot restore sets baseline -> forward replay applies only remaining events",
+    "why_localized_patching_is_insufficient": "Fixing projection engine alone fails if event store permits duplicate sequences; patching aggregate alone cannot restore snapshots",
+    "why_the_task_belongs_to_its_assigned_tier": "Involves 5 interacting files coordinating event sourcing, optimistic concurrency, snapshots, and CQRS projections (Tier 3 requirement: 5-8 files, multi-component pipeline)",
+    "why_int5_alone_insufficient": "INT-5 localized traceback highlights balance mismatch during replay, tempting an in-place mutation in the aggregate without fixing replay boundary in projection_engine",
+    "why_not_merely_more_tokens": "Requires multi-component consistency across event envelope, store concurrency, snapshot manager, projection engine, and domain aggregate"
+  },
+  "p8e-calibration-15": {
+    "task_id": "p8e-calibration-15",
+    "title": "Plugin Extension System with Least-Privilege Sandboxing and Leak Guard",
+    "tier": "Tier 3",
+    "domain_family": "Plugin Architecture & Capability Sandboxing",
+    "affected_files_count": 5,
+    "affected_files": [
+      "src/plugin_contract.py",
+      "src/sandbox_policy.py",
+      "src/resource_tracker.py",
+      "src/plugin_runtime.py",
+      "src/extension_manager.py"
+    ],
+    "relevant_modules_count": 5,
+    "module_dependency_edges": [
+      [
+        "src/extension_manager.py",
+        "src/plugin_runtime.py"
+      ],
+      [
+        "src/plugin_runtime.py",
+        "src/sandbox_policy.py"
+      ],
+      [
+        "src/plugin_runtime.py",
+        "src/resource_tracker.py"
+      ],
+      [
+        "src/plugin_runtime.py",
+        "src/plugin_contract.py"
+      ],
+      [
+        "src/extension_manager.py",
+        "src/resource_tracker.py"
+      ]
+    ],
+    "cross_boundary_contracts": "IPlugin capability declaration, sandbox permission verification, resource leak detection, topological dependency order",
+    "state_dependencies": "Extension registry, capability permission sets, handle allocation registry, topological initialization order list",
+    "invariant_dependencies": "Least-privilege capability check, unclosed handle leak detection on unload, missing dependency rejection, clean teardown",
+    "expected_failure_propagation_path": "Plugin execution -> runtime checks policy -> capability verified -> resource tracked -> unload audits leaked handles",
+    "why_localized_patching_is_insufficient": "Bypassing capability in runtime triggers leak detection; registering plugin without dependency check breaks execution order",
+    "why_the_task_belongs_to_its_assigned_tier": "Involves 5 interacting files coordinating plugin capability sandboxing, resource tracking, and lifecycle management (Tier 3 requirement: 5-8 files, plugin/adapter/boundary regression)",
+    "why_int5_alone_insufficient": "INT-5 localized traceback highlights a capability error in runtime, prompting local permission bypass that causes subsequent resource leak detection and lifecycle tests to fail",
+    "why_not_merely_more_tokens": "Requires simultaneous architecture coordination across plugin interfaces, sandbox policies, resource trackers, and extension lifecycles"
+  }
+}

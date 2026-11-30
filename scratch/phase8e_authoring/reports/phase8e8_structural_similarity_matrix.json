@@ -1,0 +1,211 @@
+{
+  "timestamp": "2026-10-10T20:04:27.244485+00:00",
+  "total_eligible_tasks": 30,
+  "total_similarity_pairs_evaluated": 8,
+  "monitored_clusters": [
+    {
+      "cluster_name": "Saga / Transaction Coordination",
+      "members": [
+        "p8e-candidate-03",
+        "p8e-calibration-10"
+      ],
+      "status": "MONITORED_DISTINCT",
+      "notes": "Star topology 2PC coordinator vs DAG-based saga orchestrator with step journal logging."
+    },
+    {
+      "cluster_name": "Plugin / Extension Sandboxing",
+      "members": [
+        "p8e-candidate-05",
+        "p8e-calibration-15"
+      ],
+      "status": "MONITORED_DISTINCT",
+      "notes": "Middleware interceptor pipeline vs capability-based sandbox with memory/timer isolation."
+    }
+  ],
+  "batch6_comparisons": [
+    {
+      "pair": [
+        "p8e-calibration-31",
+        "p8e-candidate-01"
+      ],
+      "tier": "Tier 1 vs Tier 1",
+      "domain": "Binary Codecs vs Typed RPC Serialization",
+      "classification": "RELATED_BUT_DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-candidate-01 processes high-level RPC dictionary envelopes with schema version negotiation. p8e-calibration-31 operates on low-level binary streams using LEB128 varint byte-continuation decoding, TLV tag parsing, and Adler-32 checksum boundaries.",
+      "topological_overlap": "Moderate",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-32",
+        "p8e-calibration-28"
+      ],
+      "tier": "Tier 1 vs Tier 1",
+      "domain": "DI Container vs Leased Resource Pool",
+      "classification": "DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-calibration-28 manages object acquisition leases with cryptographic tokens and background orphan reaping. p8e-calibration-32 manages factory instantiation scopes (transient, singleton, scoped) and DFS circular dependency detection.",
+      "topological_overlap": "Low",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-33",
+        "p8e-calibration-27"
+      ],
+      "tier": "Tier 1 vs Tier 1",
+      "domain": "Hierarchical Log Redaction vs Cascading Config",
+      "classification": "DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-calibration-27 merges multi-source static configuration layers into a frozen immutable container. p8e-calibration-33 filters dynamic structured event streams with regex PII pattern redaction and dot-delimited severity cascades.",
+      "topological_overlap": "Low",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-34",
+        "p8e-calibration-07"
+      ],
+      "tier": "Tier 1 vs Tier 1",
+      "domain": "HTTP Content Negotiation vs Event Subscription Routing",
+      "classification": "DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-calibration-07 matches event dictionaries against priority subscribers. p8e-calibration-34 evaluates RFC 7231 Accept headers using floating-point quality factors (q-values), wildcard specificity (*/* < text/* < text/html), and HTTP 406 Not Acceptable status matrices.",
+      "topological_overlap": "Low",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-35",
+        "p8e-calibration-29"
+      ],
+      "tier": "Tier 2 vs Tier 2",
+      "domain": "Consistent Hash Ring vs Partitioned Vector KV",
+      "classification": "RELATED_BUT_DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-calibration-29 manages vector clock causality, concurrent branch detection, and write-conflict rollbacks across partition buckets. p8e-calibration-35 manages a circular integer ring with MD5 virtual nodes, binary search (bisect) placement, and replica skip-allocation without storing data or tracking vector clocks.",
+      "topological_overlap": "Moderate",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-36",
+        "p8e-calibration-23"
+      ],
+      "tier": "Tier 3 vs Tier 3",
+      "domain": "MVCC Storage Engine vs LSM-Tree Compaction",
+      "classification": "RELATED_BUT_DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-calibration-23 focuses on append-only write-ahead logging, immutable memtable threshold rollover, SSTable block compaction, and crash recovery. p8e-calibration-36 focuses on in-memory monotonic transaction IDs, snapshot isolation read watermarks, pointer-chained row version lists, write-write conflict detection, and undo log rollbacks.",
+      "topological_overlap": "Moderate",
+      "oracle_overlap": "Moderate"
+    }
+  ],
+  "all_pairs": [
+    {
+      "pair": [
+        "p8e-candidate-03",
+        "p8e-calibration-10"
+      ],
+      "tier": "Tier 2 vs Tier 2",
+      "domain": "Distributed Transactions & Sagas",
+      "classification": "RELATED_BUT_DISTINCT",
+      "monitored_cluster": "Saga / Transaction Coordination",
+      "distinction_rationale": "p8e-candidate-03 uses a 2-file star topology with synchronous prepare/commit voting. p8e-calibration-10 uses a 4-file DAG-based orchestrator with reverse-topological compensation and step journal logging.",
+      "topological_overlap": "Moderate",
+      "oracle_overlap": "Moderate"
+    },
+    {
+      "pair": [
+        "p8e-candidate-05",
+        "p8e-calibration-15"
+      ],
+      "tier": "Tier 3 vs Tier 3",
+      "domain": "Plugin & Interceptor Architectures",
+      "classification": "RELATED_BUT_DISTINCT",
+      "monitored_cluster": "Plugin / Extension Sandboxing",
+      "distinction_rationale": "p8e-candidate-05 is a 3-file middleware pipeline with context mutation and snapshot rollback. p8e-calibration-15 is a 5-file least-privilege capability sandbox with memory/timer isolation and handle leak prevention.",
+      "topological_overlap": "Moderate",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-31",
+        "p8e-candidate-01"
+      ],
+      "tier": "Tier 1 vs Tier 1",
+      "domain": "Binary Codecs vs Typed RPC Serialization",
+      "classification": "RELATED_BUT_DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-candidate-01 processes high-level RPC dictionary envelopes with schema version negotiation. p8e-calibration-31 operates on low-level binary streams using LEB128 varint byte-continuation decoding, TLV tag parsing, and Adler-32 checksum boundaries.",
+      "topological_overlap": "Moderate",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-32",
+        "p8e-calibration-28"
+      ],
+      "tier": "Tier 1 vs Tier 1",
+      "domain": "DI Container vs Leased Resource Pool",
+      "classification": "DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-calibration-28 manages object acquisition leases with cryptographic tokens and background orphan reaping. p8e-calibration-32 manages factory instantiation scopes (transient, singleton, scoped) and DFS circular dependency detection.",
+      "topological_overlap": "Low",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-33",
+        "p8e-calibration-27"
+      ],
+      "tier": "Tier 1 vs Tier 1",
+      "domain": "Hierarchical Log Redaction vs Cascading Config",
+      "classification": "DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-calibration-27 merges multi-source static configuration layers into a frozen immutable container. p8e-calibration-33 filters dynamic structured event streams with regex PII pattern redaction and dot-delimited severity cascades.",
+      "topological_overlap": "Low",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-34",
+        "p8e-calibration-07"
+      ],
+      "tier": "Tier 1 vs Tier 1",
+      "domain": "HTTP Content Negotiation vs Event Subscription Routing",
+      "classification": "DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-calibration-07 matches event dictionaries against priority subscribers. p8e-calibration-34 evaluates RFC 7231 Accept headers using floating-point quality factors (q-values), wildcard specificity (*/* < text/* < text/html), and HTTP 406 Not Acceptable status matrices.",
+      "topological_overlap": "Low",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-35",
+        "p8e-calibration-29"
+      ],
+      "tier": "Tier 2 vs Tier 2",
+      "domain": "Consistent Hash Ring vs Partitioned Vector KV",
+      "classification": "RELATED_BUT_DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-calibration-29 manages vector clock causality, concurrent branch detection, and write-conflict rollbacks across partition buckets. p8e-calibration-35 manages a circular integer ring with MD5 virtual nodes, binary search (bisect) placement, and replica skip-allocation without storing data or tracking vector clocks.",
+      "topological_overlap": "Moderate",
+      "oracle_overlap": "Low"
+    },
+    {
+      "pair": [
+        "p8e-calibration-36",
+        "p8e-calibration-23"
+      ],
+      "tier": "Tier 3 vs Tier 3",
+      "domain": "MVCC Storage Engine vs LSM-Tree Compaction",
+      "classification": "RELATED_BUT_DISTINCT",
+      "monitored_cluster": "None",
+      "distinction_rationale": "p8e-calibration-23 focuses on append-only write-ahead logging, immutable memtable threshold rollover, SSTable block compaction, and crash recovery. p8e-calibration-36 focuses on in-memory monotonic transaction IDs, snapshot isolation read watermarks, pointer-chained row version lists, write-write conflict detection, and undo log rollbacks.",
+      "topological_overlap": "Moderate",
+      "oracle_overlap": "Moderate"
+    }
+  ]
+}

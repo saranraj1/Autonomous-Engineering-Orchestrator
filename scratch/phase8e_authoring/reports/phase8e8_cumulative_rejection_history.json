@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-10-10T20:04:27.261486+00:00",
+  "total_historical_rejections": 6,
+  "rejection_catalog": [
+    {
+      "candidate_id": "p8e-candidate-04",
+      "tier": "Tier 2",
+      "batch": "Stage 1",
+      "title": "Resilient Leased Lock Manager with Auto-Renewal Heartbeat",
+      "failed_gate": "GATE_7",
+      "failure_class": "LOCALIZED_INTERVENTION_BYPASS",
+      "candidate_defect_vs_harness": "CANDIDATE_DEFECT",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "Single-file intervention unexpectedly passed for src/lock_manager.py alone, demonstrating insufficient multi-file non-local coupling."
+    },
+    {
+      "candidate_id": "p8e-calibration-09",
+      "tier": "Tier 1",
+      "batch": "Batch 2",
+      "title": "Cost-Weighted Cache Coordinator with LRU Multi-Index",
+      "failed_gate": "GATE_1",
+      "failure_class": "ORACLE_TEST_FAILURE",
+      "candidate_defect_vs_harness": "CANDIDATE_DEFECT",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "Oracle reference solution failed with exit code 1 due to subtle index calculation bug in LRU multi-index eviction."
+    },
+    {
+      "candidate_id": "p8e-calibration-17",
+      "tier": "Tier 2",
+      "batch": "Batch 3",
+      "title": "Distributed Leader Election with Lease Heartbeats and Fencing Tokens",
+      "failed_gate": "GATE_1",
+      "failure_class": "DECLARATION_MISMATCH",
+      "candidate_defect_vs_harness": "CANDIDATE_SPECIFICATION_DEFECT",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "Target file mismatch: declared expected_files contained heartbeat_channel.py which was identical to initial workspace (reference only modified 3 files)."
+    },
+    {
+      "candidate_id": "p8e-calibration-19",
+      "tier": "Tier 1",
+      "batch": "Batch 4",
+      "title": "Length-Prefixed Binary Frame Decoder with CRC-32 and Stream Reassembly",
+      "failed_gate": "GATE_1",
+      "failure_class": "ORACLE_TEST_FAILURE",
+      "candidate_defect_vs_harness": "CANDIDATE_DEFECT",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "Oracle reference solution failed with exit code 1 due to CRC-32 endianness mismatch in packet header validation."
+    },
+    {
+      "candidate_id": "p8e-calibration-20",
+      "tier": "Tier 1",
+      "batch": "Batch 4",
+      "title": "Sliding-Window Rate Limiter with Burst Token Reservoir",
+      "failed_gate": "GATE_2",
+      "failure_class": "INITIAL_DEFECT_ABSENT",
+      "candidate_defect_vs_harness": "CANDIDATE_DEFECT",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "Untouched starting state passed 100% of acceptance tests; initial workspace lacked the required intentional functional defect."
+    },
+    {
+      "candidate_id": "p8e-calibration-25",
+      "tier": "Tier 1",
+      "batch": "Batch 5",
+      "title": "Length-Prefixed Binary Frame Decoder with CRC-16 and Stream Chunk Reassembly",
+      "failed_gate": "GATE_10",
+      "failure_class": "RECONSTRUCTION_PARITY_DEFECT",
+      "candidate_defect_vs_harness": "FORENSIC_CLASSIFICATION_UNRESOLVED",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "Hermetic workspace reconstruction did not deterministically match expected verification outcomes during automated qualification."
+    }
+  ],
+  "unresolved_boundary_cases": [
+    {
+      "candidate_id": "p8e-calibration-25",
+      "tier": "Tier 1",
+      "batch": "Batch 5",
+      "title": "Length-Prefixed Binary Frame Decoder with CRC-16 and Stream Chunk Reassembly",
+      "failed_gate": "GATE_10",
+      "failure_class": "RECONSTRUCTION_PARITY_DEFECT",
+      "candidate_defect_vs_harness": "FORENSIC_CLASSIFICATION_UNRESOLVED",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "Hermetic workspace reconstruction did not deterministically match expected verification outcomes during automated qualification."
+    }
+  ],
+  "audit_takeaways": [
+    "Gate 1 prevents silent target drift between author declarations and reference implementations.",
+    "Gate 4 ensures that invariant suites are not overconstrained with brittle timing or thread assertions.",
+    "Gate 7 prevents localized or decoupled implementations from contaminating the benchmark.",
+    "Preserving rejected candidates on disk without back-editing provides immutable calibration boundaries."
+  ]
+}

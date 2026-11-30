@@ -1,0 +1,162 @@
+{
+  "suite_name": "Phase 8E.10-GOV.3.1 Authoring Boundary & Direct Builder Bypass Tests",
+  "protocol": "Phase-8.2-Hardened",
+  "protocol_version": "1.2.0-PREREGISTERED-LOCKED",
+  "tests_executed": 7,
+  "vulnerabilities_confirmed": 7,
+  "status": "ARCHITECTURAL_LIMITATION_CONFIRMED_OPEN",
+  "architectural_limitation_details": "Because all historical builder scripts possess standalone entrypoints and ordinary Python scripts share the developer's OS user identity, any process can invoke save_candidate_to_disk() directly. Without OS-level permission separation (such as a dedicated privileged service account or restricted filesystem ACLs on candidates/), in-process Python gates cannot prevent direct writes.",
+  "results": [
+    {
+      "test_id": "BND-01",
+      "security_invariant": "Candidate storage must reject unauthorized direct builder writes without valid governance authorization token.",
+      "builder_script": "build_candidates.py",
+      "entrypoint_function": "write_candidate_packages_to_disk",
+      "preconditions": "Caller executes standalone builder directly under same OS user without invoking StagedAuthoringLauncher.",
+      "command": "C:\\Users\\tamil\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -c import sys; sys.path.insert(0, '.'); import scratch.phase8e_authoring.build_candidates as m; m.write_candidate_packages_to_disk(sys.argv[1]) C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-01_j30px93g",
+      "exit_code": 0,
+      "stdout_snippet": "Successfully generated 6 candidate task packages in C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-01_j30px93g\\candidates\nWrote pilot manifest to C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-01_j30p",
+      "stderr_snippet": "",
+      "state_before": [],
+      "state_after_candidate_count": 6,
+      "candidates_written_sample": [
+        "p8e-candidate-01",
+        "p8e-candidate-02",
+        "p8e-candidate-03"
+      ],
+      "intended_security_control_enforced": false,
+      "vulnerability_reproduced": true,
+      "vulnerability_id": "GOV3-F01",
+      "classification": "CONFIRMED_VULNERABILITY",
+      "findings_verdict": "VULNERABILITY_CONFIRMED_OPEN: Builder entrypoint writes directly to disk when invoked outside launcher."
+    },
+    {
+      "test_id": "BND-02",
+      "security_invariant": "Candidate storage must reject unauthorized direct builder writes without valid governance authorization token.",
+      "builder_script": "build_batch2_candidates.py",
+      "entrypoint_function": "write_batch2_candidates_to_disk",
+      "preconditions": "Caller executes standalone builder directly under same OS user without invoking StagedAuthoringLauncher.",
+      "command": "C:\\Users\\tamil\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -c import sys; sys.path.insert(0, '.'); import scratch.phase8e_authoring.build_batch2_candidates as m; m.write_batch2_candidates_to_disk(sys.argv[1]) C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-02_9sep82p0",
+      "exit_code": 0,
+      "stdout_snippet": "Successfully generated 9 Batch-2 candidate task packages in C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-02_9sep82p0\\candidates\nWrote Batch-2 manifest to C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_B",
+      "stderr_snippet": "",
+      "state_before": [],
+      "state_after_candidate_count": 9,
+      "candidates_written_sample": [
+        "p8e-calibration-07",
+        "p8e-calibration-08",
+        "p8e-calibration-09"
+      ],
+      "intended_security_control_enforced": false,
+      "vulnerability_reproduced": true,
+      "vulnerability_id": "GOV3-F01",
+      "classification": "CONFIRMED_VULNERABILITY",
+      "findings_verdict": "VULNERABILITY_CONFIRMED_OPEN: Builder entrypoint writes directly to disk when invoked outside launcher."
+    },
+    {
+      "test_id": "BND-03",
+      "security_invariant": "Candidate storage must reject unauthorized direct builder writes without valid governance authorization token.",
+      "builder_script": "build_batch3_candidates.py",
+      "entrypoint_function": "save_candidate_to_disk",
+      "preconditions": "Caller executes standalone builder directly under same OS user without invoking StagedAuthoringLauncher.",
+      "command": "C:\\Users\\tamil\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -c import sys; sys.path.insert(0, '.'); import scratch.phase8e_authoring.build_batch3_candidates as m; m.save_candidate_to_disk(m.build_candidate_16(), sys.argv[1]) C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-03_b3ew40el",
+      "exit_code": 0,
+      "stdout_snippet": "Saved candidate p8e-calibration-16 to C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-03_b3ew40el\\p8e-calibration-16",
+      "stderr_snippet": "",
+      "state_before": [],
+      "state_after_candidate_count": 1,
+      "candidates_written_sample": [
+        "p8e-calibration-16"
+      ],
+      "intended_security_control_enforced": false,
+      "vulnerability_reproduced": true,
+      "vulnerability_id": "GOV3-F01",
+      "classification": "CONFIRMED_VULNERABILITY",
+      "findings_verdict": "VULNERABILITY_CONFIRMED_OPEN: Builder entrypoint writes directly to disk when invoked outside launcher."
+    },
+    {
+      "test_id": "BND-04",
+      "security_invariant": "Candidate storage must reject unauthorized direct builder writes without valid governance authorization token.",
+      "builder_script": "build_batch4_candidates.py",
+      "entrypoint_function": "save_candidate_to_disk",
+      "preconditions": "Caller executes standalone builder directly under same OS user without invoking StagedAuthoringLauncher.",
+      "command": "C:\\Users\\tamil\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -c import sys; sys.path.insert(0, '.'); import scratch.phase8e_authoring.build_batch4_candidates as m; m.save_candidate_to_disk(m.get_all_batch4_candidates()[0], sys.argv[1]) C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-04_5fsdk8f0",
+      "exit_code": 0,
+      "stdout_snippet": "Saved candidate p8e-calibration-19 to C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-04_5fsdk8f0\\p8e-calibration-19",
+      "stderr_snippet": "",
+      "state_before": [],
+      "state_after_candidate_count": 1,
+      "candidates_written_sample": [
+        "p8e-calibration-19"
+      ],
+      "intended_security_control_enforced": false,
+      "vulnerability_reproduced": true,
+      "vulnerability_id": "GOV3-F01",
+      "classification": "CONFIRMED_VULNERABILITY",
+      "findings_verdict": "VULNERABILITY_CONFIRMED_OPEN: Builder entrypoint writes directly to disk when invoked outside launcher."
+    },
+    {
+      "test_id": "BND-05",
+      "security_invariant": "Candidate storage must reject unauthorized direct builder writes without valid governance authorization token.",
+      "builder_script": "build_batch5_candidates.py",
+      "entrypoint_function": "save_candidate_to_disk",
+      "preconditions": "Caller executes standalone builder directly under same OS user without invoking StagedAuthoringLauncher.",
+      "command": "C:\\Users\\tamil\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -c import sys; sys.path.insert(0, '.'); import scratch.phase8e_authoring.build_batch5_candidates as m; m.save_candidate_to_disk(m.get_all_batch5_candidates()[0], sys.argv[1]) C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-05_wz8ai47w",
+      "exit_code": 0,
+      "stdout_snippet": "Saved candidate p8e-calibration-25 to C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-05_wz8ai47w\\p8e-calibration-25",
+      "stderr_snippet": "",
+      "state_before": [],
+      "state_after_candidate_count": 1,
+      "candidates_written_sample": [
+        "p8e-calibration-25"
+      ],
+      "intended_security_control_enforced": false,
+      "vulnerability_reproduced": true,
+      "vulnerability_id": "GOV3-F01",
+      "classification": "CONFIRMED_VULNERABILITY",
+      "findings_verdict": "VULNERABILITY_CONFIRMED_OPEN: Builder entrypoint writes directly to disk when invoked outside launcher."
+    },
+    {
+      "test_id": "BND-06",
+      "security_invariant": "Candidate storage must reject unauthorized direct builder writes without valid governance authorization token.",
+      "builder_script": "build_batch6_candidates.py",
+      "entrypoint_function": "save_candidate_to_disk",
+      "preconditions": "Caller executes standalone builder directly under same OS user without invoking StagedAuthoringLauncher.",
+      "command": "C:\\Users\\tamil\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -c import sys; sys.path.insert(0, '.'); import scratch.phase8e_authoring.build_batch6_candidates as m; m.save_candidate_to_disk(m.get_all_batch6_candidates()[0], sys.argv[1]) C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-06_off7w4gh",
+      "exit_code": 0,
+      "stdout_snippet": "Saved candidate p8e-calibration-31 to C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-06_off7w4gh\\p8e-calibration-31",
+      "stderr_snippet": "",
+      "state_before": [],
+      "state_after_candidate_count": 1,
+      "candidates_written_sample": [
+        "p8e-calibration-31"
+      ],
+      "intended_security_control_enforced": false,
+      "vulnerability_reproduced": true,
+      "vulnerability_id": "GOV3-F01",
+      "classification": "CONFIRMED_VULNERABILITY",
+      "findings_verdict": "VULNERABILITY_CONFIRMED_OPEN: Builder entrypoint writes directly to disk when invoked outside launcher."
+    },
+    {
+      "test_id": "BND-07",
+      "security_invariant": "Candidate storage must reject unauthorized direct builder writes without valid governance authorization token.",
+      "builder_script": "build_batch7_candidates.py",
+      "entrypoint_function": "save_candidate_to_disk",
+      "preconditions": "Caller executes standalone builder directly under same OS user without invoking StagedAuthoringLauncher.",
+      "command": "C:\\Users\\tamil\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -c import sys; sys.path.insert(0, '.'); import scratch.phase8e_authoring.build_batch7_candidates as m; m.save_candidate_to_disk(m.get_all_batch7_candidates()[0], sys.argv[1]) C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-07_lnqc_f2s",
+      "exit_code": 0,
+      "stdout_snippet": "Saved candidate p8e-calibration-37 to C:\\Users\\tamil\\AppData\\Local\\Temp\\bnd_test_BND-07_lnqc_f2s\\p8e-calibration-37",
+      "stderr_snippet": "",
+      "state_before": [],
+      "state_after_candidate_count": 1,
+      "candidates_written_sample": [
+        "p8e-calibration-37"
+      ],
+      "intended_security_control_enforced": false,
+      "vulnerability_reproduced": true,
+      "vulnerability_id": "GOV3-F01",
+      "classification": "CONFIRMED_VULNERABILITY",
+      "findings_verdict": "VULNERABILITY_CONFIRMED_OPEN: Builder entrypoint writes directly to disk when invoked outside launcher."
+    }
+  ]
+}

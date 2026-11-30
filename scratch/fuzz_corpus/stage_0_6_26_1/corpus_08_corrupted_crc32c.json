@@ -1,0 +1,6 @@
+{
+  "class": "08_corrupted_crc32c",
+  "seed": 20260626,
+  "status": "SAFE_REJECTION_VERIFIED",
+  "iterations_passed": 150
+}

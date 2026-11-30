@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-candidate-03",
+  "tier": "Tier 2",
+  "domain_family": "Distributed Transactions",
+  "affected_files_count": 4,
+  "relevant_modules_count": 4,
+  "dependency_graph_characteristics": "Coordinator executes multi-step DAG with journal tracking and inventory resource allocation",
+  "cross_boundary_contracts": "SagaStep execute/compensate contracts, SagaJournal log records, InventoryService reservation tokens",
+  "state_concurrency_requirements": "Transaction compensation rollback, journal status transitions, and idempotent compensation",
+  "expected_reasoning_horizon": "Coordinating forward step execution with reverse topological compensation order and state cleanup",
+  "expected_non_local_failure_modes": "Forward compensation execution order triggers dependency violations; journal state leaks uncommitted records",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure in coordinator, leading to an edit that fails journal audit invariants",
+  "why_not_merely_more_tokens": "Involves multi-step state machine rollback and compensation semantics across 4 interacting components"
+}

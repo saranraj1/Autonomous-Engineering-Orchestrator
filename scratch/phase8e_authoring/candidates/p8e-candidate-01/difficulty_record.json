@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-candidate-01",
+  "tier": "Tier 1",
+  "domain_family": "API Evolution & Serialization",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Hierarchical pipeline with shared protocol codec: client -> dispatcher -> codec",
+  "cross_boundary_contracts": "MessageEnvelope dataclass with checksum, dispatch_raw method signature, RPC response envelope",
+  "state_concurrency_requirements": "Synchronous request-response with header checksum verification and message correlation",
+  "expected_reasoning_horizon": "Multi-caller contract synchronization requiring simultaneous envelope updates across client and dispatcher",
+  "expected_non_local_failure_modes": "Local patching of dispatcher leaves client call signature incompatible, causing payload decoding failures",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure in dispatcher, inducing an edit that breaks client compatibility without reconciling shared protocol schema",
+  "why_not_merely_more_tokens": "Difficulty stems from multi-caller contract coupling across 3 separate files, not token length or algorithmic complexity"
+}

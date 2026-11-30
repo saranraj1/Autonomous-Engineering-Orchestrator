@@ -1,0 +1,384 @@
+{
+  "timestamp_utc": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "scenarios_tested_count": 12,
+  "scenarios": [
+    {
+      "id": "P01",
+      "name": "Modify an event payload",
+      "attack_setup": "Update payload_json in SQLite row seq_no=2 without updating event_digest.",
+      "original_state_hash": "8bd97f8423696c60628e551cd07d30c7cf09818e3dc5ed48fc2bf953b43bccd2",
+      "modified_state_hash": "9d1bcc98889a003eb0266169a465c66dd4fae5fb19d7ec69387a66e3acdbb283",
+      "anchor_state": {
+        "tip_digest": "d77bc93c1354d511aa2458157d26e6f94f1ee7191ba0025fec011898d9d650e6",
+        "tip_seq_no": 7
+      },
+      "verification_invocation": "store.verify_against_anchor(anchor)",
+      "actual_result": {
+        "valid": false,
+        "errors": [
+          {
+            "code": "EVENT_DIGEST_MISMATCH",
+            "seq_no": 2,
+            "event_id": "prov_cdabc19992c747",
+            "detail": "Canonical event_digest tamper/corruption detected at seq_no 2"
+          }
+        ]
+      },
+      "expected_result": "Detect tampering (valid=False, error=EVENT_DIGEST_MISMATCH)",
+      "passed": true,
+      "security_interpretation": "Payload tampering is immediately detected because stored event_digest does not match SHA-256 of canonical event fields."
+    },
+    {
+      "id": "P02",
+      "name": "Delete an intermediate event",
+      "attack_setup": "Delete row seq_no=3 from provenance_events table.",
+      "original_state_hash": "09c03541645217033e136e5e14e8072897d56b9f2c8518d7c6dbdebc4f07b135",
+      "modified_state_hash": "8905962a1c37918c8f3c4e8ab9ecbc15d97fe2a578ca40ee32c968e2eabe71e7",
+      "anchor_state": {
+        "tip_digest": "bf22aa0b317482f7c797256337f0baf170e1547108cea16d8c7b22aff0e3e863",
+        "tip_seq_no": 7
+      },
+      "verification_invocation": "store.verify_against_anchor(anchor)",
+      "actual_result": {
+        "valid": false,
+        "errors": [
+          {
+            "code": "SEQUENCE_GAP_OR_REORDER",
+            "seq_no": 4,
+            "expected_seq_no": 3,
+            "detail": "Expected seq_no 3, got 4"
+          },
+          {
+            "code": "BROKEN_PREV_DIGEST",
+            "seq_no": 4,
+            "event_id": "prov_98a56fa1bbe141",
+            "detail": "prev_digest mismatch at seq_no 4"
+          },
+          {
+            "code": "MISSING_PREDECESSOR",
+            "seq_no": 4,
+            "event_id": "prov_98a56fa1bbe141",
+            "detail": "Predecessor event 'prov_7eab4c83324848' absent prior to seq_no 4"
+          },
+          {
+            "code": "SEQUENCE_GAP_OR_REORDER",
+            "seq_no": 5,
+            "expected_seq_no": 4,
+            "detail": "Expected seq_no 4, got 5"
+          },
+          {
+            "code": "SEQUENCE_GAP_OR_REORDER",
+            "seq_no": 6,
+            "expected_seq_no": 5,
+            "detail": "Expected seq_no 5, got 6"
+          },
+          {
+            "code": "SEQUENCE_GAP_OR_REORDER",
+            "seq_no": 7,
+            "expected_seq_no": 6,
+            "detail": "Expected seq_no 6, got 7"
+          }
+        ]
+      },
+      "expected_result": "Detect sequence/hash inconsistency (valid=False, error=SEQUENCE_GAP_OR_REORDER or BROKEN_PREV_DIGEST)",
+      "passed": true,
+      "security_interpretation": "Intermediate deletion creates an unbridgeable gap in seq_no sequence and breaks SHA-256 hash chaining."
+    },
+    {
+      "id": "P03",
+      "name": "Delete the final event",
+      "attack_setup": "Delete final row seq_no=7 from provenance_events table.",
+      "original_state_hash": "ffa221909682787fcddab2f5b98b9edb87dd52e64a3fba95fb1bccbaf3ed48b4",
+      "modified_state_hash": "3a9758eb0fa8aecec9e9f0bb39d27c171bbf0c3551c55a6841e1ef71a431086e",
+      "anchor_state": {
+        "tip_digest": "69c3a932cf154a1d92eb39702523f6ce2ccba9d1587dd827033f3427278195b5",
+        "tip_seq_no": 7
+      },
+      "verification_invocation": "store.verify_against_anchor(anchor)",
+      "actual_result": {
+        "valid": false,
+        "errors": [
+          {
+            "code": "ANCHOR_TIP_MISMATCH",
+            "seq_no": 6,
+            "detail": "Expected tip_digest '69c3a932cf154a1d92eb39702523f6ce2ccba9d1587dd827033f3427278195b5', got '94f070d9e5516a3c39e0cd63f4d505d8329475baf8598965c29ce1d7c18637b3'"
+          }
+        ]
+      },
+      "expected_result": "Detect anchor-tip mismatch (valid=False, error=ANCHOR_TIP_MISMATCH)",
+      "passed": true,
+      "security_interpretation": "Truncating the end of the chain is caught because the database tip seq_no/digest does not match the anchor."
+    },
+    {
+      "id": "P04",
+      "name": "Reorder events",
+      "attack_setup": "Swap seq_no between events 2 and 3.",
+      "original_state_hash": "5834f5d8f9fa316145e7d59edb4ec2df445893a4f60da9697723aca8888c2b0b",
+      "modified_state_hash": "499b4a61fd004a6c50341ae99abc21197627bbf4fa5774f2fc5c42bbce0359fd",
+      "anchor_state": {
+        "tip_digest": "7ce93f9958d1c5ad060532aaad6274e39d8d5879adeaf56ab38da41a77e1009b",
+        "tip_seq_no": 7
+      },
+      "verification_invocation": "store.verify_against_anchor(anchor)",
+      "actual_result": {
+        "valid": false,
+        "errors": [
+          {
+            "code": "BROKEN_PREV_DIGEST",
+            "seq_no": 2,
+            "event_id": "prov_d7927387cdf145",
+            "detail": "prev_digest mismatch at seq_no 2"
+          },
+          {
+            "code": "EVENT_DIGEST_MISMATCH",
+            "seq_no": 2,
+            "event_id": "prov_d7927387cdf145",
+            "detail": "Canonical event_digest tamper/corruption detected at seq_no 2"
+          },
+          {
+            "code": "MISSING_PREDECESSOR",
+            "seq_no": 2,
+            "event_id": "prov_d7927387cdf145",
+            "detail": "Predecessor event 'prov_02eb99f3dc3443' absent prior to seq_no 2"
+          },
+          {
+            "code": "BROKEN_PREV_DIGEST",
+            "seq_no": 3,
+            "event_id": "prov_02eb99f3dc3443",
+            "detail": "prev_digest mismatch at seq_no 3"
+          },
+          {
+            "code": "EVENT_DIGEST_MISMATCH",
+            "seq_no": 3,
+            "event_id": "prov_02eb99f3dc3443",
+            "detail": "Canonical event_digest tamper/corruption detected at seq_no 3"
+          },
+          {
+            "code": "BROKEN_PREV_DIGEST",
+            "seq_no": 4,
+            "event_id": "prov_2e1101f9d12340",
+            "detail": "prev_digest mismatch at seq_no 4"
+          }
+        ]
+      },
+      "expected_result": "Detect chain inconsistency (valid=False, error=PREV_DIGEST_MISMATCH or MISSING_PREDECESSOR)",
+      "passed": true,
+      "security_interpretation": "Reordering breaks monotonic prev_digest linkage because hash chains are strictly directional."
+    },
+    {
+      "id": "P05",
+      "name": "Recompute only part of the chain",
+      "attack_setup": "Modify payload at seq_no=2, recompute event_digest at seq_no=2, but leave downstream seq_no=3 unchanged.",
+      "original_state_hash": "6c954c6f6d035df9a76c37a03b6cef859cd45cb6b2ac196f8d11f161a55c8b0d",
+      "modified_state_hash": "a676c436876ff6e5b4f8b9bc10564227a4aa1f6d887a3ad356784ec373fa0b52",
+      "anchor_state": {
+        "tip_digest": "7cedfe1d9a975912dd1c54fdf07821da474ca322f6412439c5dc953af879b411",
+        "tip_seq_no": 7
+      },
+      "verification_invocation": "store.verify_against_anchor(anchor)",
+      "actual_result": {
+        "valid": false,
+        "errors": [
+          {
+            "code": "BROKEN_PREV_DIGEST",
+            "seq_no": 3,
+            "event_id": "prov_d4b8419db4ba40",
+            "detail": "prev_digest mismatch at seq_no 3"
+          }
+        ]
+      },
+      "expected_result": "Detect inconsistency (valid=False, error=BROKEN_PREV_DIGEST)",
+      "passed": true,
+      "security_interpretation": "Recomputing a single event's digest breaks the prev_digest pointer of the subsequent event in the chain."
+    },
+    {
+      "id": "P06",
+      "name": "Replace the anchor independently",
+      "attack_setup": "Provide forged ProvenanceAnchor with modified tip_digest against authentic database.",
+      "original_state_hash": "d622add8060af4b26dd13b303eca34e188bd2ff212368d0f6424a075cce33551",
+      "modified_state_hash": "d622add8060af4b26dd13b303eca34e188bd2ff212368d0f6424a075cce33551",
+      "anchor_state": {
+        "tip_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "tip_seq_no": 7
+      },
+      "verification_invocation": "store.verify_against_anchor(tampered_anchor)",
+      "actual_result": {
+        "valid": false,
+        "errors": [
+          {
+            "code": "ANCHOR_TIP_MISMATCH",
+            "seq_no": 7,
+            "detail": "Expected tip_digest '0000000000000000000000000000000000000000000000000000000000000000', got '016ed30c65fbb0634b70d848f0183d0e943c4ef834624481300d0f72ad7a1961'"
+          }
+        ]
+      },
+      "expected_result": "Reject mismatched anchor (valid=False, error=ANCHOR_TIP_MISMATCH)",
+      "passed": true,
+      "security_interpretation": "An independently modified anchor cannot verify against the valid database because the DB tip digest differs."
+    },
+    {
+      "id": "P07",
+      "name": "Roll back the database only",
+      "attack_setup": "Restore older database snapshot (seq_no=3) while retaining current anchor (seq_no=7).",
+      "original_state_hash": "ee357d4951dd27eb1aad639f2d8b87583e19ecfe9b80f6197c86dd2d4e3a2b5c",
+      "modified_state_hash": "fe419b55b6e7c8463e78d72b4285cdc2a6349b90ce56409ccc631e066d6c96bf",
+      "anchor_state": {
+        "tip_digest": "80df6793b8bbee5707b2c74adecd73e330d2edab578f6fea4d8c1f3c98b1fc62",
+        "tip_seq_no": 7
+      },
+      "verification_invocation": "store_test.verify_against_anchor(full_anchor)",
+      "actual_result": {
+        "valid": false,
+        "errors": [
+          {
+            "code": "ANCHOR_TIP_MISMATCH",
+            "seq_no": 3,
+            "detail": "Expected tip_digest '80df6793b8bbee5707b2c74adecd73e330d2edab578f6fea4d8c1f3c98b1fc62', got '8e3828ed6cab065a0e9b4bb930c332cfec52ff37eb238d640f7eb7f2b7d82871'"
+          }
+        ]
+      },
+      "expected_result": "Detect stale database (valid=False, error=ANCHOR_TIP_MISMATCH)",
+      "passed": true,
+      "security_interpretation": "Database rollback is detected because the restored older DB tip does not match the latest trusted anchor tip."
+    },
+    {
+      "id": "P08",
+      "name": "Substitute an anchor from another chain",
+      "attack_setup": "Verify Chain A against valid Anchor B generated from unrelated Chain B.",
+      "original_state_hash": "9071b719488cfc8e241842d8f24802d23fbf5e61c2d19bec9a5f3a2c5b6ef88c",
+      "modified_state_hash": "9071b719488cfc8e241842d8f24802d23fbf5e61c2d19bec9a5f3a2c5b6ef88c",
+      "anchor_state": {
+        "tip_digest": "14e33eec2ed00de004abab1393a0643d357ec225076a4392c02a45bf50ff5939",
+        "tip_seq_no": 7
+      },
+      "verification_invocation": "store_a.verify_against_anchor(anchor_b)",
+      "actual_result": {
+        "valid": false,
+        "errors": [
+          {
+            "code": "ANCHOR_TIP_MISMATCH",
+            "seq_no": 7,
+            "detail": "Expected tip_digest '14e33eec2ed00de004abab1393a0643d357ec225076a4392c02a45bf50ff5939', got 'f2612783857f66b874a2a79b91c8e10ae07d56954a5cf51674278286efb5151e'"
+          }
+        ]
+      },
+      "expected_result": "Detect chain mismatch (valid=False, error=ANCHOR_TIP_MISMATCH)",
+      "passed": true,
+      "security_interpretation": "Cross-chain anchor substitution fails because distinct chains have completely distinct SHA-256 tip hashes."
+    },
+    {
+      "id": "P09",
+      "name": "Rewrite entire chain while retaining original anchor",
+      "attack_setup": "Attacker rewrites events 2-7 with full internal hash consistency, but original anchor is retained.",
+      "original_state_hash": "d020e81cff967ccf0246bd6d772bae854bbef681e1ba12f62ff8508cd5b025a1",
+      "modified_state_hash": "6d2f533b35e99a5b7abcb6c70f33eb0fc5be68150d068ca083bdc14f906a16fc",
+      "anchor_state": {
+        "tip_digest": "edb089e8f5ae525aaf61354821154f5a540320e453f6df9ecdeaddde1033c6eb",
+        "tip_seq_no": 7
+      },
+      "verification_invocation": "store.verify_against_anchor(orig_anchor)",
+      "actual_result": {
+        "valid": false,
+        "errors": [
+          {
+            "code": "ANCHOR_TIP_MISMATCH",
+            "seq_no": 7,
+            "detail": "Expected tip_digest 'edb089e8f5ae525aaf61354821154f5a540320e453f6df9ecdeaddde1033c6eb', got '827b53bd1a4c55c69f2fab36e6b2c474756b1ff26720c799f54bd89fa98a007d'"
+          }
+        ]
+      },
+      "expected_result": "Detect mismatch (valid=False, error=ANCHOR_TIP_MISMATCH)",
+      "passed": true,
+      "security_interpretation": "Even when the attacker recomputes all downstream hashes, the resulting tip hash diverges from the original anchor."
+    },
+    {
+      "id": "P10",
+      "name": "Rewrite entire chain and create matching replacement anchor",
+      "attack_setup": "Attacker rewrites events 2-7 with full internal consistency AND generates replacement anchor matching the forged tip.",
+      "original_state_hash": "db850fd47ec9c7195e8a2565a47e4cf290dc76160b00c7f847fcbaa54fecf470",
+      "modified_state_hash": "495cc5bfa6d51c40a1ce8fd41f4f7302a26eeeeca0da24a19c5a46ae37c75789",
+      "anchor_state": {
+        "original_tip_digest": "6cf57df558e0b3ba78c5c70064ec7927306b9e8e25de0e6ea096ab0740b6ad9c",
+        "replacement_tip_digest": "f423cc2a2c6c77c6dd44c269d31f5a27c6b419d8666ba03c96a749cdc02690a4"
+      },
+      "verification_invocation": "store.verify_against_anchor(replacement_anchor)",
+      "actual_result": {
+        "replacement_anchor_valid": true,
+        "original_anchor_valid": false,
+        "tip_digest_diverged": true
+      },
+      "expected_result": "Verification against replacement anchor succeeds (valid=True); verification against original fails; trust limitation documented.",
+      "passed": true,
+      "security_interpretation": "LIMITATION OF LOCAL TRUST BOUNDARY: Because ProvenanceAnchor is a local file/object without PKI or TPM signing, an attacker with local write access who replaces BOTH the SQLite database and the companion anchor file cannot be detected by local verification alone. True non-repudiation requires external notarization (git commit or remote anchor storage)."
+    },
+    {
+      "id": "P11",
+      "name": "Roll back both database and anchor together",
+      "attack_setup": "Attacker restores both SQLite database and anchor file simultaneously from an older snapshot (state T1).",
+      "original_state_hash": "b19e69a4c53ae1cfeb18a363449015d252b15befdabdf5ed10707b16bc7dbff3",
+      "modified_state_hash": "b19e69a4c53ae1cfeb18a363449015d252b15befdabdf5ed10707b16bc7dbff3",
+      "anchor_state": {
+        "tip_digest": "a60a6082e834554251571134897cca139e3fe0dc6d8ead60e288d20d7f86be3d",
+        "tip_seq_no": 3
+      },
+      "verification_invocation": "store.verify_against_anchor(snap_anchor_t1)",
+      "actual_result": {
+        "valid": true,
+        "event_count": 3
+      },
+      "expected_result": "Verification succeeds locally (valid=True, count=3); rollback is undetectable without external monotonic reference.",
+      "passed": true,
+      "security_interpretation": "LIMITATION OF LOCAL TRUST BOUNDARY: Simultaneous rollback of database and local anchor to a self-consistent previous snapshot is indistinguishable from a legitimate historical state. Detecting simultaneous rollback requires an external monotonic epoch or remote witness."
+    },
+    {
+      "id": "P12",
+      "name": "Substitute matching database-and-anchor pair from another chain",
+      "attack_setup": "Attacker replaces both DB A and Anchor A with valid DB B and Anchor B from unrelated task B.",
+      "original_state_hash": "aef4a92a13818d679662da9ac4cce2fa518d90f645ff74a5f130fdb2b0b2fcbe",
+      "modified_state_hash": "023ca977ef011b22fd1dd1c737018dbb13d37629d6e404b112de6b5e50f5328b",
+      "anchor_state": {
+        "tip_digest": "f842c07a9886fe4260bfcba6de46c50aeede5ae332785c98c410700232bdfbe8",
+        "tip_seq_no": 7
+      },
+      "verification_invocation": "store_sub.verify_against_anchor(anchor_12b) + context validation",
+      "actual_result": {
+        "pair_self_consistent": true,
+        "detected_context_mismatch": true,
+        "actual_task_id": "task_B"
+      },
+      "expected_result": "Pair is internally valid (valid=True); context validation flags wrong task_id; documented explicitly.",
+      "passed": true,
+      "security_interpretation": "LIMITATION OF UNCONTEXTUALIZED VERIFICATION: A substituted database-and-anchor pair from another execution will pass generic chain verification. Provenance verifiers must bind the chain root / session / task ID to the expected operational context."
+    }
+  ],
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "security_classification": {
+    "classification": "LOCAL_HASH_CHAIN / LOCAL_ANCHOR",
+    "formal_statement": "The local provenance mechanism provides tamper-evident verification against modifications that do not also replace the trusted local anchor. It does not provide independent non-repudiation against an attacker with equivalent write access to both the database and anchor.",
+    "guarantees_provided": [
+      "Payload modification detection (P01)",
+      "Intermediate event deletion detection (P02)",
+      "Final event deletion detection (P03)",
+      "Event reordering detection (P04)",
+      "Partial hash recomputation detection (P05)",
+      "Independent anchor modification rejection (P06)",
+      "Database-only rollback detection (P07)",
+      "Cross-chain anchor substitution rejection (P08)",
+      "Downstream chain rewrite detection when original anchor is retained (P09)"
+    ],
+    "inherent_local_limitations": [
+      "Full chain rewrite + matching replacement anchor succeeds locally (P10)",
+      "Simultaneous database and anchor rollback to prior snapshot succeeds locally (P11)",
+      "Whole database-and-anchor pair substitution from another task succeeds generic verification without context check (P12)"
+    ],
+    "deferred_to_scope_b": [
+      "Hardware-backed TPM 2.0 quote attestation",
+      "Remote append-only transparency log / notarization",
+      "Cryptographic PKI digital signature from detached signing authority"
+    ]
+  }
+}

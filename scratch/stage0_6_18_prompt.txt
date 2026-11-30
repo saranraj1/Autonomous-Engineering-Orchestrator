@@ -1,0 +1,911 @@
+<USER_REQUEST>
+/gstack # AEO Stage 0.6.18 — Disposable VM Execution Harness: Feasibility, Threat Model & Technical Specification
+
+**Project:** Autonomous Engineering Orchestrator (AEO)  
+**Stage:** 0.6.18  
+**Priority:** P0 — Execution Trust Boundary  
+**Mode:** Read-only host feasibility assessment, architecture design, disposable experiments and technical specification  
+**Target Architecture:** Option C — Disposable VM Execution Harness  
+**Preferred Candidate:** QEMU + WHPX + immutable base image + task-specific QCOW2 overlay  
+**Operating Posture:** Option A Active; Option B Unprovisioned  
+**Production Status:** NO-GO for unattended untrusted execution  
+**Implementation Authorization:** NOT GRANTED
+
+---
+
+# 1. Mission
+
+Design the architecture for a disposable VM execution harness that allows AEO to execute untrusted engineering workloads inside isolated virtual machines without exposing the host orchestrator, credentials, canonical repositories or unrelated user files.
+
+The architecture must support the existing AEO vision:
+
+1. Receive an engineering objective.
+2. Plan dependency-aware tasks.
+3. Allocate an isolated execution environment.
+4. Execute tasks autonomously.
+5. Run tests and bounded repair loops.
+6. Collect execution evidence.
+7. Recover safely from failures.
+8. Validate task outputs independently.
+9. Integrate approved changes into canonical Git repositories.
+10. Produce a truthful completion report.
+
+**Core principle:**
+
+`UNTRUSTED GUEST EXECUTION + NARROW HOST CAPABILITIES + INDEPENDENT HOST VALIDATION`
+
+The VM must be treated as an untrusted execution environment. The host orchestrator and broker remain part of the trusted computing base.
+
+This stage must establish whether the architecture is feasible, what its trust boundaries are, and what must be implemented before production deployment.
+
+Do not implement the production harness in this stage.
+
+---
+
+# 2. Mandatory safety invariants
+
+These requirements are non-negotiable.
+
+## 2.1 Prohibited operations
+
+- No administrator elevation.
+- No worker account creation or deletion.
+- No worker provisioning.
+- No production ACL modifications.
+- No production registry modifications.
+- No Windows service configuration changes.
+- No credential or DPAPI modifications.
+- No production QEMU installation.
+- No production VM creation or deployment.
+- No modification of the active Option A configuration.
+- No changes to canonical repository security settings.
+- No unattended execution of untrusted workloads.
+- No unrestricted host-guest shared folders.
+- No direct guest access to orchestrator credentials.
+- No direct guest access to canonical Git metadata.
+- No automatic merge or canonical integration.
+- No use of `CodexSandboxOffline` or `CodexSandboxOnline`.
+
+Do not interpret this prompt as authorization to install virtualization software, enable Windows features, change BIOS settings, create accounts or modify system configuration.
+
+## 2.2 Permitted operations
+
+- Read-only host capability inspection.
+- Read-only source code inspection.
+- Read-only Windows configuration inspection.
+- Architecture research and compatibility assessment.
+- Disposable fixture experiments.
+- Synthetic VM configuration generation for documentation.
+- QCOW2 behavior experiments only if a suitable existing tool is already available and the experiment does not modify production state.
+- Broker protocol design.
+- Threat modeling.
+- Performance and resource estimation.
+- Test specifications and implementation plans.
+- Documentation and architecture decision records.
+
+## 2.3 Existing operational state
+
+Preserve these invariants:
+
+- Option A remains active.
+- Option B remains unprovisioned.
+- No `aeo-worker*` account creation.
+- No elevation.
+- `seclogon` remains unchanged.
+- Canonical repositories remain unchanged.
+- No production VM or guest is deployed.
+
+If any invariant cannot be verified, report it as unverified. Do not attempt risky remediation.
+
+---
+
+# 3. Establish the Stage 0.6.17 baseline
+
+Read all Stage 0.6.17 reports and the actual source code.
+
+Required reports:
+
+- `aeo_stage_0_6_17_baseline_reconciliation_20261110.md`
+- `aeo_stage_0_6_17_profile_reset_investigation_20261110.md`
+- `aeo_stage_0_6_17_identity_replacement_investigation_20261110.md`
+- `aeo_stage_0_6_17_disposable_os_investigation_20261110.md`
+- `aeo_stage_0_6_17_persistence_threat_matrix_20261110.md`
+- `aeo_stage_0_6_17_architecture_comparison_20261110.md`
+- `aeo_stage_0_6_17_qualification_decision_20261110.md`
+
+Required source inspection:
+
+- `tests/test_stage0_6_17_worker_state_reset_investigation.py`
+- `src/runtime/worker_launcher.py`
+- Existing process lifecycle and Job Object implementation.
+- Existing workspace isolation and Git quarantine implementation.
+- Existing credential and DPAPI handling.
+- Existing task journal and recovery implementation.
+- Existing orchestration and dispatch paths.
+
+If any required artifact is missing, identify it. Do not fabricate its contents or substitute an assumed implementation.
+
+## 3.1 Correct Stage 0.6.17 overclaims
+
+The following corrections are mandatory:
+
+**A. QCOW2 reset guarantees**
+
+Never claim that discarding an overlay reverses every side effect.
+
+A more accurate claim is:
+
+"Discarding a task-specific disposable virtual disk overlay restores the guest disk to its immutable backing image, subject to persistent devices, host integration channels, external side effects, shared resources and virtualization implementation risks."
+
+**B. WHPX**
+
+WHPX is a Windows hypervisor acceleration interface, not a complete sandbox or security architecture.
+
+The actual architecture must include QEMU process isolation, guest configuration, host interface restrictions, image integrity and output validation.
+
+**C. Cross-SID isolation**
+
+Stage 0.6.17 reported zero actual Windows identity-boundary tests and zero production-path Option B integration tests. Do not claim actual cross-SID isolation was proven.
+
+**D. Historical test results**
+
+The reported cumulative 199 passed, zero failed, zero warnings is a test-run result, not proof of 199 security properties.
+
+Preserve the six evidence tiers and distinguish simulations from actual host experiments.
+
+**E. Host audit**
+
+The previous final host safety check exited with code 1. Recover its exact output if available. Re-run only permitted read-only checks. Do not report the host audit as successful unless every required check is independently supported.
+
+**F. Host version discrepancy**
+
+Previous reports record Windows build 26100.1882, while Stage 0.6.17 records build 26200. Establish the current value through read-only inspection and retain historical values without silently rewriting previous reports.
+
+---
+
+# 4. Workstream A — Host feasibility and virtualization capability
+
+Determine whether the current Windows 11 Home host can realistically support the proposed architecture.
+
+Inspect without changing system configuration:
+
+- Windows edition and build.
+- CPU model and virtualization extensions.
+- Virtualization availability to Windows.
+- Windows Hypervisor Platform feature state.
+- Hypervisor launch state.
+- Existing WSL2 configuration.
+- Existing Docker installation and daemon state.
+- Available physical RAM.
+- Available virtual memory.
+- CPU core and thread count.
+- Available disk space.
+- Filesystem type.
+- Existing QEMU installation, if any.
+- Existing virtualization software and potential conflicts.
+
+Investigate QEMU + WHPX compatibility with the host.
+
+Verify actual availability rather than assuming Windows 11 Home supports every required configuration.
+
+Evaluate:
+
+1. QEMU installation and maintenance requirements.
+2. WHPX availability and acceleration.
+3. Guest OS choices.
+4. Virtual CPU configuration.
+5. Memory allocation.
+6. Virtual disk performance.
+7. Snapshot and overlay behavior.
+8. VM startup and shutdown costs.
+9. Concurrent VM feasibility.
+10. Compatibility with Python, Git, Node.js, Rust and common build tools.
+
+Compare QEMU-WHPX with relevant alternatives:
+
+- Hyper-V-based approaches, where edition and host capability permit.
+- Windows Sandbox, where available.
+- WSL2.
+- Docker/containers.
+- Other viable local VM technologies.
+
+Do not assume WSL2 or Docker provides the same security boundary as a disposable VM.
+
+Deliver a capability matrix with these states:
+
+- Confirmed on host.
+- Available but not enabled.
+- Requires administrator authorization.
+- Theoretically supported but not verified.
+- Unsupported or unavailable.
+
+No enabling or installing features is permitted.
+
+---
+
+# 5. Workstream B — Disposable VM lifecycle architecture
+
+Design the full lifecycle.
+
+Proposed conceptual lifecycle:
+
+`TASK_RECEIVED`
+→ `TASK_VALIDATED`
+→ `BASE_IMAGE_VERIFIED`
+→ `OVERLAY_CREATED`
+→ `VM_CONFIGURED`
+→ `VM_STARTED`
+→ `TASK_TRANSFERRED`
+→ `TASK_EXECUTING`
+→ `RESULTS_COLLECTED`
+→ `VM_TERMINATED`
+→ `OVERLAY_DISCARDED`
+→ `HOST_OUTPUT_VALIDATED`
+→ `TASK_COMPLETED`
+
+Include failure states:
+
+- `BASE_IMAGE_INVALID`
+- `OVERLAY_CREATION_FAILED`
+- `VM_START_FAILED`
+- `GUEST_UNRESPONSIVE`
+- `BROKER_FAILURE`
+- `TASK_TIMEOUT`
+- `RESOURCE_LIMIT_EXCEEDED`
+- `VM_CRASHED`
+- `FORCED_TERMINATION`
+- `RESULT_VALIDATION_FAILED`
+- `CLEANUP_FAILED`
+- `QUARANTINED`
+
+For every state define:
+
+- Entry conditions.
+- Required authorization.
+- Allowed actions.
+- Timeouts.
+- Resource limits.
+- Exit conditions.
+- Failure transitions.
+- Durable journal events.
+- Recovery behavior.
+
+## 5.1 Base image
+
+Design an immutable guest base image.
+
+Evaluate:
+
+- Windows guest versus Linux guest.
+- Minimum required packages.
+- Python and Git availability.
+- Node.js, Rust and compiler toolchains.
+- Guest updates and patching.
+- Image signing or cryptographic integrity.
+- Reproducible image construction.
+- Image versioning.
+- Vulnerability management.
+- Trusted image rollback.
+
+Do not assume a Windows guest is automatically preferable.
+
+Compare Windows and Linux guest environments for the target engineering workloads and host compatibility.
+
+## 5.2 QCOW2 overlays
+
+Specify:
+
+- Immutable backing image.
+- Task-specific overlay.
+- Overlay naming and identity.
+- Parent-image hash verification.
+- Overlay creation and disposal.
+- Interrupted overlay creation.
+- VM crash behavior.
+- Disk quota enforcement.
+- Sparse file behavior.
+- Snapshot consistency.
+- Prevention of accidental writes to the backing image.
+- Cleanup and recovery.
+
+Explain the distinction between:
+
+- Guest virtual disk state.
+- Persistent virtual devices.
+- VM memory state.
+- Host-side broker state.
+- External side effects.
+
+Do not call overlay disposal a complete rollback of all execution effects.
+
+## 5.3 VM process lifecycle
+
+Design:
+
+- QEMU process creation.
+- Host process containment.
+- Process handle ownership.
+- Job Object assignment timing.
+- VM timeout.
+- Guest shutdown.
+- Forced termination.
+- Orphan detection.
+- Crash recovery.
+- Resource accounting.
+- Cleanup verification.
+
+Inspect whether the existing AEO Job Object implementation can be reused.
+
+Do not assume the existing process-containment qualification automatically extends to QEMU.
+
+---
+
+# 6. Workstream C — Host-guest communication broker
+
+This is one of the most important workstreams.
+
+The broker is part of AEO's trusted computing base.
+
+Do not design it as an unrestricted remote shell.
+
+## 6.1 Broker responsibilities
+
+The host-side broker may:
+
+- Create an authorized task environment.
+- Transfer approved task input.
+- Receive bounded execution output.
+- Stream structured logs.
+- Receive test results and artifacts.
+- Enforce task-specific resource and time limits.
+- Shut down or terminate the guest.
+- Return evidence to the orchestrator.
+
+The broker must not provide arbitrary host command execution.
+
+## 6.2 Threat model
+
+Consider:
+
+- Malicious guest sending malformed messages.
+- Oversized payloads.
+- Path traversal.
+- Symlink and reparse-point attacks.
+- Replay attacks.
+- Task-ID spoofing.
+- Forged completion messages.
+- Forged test results.
+- Unauthorized artifact paths.
+- Broker crashes.
+- Guest disconnects.
+- Partial transfers.
+- Denial-of-service attempts.
+- Concurrent task confusion.
+- Unauthorized host filesystem access.
+
+## 6.3 Authentication and authorization
+
+Specify a protocol that binds every request to:
+
+- Task ID.
+- VM instance ID.
+- Expected base image hash.
+- Task authorization.
+- Session nonce.
+- Expiry.
+- Allowed operation.
+- Resource limits.
+- Artifact quotas.
+
+Do not expose orchestrator credentials to the guest.
+
+Do not reuse Git integration authorization inside the guest.
+
+Do not accept a guest's claim that a task succeeded as proof that the task succeeded.
+
+## 6.4 Communication alternatives
+
+Compare:
+
+- Virtio-serial.
+- QEMU guest agent.
+- Restricted network protocol.
+- Controlled file transfer.
+- Read-only input image plus output artifact channel.
+- Other practical mechanisms.
+
+For each, evaluate:
+
+- Security.
+- Host compatibility.
+- Complexity.
+- Performance.
+- Authentication.
+- Attack surface.
+- Operational reliability.
+
+Recommend the smallest practical communication surface.
+
+---
+
+# 7. Workstream D — Workspace transfer and Git integration
+
+The guest must not have unrestricted access to the host repository.
+
+Design the safest practical workspace transfer architecture.
+
+Compare:
+
+### Option 1 — Shared folder
+
+Evaluate the security consequences of exposing a host folder to the guest.
+
+Investigate path traversal, symlinks, hard links, reparse points, concurrent modifications and host filesystem exposure.
+
+Do not recommend unrestricted sharing.
+
+### Option 2 — Input archive and output archive
+
+Host prepares a bounded task input archive.
+
+Guest receives the archive and executes against its private guest workspace.
+
+Guest returns a bounded output archive.
+
+Host validates the returned artifacts independently.
+
+### Option 3 — Dedicated transfer broker
+
+A narrow broker mediates approved file operations and transfers.
+
+Compare its attack surface with archive transfer.
+
+## 7.1 Mandatory Git architecture
+
+Preserve this principle:
+
+**The guest executes engineering tasks. The host controls repository integrity.**
+
+The guest must not directly modify:
+
+- Canonical `.git` metadata.
+- Canonical branches or refs.
+- Host Git credentials.
+- Host Git configuration.
+- Existing trusted worktrees.
+
+Design:
+
+1. Host creates task input.
+2. Guest executes against private workspace.
+3. Guest returns a bounded submission.
+4. Host places untrusted data into quarantine.
+5. Host validates archive structure and file paths.
+6. Host validates symlinks, gitlinks and repository metadata.
+7. Host validates attribution and authorization.
+8. Host validates the resulting changes.
+9. Human authorizes canonical integration.
+10. Host performs integration independently.
+
+Revisit the existing Stage 0.6.x quarantine and import mechanisms.
+
+Do not bypass or replace existing validated protections without evidence and an explicit migration plan.
+
+---
+
+# 8. Workstream E — Network and external side-effect isolation
+
+VM disk rollback does not undo network side effects.
+
+Define network policies for:
+
+- Guest internet access.
+- DNS.
+- Loopback.
+- Host-to-guest communication.
+- Guest-to-host communication.
+- LAN access.
+- Local host services.
+- Cloud metadata endpoints.
+- Internal/private IP ranges.
+- Package registries.
+- Source-control remotes.
+- External APIs.
+
+Evaluate three modes:
+
+**Mode 1 — Network disabled**
+
+Strongest initial default for sensitive tasks, but some builds and dependency installations may become impossible.
+
+**Mode 2 — Restricted outbound access**
+
+Allow explicitly approved destinations and protocols.
+
+**Mode 3 — General outbound access**
+
+Higher flexibility, but materially larger attack surface.
+
+Recommend a default policy and a controlled exception mechanism.
+
+Never claim that VM isolation prevents a guest from accessing host services through an allowed network path.
+
+---
+
+# 9. Workstream F — Credential and secret handling
+
+The guest must not receive host orchestrator credentials.
+
+Investigate:
+
+- DPAPI CurrentUser storage.
+- Host-side credential ownership.
+- Secret injection risks.
+- Environment variable exposure.
+- Command-line argument exposure.
+- Temporary file exposure.
+- Broker authentication.
+- Guest memory exposure.
+- Credential reuse across tasks.
+- Secret leakage in logs and artifacts.
+
+Design a policy:
+
+- No host credentials mounted into guest.
+- No reusable host secrets in guest environment variables.
+- No unrestricted host credential broker.
+- No direct host DPAPI access from guest.
+- No secrets in task archives unless explicitly approved and justified.
+
+If a task genuinely needs external credentials, design a narrowly scoped, task-bound credential capability.
+
+Specify revocation and expiry.
+
+Do not implement credential changes in this stage.
+
+---
+
+# 10. Workstream G — Independent verification and result trust
+
+The VM must be treated as an untrusted source of results.
+
+Design independent host-side verification for:
+
+- Returned archive integrity.
+- Artifact size and count.
+- Path normalization.
+- File types.
+- Symlinks and hard links.
+- Git metadata.
+- Commit attribution.
+- Test evidence.
+- Test result authenticity.
+- Dependency manifests.
+- Executable artifacts.
+- Task completion claims.
+
+Separate:
+
+1. What the guest reports.
+2. What the host independently observes.
+3. What the host independently verifies.
+4. What requires human approval.
+
+A guest-generated report is not independent evidence.
+
+Design a trustworthy evidence record that includes:
+
+- Task ID.
+- VM instance ID.
+- Base image hash.
+- Overlay identity.
+- Start and finish times.
+- Resource usage.
+- Commands executed.
+- Exit codes.
+- Test commands and raw output.
+- Returned artifact hashes.
+- Validation results.
+- Failed checks.
+- Human approval status.
+
+---
+
+# 11. Workstream H — Reliability, crash recovery and cleanup
+
+Investigate failures at every lifecycle transition.
+
+Scenarios:
+
+- Host orchestrator crashes while creating an overlay.
+- QEMU fails during startup.
+- Guest freezes.
+- Broker crashes.
+- Host loses power during execution.
+- QEMU process survives orchestrator restart.
+- Guest shuts down unexpectedly.
+- Overlay remains after a crash.
+- Output archive transfer is interrupted.
+- Host validation fails.
+- VM shutdown hangs.
+- Cleanup fails.
+
+Design crash-safe recovery using the existing AEO durable journal.
+
+Recovery must distinguish:
+
+- VM still running.
+- VM stopped cleanly.
+- VM crashed.
+- VM process orphaned.
+- Overlay incomplete.
+- Overlay potentially corrupted.
+- Output partially transferred.
+- Task result unverified.
+
+Never mark a task completed merely because the guest exited with code zero.
+
+If VM termination or overlay disposal cannot be verified, quarantine the task and its associated artifacts.
+
+---
+
+# 12. Workstream I — Resource budgeting and performance
+
+Estimate feasibility on the actual host.
+
+Model:
+
+- Guest OS RAM.
+- Guest CPU allocation.
+- QEMU host memory overhead.
+- Base image disk size.
+- Overlay growth per task.
+- Startup time.
+- Shutdown time.
+- Archive transfer time.
+- Test execution overhead.
+- Maximum safe concurrency.
+
+Provide at least three profiles:
+
+1. Lightweight Linux guest.
+2. Full engineering Linux guest.
+3. Windows engineering guest.
+
+For each, estimate:
+
+- Minimum viable RAM.
+- Recommended RAM.
+- CPU allocation.
+- Disk requirement.
+- Startup overhead.
+- Expected task throughput.
+- Concurrent VM capacity.
+
+Separate measured values from estimates.
+
+Do not invent benchmark measurements.
+
+If a real benchmark cannot be conducted safely, provide a measurement plan.
+
+---
+
+# 13. Workstream J — Threat model and security acceptance criteria
+
+Create a STRIDE-based threat model.
+
+At minimum cover:
+
+- Guest escape.
+- QEMU process compromise.
+- Broker compromise.
+- Host filesystem exposure.
+- Host network service exposure.
+- Malicious output archive.
+- Credential exfiltration.
+- Task identity spoofing.
+- Replay.
+- Denial of service.
+- Overlay corruption.
+- VM image tampering.
+- Canonical Git contamination.
+- False test evidence.
+- Recovery state manipulation.
+
+For each threat document:
+
+- Attacker capability.
+- Attack path.
+- Impact.
+- Existing mitigation.
+- Proposed mitigation.
+- Evidence needed.
+- Residual risk.
+- Qualification status.
+
+Define concrete acceptance criteria.
+
+Examples:
+
+- Guest cannot access canonical `.git` metadata.
+- Guest cannot access host orchestrator secrets.
+- Guest cannot submit arbitrary host commands.
+- Host rejects malformed and oversized artifacts.
+- Every guest request is task-bound.
+- Overlay disposal is verified.
+- The immutable base image remains unchanged.
+- Host independently validates returned output.
+- No task is marked successful without required host-side evidence.
+- Human approval remains mandatory for canonical integration.
+- Failure to verify cleanup results in quarantine.
+
+Do not mark any criterion passed without evidence.
+
+---
+
+# 14. Architecture output
+
+Produce a complete architecture specification.
+
+Include these diagrams:
+
+1. AEO host and VM execution architecture.
+2. Task lifecycle state machine.
+3. Host-guest communication protocol.
+4. Workspace transfer and Git integration.
+5. Credential trust boundaries.
+6. Crash recovery and cleanup.
+7. Threat boundary diagram.
+
+Use Mermaid where appropriate.
+
+The diagrams must show trust boundaries explicitly.
+
+Distinguish:
+
+- Trusted host orchestrator.
+- Trusted host broker.
+- Untrusted guest.
+- Immutable base image.
+- Disposable overlay.
+- Task input.
+- Untrusted task output.
+- Quarantine.
+- Canonical repository.
+- Human authorization.
+
+---
+
+# 15. Required deliverables
+
+Create the following reports:
+
+1. `aeo_stage_0_6_18_host_virtualization_feasibility_20261110.md`
+2. `aeo_stage_0_6_18_vm_architecture_specification_20261110.md`
+3. `aeo_stage_0_6_18_qcow2_lifecycle_design_20261110.md`
+4. `aeo_stage_0_6_18_host_guest_broker_specification_20261110.md`
+5. `aeo_stage_0_6_18_workspace_and_git_integration_design_20261110.md`
+6. `aeo_stage_0_6_18_network_and_credential_security_20261110.md`
+7. `aeo_stage_0_6_18_threat_model_and_acceptance_criteria_20261110.md`
+8. `aeo_stage_0_6_18_resource_budget_and_performance_model_20261110.md`
+9. `aeo_stage_0_6_18_crash_recovery_and_lifecycle_design_20261110.md`
+10. `aeo_stage_0_6_18_architecture_decision_record_20261110.md`
+
+Also create:
+
+- `tests/test_stage0_6_18_vm_harness_specification.py`
+
+The test suite should validate design invariants, state-machine definitions, protocol schemas and architecture consistency. Do not present specification tests as real VM isolation tests.
+
+---
+
+# 16. Final architecture decision
+
+The final report must explicitly answer:
+
+1. Can this host support the proposed VM architecture?
+2. Is QEMU-WHPX a viable implementation candidate?
+3. Which guest OS is the most practical initial choice?
+4. What is the smallest acceptable host-guest communication surface?
+5. How should workspaces enter and leave the VM?
+6. How will the host validate untrusted outputs?
+7. How will network access be controlled?
+8. How will credentials remain outside the guest?
+9. How will crashes and orphaned VM processes be handled?
+10. What resources and concurrency can the host realistically support?
+11. Which requirements remain unqualified?
+12. What must happen before implementation is authorized?
+
+Use these qualification states:
+
+- `QUALIFIED_FOR_SPECIFICATION`
+- `FEASIBLE_BUT_UNVALIDATED`
+- `REQUIRES_ADMINISTRATIVE_AUTHORIZATION`
+- `UNQUALIFIED`
+- `REJECTED`
+
+The final architecture decision must not claim production readiness.
+
+If host feasibility cannot be established, state the missing evidence.
+
+---
+
+# 17. Stage exit criteria
+
+Stage 0.6.18 is complete only when:
+
+- Stage 0.6.17 evidence has been reconciled.
+- Host virtualization feasibility has been inspected.
+- The architecture and trust boundaries are documented.
+- VM lifecycle and overlay behavior are specified.
+- Host-guest broker protocol is specified.
+- Workspace and Git integration are specified.
+- Network and credential controls are specified.
+- Crash recovery is specified.
+- Resource estimates are documented.
+- Threat model and acceptance criteria are complete.
+- All deliverables are created.
+- Specification tests pass.
+- Safety invariants are preserved.
+
+Passing specification tests does not qualify actual VM isolation.
+
+---
+
+# 18. Final safety audit
+
+Before reporting completion, verify read-only:
+
+- Option A remains active.
+- Option B remains unprovisioned.
+- No `aeo-worker*` account was created.
+- No administrator elevation occurred.
+- No Windows feature was enabled.
+- No service configuration was changed.
+- No production QEMU installation occurred.
+- No production VM was deployed.
+- No credentials were modified.
+- No canonical repository was modified.
+- No unauthorized sandbox account was used.
+- No unexpected ACL or registry changes occurred.
+- No disposable fixture remains unexpectedly.
+
+Report any failed or unverifiable check explicitly.
+
+Do not attempt risky cleanup to make the report look successful.
+
+---
+
+# 19. Final instruction
+
+This is an architecture and feasibility stage.
+
+Do not implement the production VM harness.
+
+Do not install QEMU.
+
+Do not enable WHPX.
+
+Do not create a golden image.
+
+Do not provision workers.
+
+Do not authorize unattended untrusted execution.
+
+Do not change Option A.
+
+The output must be an evidence-backed, implementation-ready technical specification with clear unresolved risks.
+
+**AEO must not merely move untrusted code from the host into a VM. It must establish a controlled boundary between untrusted engineering execution and trusted orchestration.**
+
+Preserve the NO-GO until a separate implementation and adversarial validation stage demonstrates the required security properties.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-10T21:43:14+05:30.
+
+The user has mentioned some items in the form @[ITEM]. Here is extra information about the items that were mentioned by the user, in the order that they appear:
+
+/gstack is a [Slash Command]:
+<SKILL>The user requested you read and use the "gstack" skill. The path to the skill file is:
+C:\Users\tamil\.gemini\config\skills\_gstack-command\SKILL.md</SKILL>
+</ADDITIONAL_METADATA>

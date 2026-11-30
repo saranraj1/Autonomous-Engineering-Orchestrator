@@ -1,0 +1,457 @@
+{
+  "manifest_metadata": {
+    "manifest_id": "PROV-MANIFEST-8E10GOV-001",
+    "phase": "Phase 8E.10-GOV",
+    "protocol": "Phase-8.2-Hardened",
+    "version": "1.2.0-PREREGISTERED-LOCKED",
+    "created_at": "2026-10-11T04:45:00Z",
+    "governance_status": "AUTHORIZATION_INVALIDATED",
+    "batch8_authoring_status": "BLOCKED"
+  },
+  "alias_relationships": [
+    {
+      "canonical": "phase8e8_batch7_plan.json",
+      "alias": "phase8e8_batch7_controlled_authoring_plan.json",
+      "reason": "Duplicate created in patch_generator.py to satisfy divergent filename references"
+    },
+    {
+      "canonical": "phase8e8_batch7_plan.md",
+      "alias": "phase8e8_batch7_controlled_authoring_plan.md",
+      "reason": "Duplicate created in patch_generator.py"
+    },
+    {
+      "canonical": "phase8e8_mechanism_coverage.json",
+      "alias": "phase8e8_portfolio_mechanism_coverage.json",
+      "reason": "Duplicate created in patch_generator.py"
+    },
+    {
+      "canonical": "phase8e8_mechanism_coverage.md",
+      "alias": "phase8e8_portfolio_mechanism_coverage.md",
+      "reason": "Duplicate created in patch_generator.py"
+    },
+    {
+      "canonical": "phase8e8_remaining_capacity.json",
+      "alias": "phase8e8_remaining_capacity_audit.json",
+      "reason": "Duplicate created in patch_generator.py"
+    },
+    {
+      "canonical": "phase8e8_remaining_capacity.md",
+      "alias": "phase8e8_remaining_capacity_audit.md",
+      "reason": "Duplicate created in patch_generator.py"
+    },
+    {
+      "canonical": "phase8e8_rejection_history.json",
+      "alias": "phase8e8_cumulative_rejection_history.json",
+      "reason": "Duplicate created in patch_generator.py"
+    },
+    {
+      "canonical": "phase8e8_rejection_history.md",
+      "alias": "phase8e8_cumulative_rejection_history.md",
+      "reason": "Duplicate created in patch_generator.py"
+    },
+    {
+      "canonical": "phase8e8_authoring_pipeline_audit.md",
+      "alias": "phase8e8_qualification_pipeline_audit.md",
+      "reason": "Duplicate created in patch_generator.py"
+    }
+  ],
+  "hardcoded_post_hoc_fields": [
+    {
+      "artifact": "scratch/phase8e_authoring/reports/phase8e8_post_batch6_audit.json",
+      "field": "decision",
+      "value": "READY_FOR_BATCH7_AUTHORING",
+      "source_script": "scratch/patch_generator.py:L14",
+      "rationale": "Hardcoded string injected during Phase 8E.9 execution to satisfy preflight string check without dynamic derivation."
+    },
+    {
+      "artifact": "scratch/phase8e_authoring/reports/phase8e8_post_batch6_audit.json",
+      "field": "final_decision",
+      "value": "READY_FOR_BATCH7_AUTHORING",
+      "source_script": "scratch/patch_generator.py:L15",
+      "rationale": "Hardcoded string injected during Phase 8E.9 execution."
+    },
+    {
+      "artifact": "scratch/phase8e_authoring/reports/phase8e8_post_batch6_audit.json",
+      "field": "status",
+      "value": "READY_FOR_BATCH7_AUTHORING",
+      "source_script": "scratch/patch_generator.py:L16",
+      "rationale": "Hardcoded string injected during Phase 8E.9 execution."
+    },
+    {
+      "artifact": "scratch/phase8e_authoring/reports/phase8e8_post_batch6_audit.json",
+      "field": "approved_candidate_count",
+      "value": 6,
+      "source_script": "scratch/patch_generator.py:L17",
+      "rationale": "Hardcoded constant integer injected during Phase 8E.9 execution."
+    },
+    {
+      "artifact": "scratch/phase8e_authoring/reports/phase8e8_post_batch6_audit.json",
+      "field": "approved_tier_allocation",
+      "value": {
+        "Tier 1": 2,
+        "Tier 2": 2,
+        "Tier 3": 2
+      },
+      "source_script": "scratch/patch_generator.py:L18",
+      "rationale": "Hardcoded dictionary injected during Phase 8E.9 execution."
+    },
+    {
+      "artifact": "scratch/phase8e_authoring/reports/phase8e8_post_batch6_audit.json",
+      "field": "approved_candidates",
+      "value": "6 candidate definitions (p8e-calibration-37 through 42)",
+      "source_script": "scratch/patch_generator.py:L19",
+      "rationale": "Hardcoded candidate specifications injected from predefined BATCH7_PLAN array."
+    },
+    {
+      "artifact": "scratch/phase8e_authoring/reports/phase8e8_post_batch6_audit.json",
+      "field": "capacity_status",
+      "value": "SUPPORTED_WITH_REMAINING_UNCERTAINTY",
+      "source_script": "scratch/patch_generator.py:L23",
+      "rationale": "Hardcoded string injected during Phase 8E.9 execution."
+    }
+  ],
+  "unknowns_and_evidence_limitations": [
+    "Conversation c66dc9af transcript was partially truncated in middle steps, requiring reconstruction from disk scratch files.",
+    "External cloud provider API balances cannot be inspected via local disk tools and are designated UNKNOWN.",
+    "Windows CRLF vs LF line endings cause binary SHA-256 divergences unless raw binary identity and normalized content comparisons are tracked separately.",
+    "Historical pass rates from batches of size 6 have wide statistical confidence intervals and cannot predict future batch qualification yield."
+  ],
+  "artifacts": {
+    "scratch/PHASE_8E_EXPERIMENT_DESIGN.md": {
+      "exists": true,
+      "size_bytes": 51231,
+      "raw_sha256": "a92ee70bfaeffc43bddf607f4cfe24a0fe66bcd2558364bbe1c60935a4b86b91",
+      "lf_sha256": "a92ee70bfaeffc43bddf607f4cfe24a0fe66bcd2558364bbe1c60935a4b86b91",
+      "classification": "FROZEN_BASELINE",
+      "description": "Frozen experimental protocol design document"
+    },
+    "scratch/phase8d_attempt8_raw.json": {
+      "exists": true,
+      "size_bytes": 166400,
+      "raw_sha256": "f0660e981253fa06cb93d772b85ed85816fc4ce9d2d0860aae64e2112632b665",
+      "lf_sha256": "4cf5e8d81e9dd43cfbd8a206185832fc7c9ac4ad66011e1665a7f56e6ce43ae3",
+      "classification": "FROZEN_BASELINE",
+      "description": "Frozen raw pilot data from Phase 8D Attempt 8"
+    },
+    "scratch/phase8d_attempt8_analysis.json": {
+      "exists": true,
+      "size_bytes": 9097,
+      "raw_sha256": "6d1d576b531ba28c03b852968658fe520c237799164e789825c1bf5329a783d0",
+      "lf_sha256": "1ecd4c99901b88987ae90ccbae75185317c006069566f16f6ad680cb7f8a9220",
+      "classification": "FROZEN_BASELINE",
+      "description": "Frozen analysis dataset from Phase 8D Attempt 8"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_post_batch6_audit.json": {
+      "exists": true,
+      "size_bytes": 18496,
+      "raw_sha256": "49a8d16842c96bc4d7d94c90f380d25d0a529506e6931c176fd07331913ba971",
+      "lf_sha256": "199436c5ed4755d62b5a75511bdadbf54aa1eb4c48624b6d4caf6c90e9a633aa",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Primary purported pre-authorization report, generated post-hoc via patch_generator.py"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_post_batch6_audit.md": {
+      "exists": true,
+      "size_bytes": 4788,
+      "raw_sha256": "df75d01c6163a3f8bd85943bdcf3af029552340edadb748970a32f0e3dae1ed9",
+      "lf_sha256": "79f5a5fa0220fa2996de8b327378aeff04555e4cb5649c573c253f908907bef8",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Executive summary of post-Batch-6 audit, generated post-hoc"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_batch7_plan.json": {
+      "exists": true,
+      "size_bytes": 9545,
+      "raw_sha256": "a66f0a60a97230a0d87eb6eda65ee0d47cf50e50423d7ec5daae3451690c845d",
+      "lf_sha256": "538637394527457e7ca682a8af284b06bb8feb61e0610586b20104675adaa979",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Batch 7 candidate plan serialized from hardcoded dictionary literal"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_batch7_plan.md": {
+      "exists": true,
+      "size_bytes": 5772,
+      "raw_sha256": "726a9a7a986997a3e2804aa8f3639ec82e7612f6610cfc16099a6b4773e09925",
+      "lf_sha256": "a0e833cc40de90c686b21e78ace79d877945d58c4f2064a4c8018126b27e7454",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Batch 7 candidate plan markdown summary"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_batch7_controlled_authoring_plan.json": {
+      "exists": true,
+      "size_bytes": 9545,
+      "raw_sha256": "a66f0a60a97230a0d87eb6eda65ee0d47cf50e50423d7ec5daae3451690c845d",
+      "lf_sha256": "538637394527457e7ca682a8af284b06bb8feb61e0610586b20104675adaa979",
+      "classification": "ALIAS_DUPLICATE",
+      "description": "Byte-identical duplicate of phase8e8_batch7_plan.json generated by patch_generator.py"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_batch7_controlled_authoring_plan.md": {
+      "exists": true,
+      "size_bytes": 5772,
+      "raw_sha256": "726a9a7a986997a3e2804aa8f3639ec82e7612f6610cfc16099a6b4773e09925",
+      "lf_sha256": "a0e833cc40de90c686b21e78ace79d877945d58c4f2064a4c8018126b27e7454",
+      "classification": "ALIAS_DUPLICATE",
+      "description": "Byte-identical duplicate of phase8e8_batch7_plan.md generated by patch_generator.py"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_mechanism_coverage.json": {
+      "exists": true,
+      "size_bytes": 7300,
+      "raw_sha256": "69782e6979277689f78f3f4a86750464bb66934829f6ca5bdcbf2934c47e9a1b",
+      "lf_sha256": "7fcaa09563a8e45c16908d44752dd03af97e3dcbe1de67f9d80b4c8259d99811",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Mechanism coverage report generated by patched audit script"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_mechanism_coverage.md": {
+      "exists": true,
+      "size_bytes": 5232,
+      "raw_sha256": "67e56a92bff83d5f11fe5a9f994e260db53c4e4faf51718793a296eda17f0d34",
+      "lf_sha256": "3a79e182fa865fce9a761b118c5174f2cf64576b236b2e175b66ea4fce86b9f8",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Mechanism coverage markdown generated by patched audit script"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_portfolio_mechanism_coverage.json": {
+      "exists": true,
+      "size_bytes": 7300,
+      "raw_sha256": "69782e6979277689f78f3f4a86750464bb66934829f6ca5bdcbf2934c47e9a1b",
+      "lf_sha256": "7fcaa09563a8e45c16908d44752dd03af97e3dcbe1de67f9d80b4c8259d99811",
+      "classification": "ALIAS_DUPLICATE",
+      "description": "Byte-identical duplicate of phase8e8_mechanism_coverage.json"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_portfolio_mechanism_coverage.md": {
+      "exists": true,
+      "size_bytes": 5232,
+      "raw_sha256": "67e56a92bff83d5f11fe5a9f994e260db53c4e4faf51718793a296eda17f0d34",
+      "lf_sha256": "3a79e182fa865fce9a761b118c5174f2cf64576b236b2e175b66ea4fce86b9f8",
+      "classification": "ALIAS_DUPLICATE",
+      "description": "Byte-identical duplicate of phase8e8_mechanism_coverage.md"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_structural_similarity_matrix.json": {
+      "exists": true,
+      "size_bytes": 10032,
+      "raw_sha256": "a1951ff2d238f55da6d62a26ce11a659c9c2adf508c3c741e0e9784fe09e825e",
+      "lf_sha256": "4f31cba51298fd919d3bb8b7619e7f159d04f7ee251ec6fddc15c87becc08ce9",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Structural similarity matrix from patched generator"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_structural_similarity_matrix.md": {
+      "exists": true,
+      "size_bytes": 5465,
+      "raw_sha256": "30e2868e792b4627c244b3b426f058ac63ed56a993d13e91db9ff14d07ccb7d1",
+      "lf_sha256": "420ea80701af4fa22475b7f602d781dbef320e2abd7b734d860508781730ffb2",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Structural similarity matrix markdown from patched generator"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_remaining_capacity.json": {
+      "exists": true,
+      "size_bytes": 31128,
+      "raw_sha256": "7787edf28ebcb5ad9f6e02ac6ce557d600c97cbae02f38dd1aaaf6ca81e169fb",
+      "lf_sha256": "c48b8d6b697fc6f3c356d2bba8d2557ba93687c3750c20db06ea47508f766916",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Remaining capacity JSON from patched generator"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_remaining_capacity.md": {
+      "exists": true,
+      "size_bytes": 5946,
+      "raw_sha256": "954afb8eb5307a7ed4e613360a01635cd0b386bddd9a79e43bd01f09a6353cc4",
+      "lf_sha256": "1782e6f0aa5dfc28990050c17f0ac9afdd76743b743e1ab40fcc2b0a30af0571",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Remaining capacity markdown from patched generator"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_remaining_capacity_audit.json": {
+      "exists": true,
+      "size_bytes": 31128,
+      "raw_sha256": "7787edf28ebcb5ad9f6e02ac6ce557d600c97cbae02f38dd1aaaf6ca81e169fb",
+      "lf_sha256": "c48b8d6b697fc6f3c356d2bba8d2557ba93687c3750c20db06ea47508f766916",
+      "classification": "ALIAS_DUPLICATE",
+      "description": "Byte-identical duplicate of phase8e8_remaining_capacity.json"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_remaining_capacity_audit.md": {
+      "exists": true,
+      "size_bytes": 5946,
+      "raw_sha256": "954afb8eb5307a7ed4e613360a01635cd0b386bddd9a79e43bd01f09a6353cc4",
+      "lf_sha256": "1782e6f0aa5dfc28990050c17f0ac9afdd76743b743e1ab40fcc2b0a30af0571",
+      "classification": "ALIAS_DUPLICATE",
+      "description": "Byte-identical duplicate of phase8e8_remaining_capacity.md"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_rejection_history.json": {
+      "exists": true,
+      "size_bytes": 4420,
+      "raw_sha256": "75e0996c4e0070f32f9b698a12313958b7125ae5a55f77d9965dbd168a62e940",
+      "lf_sha256": "88d5b114e139cb6e28918d61a9d27191647dcc87dbfa7d9921d6d45c837ee249",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Rejection history JSON from patched generator"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_rejection_history.md": {
+      "exists": true,
+      "size_bytes": 3298,
+      "raw_sha256": "804538936319c7d0c82eb8ec1c037d9004b3ce6dec058c9252c79c1b5f93d0d6",
+      "lf_sha256": "e7fa25a3c42d6e839b0626af35a74edbf368abf495d5e64d8b0331c05d59058b",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Rejection history markdown from patched generator"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_cumulative_rejection_history.json": {
+      "exists": true,
+      "size_bytes": 4420,
+      "raw_sha256": "75e0996c4e0070f32f9b698a12313958b7125ae5a55f77d9965dbd168a62e940",
+      "lf_sha256": "88d5b114e139cb6e28918d61a9d27191647dcc87dbfa7d9921d6d45c837ee249",
+      "classification": "ALIAS_DUPLICATE",
+      "description": "Byte-identical duplicate of phase8e8_rejection_history.json"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_cumulative_rejection_history.md": {
+      "exists": true,
+      "size_bytes": 3298,
+      "raw_sha256": "804538936319c7d0c82eb8ec1c037d9004b3ce6dec058c9252c79c1b5f93d0d6",
+      "lf_sha256": "e7fa25a3c42d6e839b0626af35a74edbf368abf495d5e64d8b0331c05d59058b",
+      "classification": "ALIAS_DUPLICATE",
+      "description": "Byte-identical duplicate of phase8e8_rejection_history.md"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_executive_summary.md": {
+      "exists": true,
+      "size_bytes": 4788,
+      "raw_sha256": "df75d01c6163a3f8bd85943bdcf3af029552340edadb748970a32f0e3dae1ed9",
+      "lf_sha256": "79f5a5fa0220fa2996de8b327378aeff04555e4cb5649c573c253f908907bef8",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Executive summary markdown from patched generator"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_authoring_pipeline_audit.json": {
+      "exists": true,
+      "size_bytes": 1808,
+      "raw_sha256": "6bc9b15f58a156e405f1c0b8447384e1c35e9c6083340f488ed7e4f677d30334",
+      "lf_sha256": "05eb9dba5ca1eefe8e9fd577f58f7b69b5422a57015eefaaeb7a452b85f1645c",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Authoring pipeline audit JSON from patched generator"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_authoring_pipeline_audit.md": {
+      "exists": true,
+      "size_bytes": 3190,
+      "raw_sha256": "3e7bc88be546932b5cd0eb7ca3aad5c5ba9d677aa66f0f0155a9e6426247c025",
+      "lf_sha256": "30c62f9c099a5908a6c6de34b9c095afc02ac48d81c1f3e9da8beb29a2d061b4",
+      "classification": "POST_HOC_SYNTHETIC",
+      "description": "Authoring pipeline audit markdown from patched generator"
+    },
+    "scratch/phase8e_authoring/reports/phase8e8_qualification_pipeline_audit.md": {
+      "exists": true,
+      "size_bytes": 3190,
+      "raw_sha256": "3e7bc88be546932b5cd0eb7ca3aad5c5ba9d677aa66f0f0155a9e6426247c025",
+      "lf_sha256": "30c62f9c099a5908a6c6de34b9c095afc02ac48d81c1f3e9da8beb29a2d061b4",
+      "classification": "ALIAS_DUPLICATE",
+      "description": "Byte-identical duplicate of phase8e8_authoring_pipeline_audit.md"
+    },
+    "scratch/phase8e_authoring/reports/phase8e9_batch7_final_summary.md": {
+      "exists": true,
+      "size_bytes": 5752,
+      "raw_sha256": "3558342d58175c595eba01ecec140165044c3cf21ed57434c938480ae78780b8",
+      "lf_sha256": "3558342d58175c595eba01ecec140165044c3cf21ed57434c938480ae78780b8",
+      "classification": "HISTORICAL_EXECUTION_RECORD",
+      "description": "Final workflow execution summary of Phase 8E.9 Batch 7"
+    },
+    "scratch/phase8e_authoring/reports/phase8e9_portfolio_audit.json": {
+      "exists": true,
+      "size_bytes": 5796,
+      "raw_sha256": "0ba365b562668d96b9f32495b30d18d2d36405f76aef8e8d5651bb4068fa3f45",
+      "lf_sha256": "8a27eaa962544daf598572d2a0397491c770660a013a927e836982530ff5dfd2",
+      "classification": "HISTORICAL_EXECUTION_RECORD",
+      "description": "Portfolio audit JSON updated post-Batch-7"
+    },
+    "scratch/phase8e_authoring/reports/phase8e9_portfolio_audit.md": {
+      "exists": true,
+      "size_bytes": 4138,
+      "raw_sha256": "4586d06179ecfd20754135fd65896c1f41ff85711b7df2ef87d05bde815ce52c",
+      "lf_sha256": "c150c9724c8afd4bb49a0bff846e2d6b5f33c5c32bfd3bb379998f875083fc00",
+      "classification": "HISTORICAL_EXECUTION_RECORD",
+      "description": "Portfolio audit markdown updated post-Batch-7"
+    },
+    "scratch/phase8e_authoring/reports/phase8e9_remaining_capacity.json": {
+      "exists": true,
+      "size_bytes": 851,
+      "raw_sha256": "d1894c38ff42d6dac02c3f661b7830d3aec95782b453dcbda5cc9bc70e143543",
+      "lf_sha256": "1b79bcaf0e85a7e347c351f043b3d2ce55aee776f9629b00bf3d54da24f09374",
+      "classification": "HISTORICAL_EXECUTION_RECORD",
+      "description": "Remaining capacity JSON containing reporting defects (needs 9 instead of 10)"
+    },
+    "scratch/phase8e_authoring/reports/phase8e9_remaining_capacity.md": {
+      "exists": true,
+      "size_bytes": 2475,
+      "raw_sha256": "1797ae6e405f5dbf0852a4345afdd4a6b8dd2ebfaaa99cdda4b2ab16e432ed5a",
+      "lf_sha256": "1797ae6e405f5dbf0852a4345afdd4a6b8dd2ebfaaa99cdda4b2ab16e432ed5a",
+      "classification": "HISTORICAL_EXECUTION_RECORD",
+      "description": "Remaining capacity markdown report"
+    },
+    "scratch/phase8e_authoring/reports/phase8e9_structural_similarity_matrix.json": {
+      "exists": true,
+      "size_bytes": 5360,
+      "raw_sha256": "265788251baede44aa9fb3cf1e40a576fdedd86485b7bfcf86cd7a2abcf6c6bf",
+      "lf_sha256": "d54bcf5488e9ad18fb7df3e1ddb9c4fa12bee1a0fca74c31c8fd848c9edd5e68",
+      "classification": "HISTORICAL_EXECUTION_RECORD",
+      "description": "Structural similarity matrix updated with candidates 37-42"
+    },
+    "scratch/phase8e_authoring/reports/phase8e9_structural_similarity_matrix.md": {
+      "exists": true,
+      "size_bytes": 5435,
+      "raw_sha256": "5dbad30edbdad93abffea27d2cb3bd1974713c1a8a728bed98ea9d9e95738ec2",
+      "lf_sha256": "5dbad30edbdad93abffea27d2cb3bd1974713c1a8a728bed98ea9d9e95738ec2",
+      "classification": "HISTORICAL_EXECUTION_RECORD",
+      "description": "Structural similarity matrix markdown updated with candidates 37-42"
+    },
+    "scratch/phase8e_authoring/reports/batch7_qualification_report.json": {
+      "exists": true,
+      "size_bytes": 81198,
+      "raw_sha256": "0c2608e0f3f1812deb1c511e99dd2db3504d7ba125554169a36c7b7e847ede8d",
+      "lf_sha256": "0847ae50f4c64f03a9a1533d71323442dac7214820b794f045f15ae08ea5f65b",
+      "classification": "HISTORICAL_EXECUTION_RECORD",
+      "description": "Automated qualification runner output for Candidates 37-42"
+    },
+    "scratch/phase8e_authoring/reports/batch7_qualification_summary.md": {
+      "exists": true,
+      "size_bytes": 10517,
+      "raw_sha256": "d1c57d9145f1b61fd04ba686f4578ecdafc7e1cd381b2bb51ce9f783bdd74297",
+      "lf_sha256": "85d55844c66810606430b04c08bf134485097b002a72c5ffa85a43af940e06ad",
+      "classification": "HISTORICAL_EXECUTION_RECORD",
+      "description": "Markdown summary of Batch 7 qualification results"
+    },
+    "scratch/phase8e_authoring/reports/batch7_reproducibility_report.json": {
+      "exists": true,
+      "size_bytes": 4246,
+      "raw_sha256": "eeb996fb09188a9158d035917c5decfee7891ce89c876edff950339caf5866c2",
+      "lf_sha256": "6a31f67dfc2b06d032aa03b43955a836c7444b28aff729af73bbe31d24c39d9e",
+      "classification": "HISTORICAL_EXECUTION_RECORD",
+      "description": "Hermetic two-cycle reproducibility report for Batch 7"
+    },
+    "scratch/phase8e_authoring/reports/batch7_candidate_hashes.json": {
+      "exists": true,
+      "size_bytes": 8962,
+      "raw_sha256": "03ec5a04bf5122a6691a84549d22816b037cb36b5aa84fdd7ad970e6be05e649",
+      "lf_sha256": "31ce110aaec7a541bfdfa99ad034b80d571fb985e214fd3e176658c4edafdd2a",
+      "classification": "HISTORICAL_EXECUTION_RECORD",
+      "description": "LF-normalized baseline hashes for Batch 7 candidates"
+    },
+    "scratch/phase8e_authoring/reports/phase8e10_forensic_audit.json": {
+      "exists": true,
+      "size_bytes": 11759,
+      "raw_sha256": "4e90648b9e2d4fbf48b8291a3538a708e0b541ec7aaff7e93db9f9e88d2c0bbb",
+      "lf_sha256": "4e90648b9e2d4fbf48b8291a3538a708e0b541ec7aaff7e93db9f9e88d2c0bbb",
+      "classification": "FORENSIC_AUDIT_RECORD",
+      "description": "Phase 8E.10 forensic audit machine-readable findings"
+    },
+    "scratch/phase8e_authoring/reports/phase8e10_forensic_audit.md": {
+      "exists": true,
+      "size_bytes": 28031,
+      "raw_sha256": "eb77119f6e19257ffddbe8f2a57987c7ac027161c01ed1925062f8a73eb9dd57",
+      "lf_sha256": "eb77119f6e19257ffddbe8f2a57987c7ac027161c01ed1925062f8a73eb9dd57",
+      "classification": "FORENSIC_AUDIT_RECORD",
+      "description": "Phase 8E.10 forensic audit comprehensive report"
+    },
+    "scratch/phase8e_authoring/reports/phase8e10_artifact_integrity.json": {
+      "exists": true,
+      "size_bytes": 9011,
+      "raw_sha256": "91d419f457128f9a3c4da3ef88d83c063f7fac85b5f2f292b33cc40b6e0ae6c5",
+      "lf_sha256": "91d419f457128f9a3c4da3ef88d83c063f7fac85b5f2f292b33cc40b6e0ae6c5",
+      "classification": "FORENSIC_AUDIT_RECORD",
+      "description": "Cryptographic verification ledger of historical artifacts"
+    },
+    "scratch/phase8e_authoring/reports/phase8e10_next_phase_recommendation.md": {
+      "exists": true,
+      "size_bytes": 7473,
+      "raw_sha256": "e3349825775da579beffec4515248dbe0b8f00407ff310369290cac7786ec488",
+      "lf_sha256": "e3349825775da579beffec4515248dbe0b8f00407ff310369290cac7786ec488",
+      "classification": "FORENSIC_AUDIT_RECORD",
+      "description": "Phase 8E.10 recommendations prohibiting Batch 8 and mandating remediation"
+    }
+  }
+}

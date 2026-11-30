@@ -1,0 +1,818 @@
+{
+  "matrix_version": "1.0.0-Phase8E.6",
+  "timestamp": "2026-10-01T09:38:40.004889+00:00",
+  "total_existing_tier1": 8,
+  "total_proposed_families": 15,
+  "matrix": [
+    {
+      "family_id": "FAM-02",
+      "family_name": "Varint / TLV Binary Serialization Codec with Checksum Guard",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Candidate 01 is high-level JSON dict schema migration; FAM-02 is low-level byte stream Varint 7-bit continuation and TLV packet decoding."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Varint / TLV Binary Serialization Codec with Checksum Guard vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Varint / TLV Binary Serialization Codec with Checksum Guard vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Varint / TLV Binary Serialization Codec with Checksum Guard vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Varint / TLV Binary Serialization Codec with Checksum Guard vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Varint / TLV Binary Serialization Codec with Checksum Guard vs Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Varint / TLV Binary Serialization Codec with Checksum Guard vs Cascading Multi-Source Configuration Resolver with Immutability Freezing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Varint / TLV Binary Serialization Codec with Checksum Guard vs Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper)."
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-04",
+      "family_name": "Dependency Injection Container with Scope Lifecycle Guards",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Dependency Injection Container with Scope Lifecycle Guards vs Linear Pipeline with Backward Compatibility Fallback)."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Dependency Injection Container with Scope Lifecycle Guards vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Dependency Injection Container with Scope Lifecycle Guards vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Dependency Injection Container with Scope Lifecycle Guards vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Dependency Injection Container with Scope Lifecycle Guards vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Dependency Injection Container with Scope Lifecycle Guards vs Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Dependency Injection Container with Scope Lifecycle Guards vs Cascading Multi-Source Configuration Resolver with Immutability Freezing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Candidate 28 is leased handle allocation; FAM-04 is DI factory resolution context (transient vs singleton) with cycle detection."
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-05",
+      "family_name": "Hierarchical Log Redaction Filter & Severity Threshold Cascade",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Hierarchical Log Redaction Filter & Severity Threshold Cascade vs Linear Pipeline with Backward Compatibility Fallback)."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Hierarchical Log Redaction Filter & Severity Threshold Cascade vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Hierarchical Log Redaction Filter & Severity Threshold Cascade vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Hierarchical Log Redaction Filter & Severity Threshold Cascade vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Hierarchical Log Redaction Filter & Severity Threshold Cascade vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Hierarchical Log Redaction Filter & Severity Threshold Cascade vs Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Candidate 27 is static config inheritance; FAM-05 is dynamic log record stream redaction with regex masking."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Hierarchical Log Redaction Filter & Severity Threshold Cascade vs Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper)."
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-06",
+      "family_name": "Task Batch Accumulator with Count/Deadline Dual-Trigger Flush",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Task Batch Accumulator with Count/Deadline Dual-Trigger Flush vs Linear Pipeline with Backward Compatibility Fallback)."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Task Batch Accumulator with Count/Deadline Dual-Trigger Flush vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Task Batch Accumulator with Count/Deadline Dual-Trigger Flush vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Task Batch Accumulator with Count/Deadline Dual-Trigger Flush vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Task Batch Accumulator with Count/Deadline Dual-Trigger Flush vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "RELATED_BUT_DISTINCT",
+          "distinction_mechanism": "Candidate 26 is circular FIFO ring buffer with watermarks; FAM-06 is discrete batch accumulation on dual size/timer deadline flush."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Task Batch Accumulator with Count/Deadline Dual-Trigger Flush vs Cascading Multi-Source Configuration Resolver with Immutability Freezing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Task Batch Accumulator with Count/Deadline Dual-Trigger Flush vs Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper)."
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-07",
+      "family_name": "In-Memory LRU Cache with Reference Pinning & Eviction Safety Guard",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (In-Memory LRU Cache with Reference Pinning & Eviction Safety Guard vs Linear Pipeline with Backward Compatibility Fallback)."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (In-Memory LRU Cache with Reference Pinning & Eviction Safety Guard vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (In-Memory LRU Cache with Reference Pinning & Eviction Safety Guard vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (In-Memory LRU Cache with Reference Pinning & Eviction Safety Guard vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (In-Memory LRU Cache with Reference Pinning & Eviction Safety Guard vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (In-Memory LRU Cache with Reference Pinning & Eviction Safety Guard vs Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (In-Memory LRU Cache with Reference Pinning & Eviction Safety Guard vs Cascading Multi-Source Configuration Resolver with Immutability Freezing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "RELATED_BUT_DISTINCT",
+          "distinction_mechanism": "Candidate 28 is temporal lease token pool with orphan reaper; FAM-07 is in-memory LRU cache with caller pin reference counts."
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-08",
+      "family_name": "HTTP Content Negotiation Matrix with Quality Factor Resolution",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (HTTP Content Negotiation Matrix with Quality Factor Resolution vs Linear Pipeline with Backward Compatibility Fallback)."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (HTTP Content Negotiation Matrix with Quality Factor Resolution vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (HTTP Content Negotiation Matrix with Quality Factor Resolution vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (HTTP Content Negotiation Matrix with Quality Factor Resolution vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (HTTP Content Negotiation Matrix with Quality Factor Resolution vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (HTTP Content Negotiation Matrix with Quality Factor Resolution vs Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Candidate 27 is hierarchical config precedence; FAM-08 is HTTP accept quality-factor floating point matrix matching with 406 negotiation."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (HTTP Content Negotiation Matrix with Quality Factor Resolution vs Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper)."
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-09",
+      "family_name": "Bounded Work-Stealing Deque with Thief Arbitration",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Work-Stealing Deque with Thief Arbitration vs Linear Pipeline with Backward Compatibility Fallback)."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Work-Stealing Deque with Thief Arbitration vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Work-Stealing Deque with Thief Arbitration vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Work-Stealing Deque with Thief Arbitration vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Work-Stealing Deque with Thief Arbitration vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Work-Stealing Deque with Thief Arbitration vs Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Work-Stealing Deque with Thief Arbitration vs Cascading Multi-Source Configuration Resolver with Immutability Freezing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Work-Stealing Deque with Thief Arbitration vs Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper)."
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-11",
+      "family_name": "State Machine Transition Guard with Audit Ledger",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (State Machine Transition Guard with Audit Ledger vs Linear Pipeline with Backward Compatibility Fallback)."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (State Machine Transition Guard with Audit Ledger vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (State Machine Transition Guard with Audit Ledger vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (State Machine Transition Guard with Audit Ledger vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (State Machine Transition Guard with Audit Ledger vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (State Machine Transition Guard with Audit Ledger vs Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (State Machine Transition Guard with Audit Ledger vs Cascading Multi-Source Configuration Resolver with Immutability Freezing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (State Machine Transition Guard with Audit Ledger vs Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper)."
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-12",
+      "family_name": "Reservoir Sampling Stream with Dynamic Replacement Probabilities",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Reservoir Sampling Stream with Dynamic Replacement Probabilities vs Linear Pipeline with Backward Compatibility Fallback)."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Reservoir Sampling Stream with Dynamic Replacement Probabilities vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Reservoir Sampling Stream with Dynamic Replacement Probabilities vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Reservoir Sampling Stream with Dynamic Replacement Probabilities vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Reservoir Sampling Stream with Dynamic Replacement Probabilities vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Reservoir Sampling Stream with Dynamic Replacement Probabilities vs Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Reservoir Sampling Stream with Dynamic Replacement Probabilities vs Cascading Multi-Source Configuration Resolver with Immutability Freezing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Reservoir Sampling Stream with Dynamic Replacement Probabilities vs Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper)."
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-13",
+      "family_name": "Semantic Version Range Constraint Solver & Conflict Evaluator",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Semantic Version Range Constraint Solver & Conflict Evaluator vs Linear Pipeline with Backward Compatibility Fallback)."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Semantic Version Range Constraint Solver & Conflict Evaluator vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Semantic Version Range Constraint Solver & Conflict Evaluator vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Semantic Version Range Constraint Solver & Conflict Evaluator vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Semantic Version Range Constraint Solver & Conflict Evaluator vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Semantic Version Range Constraint Solver & Conflict Evaluator vs Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Semantic Version Range Constraint Solver & Conflict Evaluator vs Cascading Multi-Source Configuration Resolver with Immutability Freezing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Semantic Version Range Constraint Solver & Conflict Evaluator vs Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper)."
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-14",
+      "family_name": "Bounded Memory Arena with Chunk Allocation Bitmasks",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Memory Arena with Chunk Allocation Bitmasks vs Linear Pipeline with Backward Compatibility Fallback)."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Memory Arena with Chunk Allocation Bitmasks vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Memory Arena with Chunk Allocation Bitmasks vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Memory Arena with Chunk Allocation Bitmasks vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Memory Arena with Chunk Allocation Bitmasks vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Memory Arena with Chunk Allocation Bitmasks vs Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Memory Arena with Chunk Allocation Bitmasks vs Cascading Multi-Source Configuration Resolver with Immutability Freezing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bounded Memory Arena with Chunk Allocation Bitmasks vs Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper)."
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-15",
+      "family_name": "Bit-Packed Binary Message Framing with Protocol Flag Envelopes",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bit-Packed Binary Message Framing with Protocol Flag Envelopes vs Linear Pipeline with Backward Compatibility Fallback)."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bit-Packed Binary Message Framing with Protocol Flag Envelopes vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bit-Packed Binary Message Framing with Protocol Flag Envelopes vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bit-Packed Binary Message Framing with Protocol Flag Envelopes vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bit-Packed Binary Message Framing with Protocol Flag Envelopes vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Candidate 26 is circular ring buffer; FAM-15 is binary header bit-packed flag unpacking and checksum validation."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bit-Packed Binary Message Framing with Protocol Flag Envelopes vs Cascading Multi-Source Configuration Resolver with Immutability Freezing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bit-Packed Binary Message Framing with Protocol Flag Envelopes vs Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper)."
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-16",
+      "family_name": "URL Route Trie Parser with Parameter Extraction & Normalization",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (URL Route Trie Parser with Parameter Extraction & Normalization vs Linear Pipeline with Backward Compatibility Fallback)."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (URL Route Trie Parser with Parameter Extraction & Normalization vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (URL Route Trie Parser with Parameter Extraction & Normalization vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (URL Route Trie Parser with Parameter Extraction & Normalization vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (URL Route Trie Parser with Parameter Extraction & Normalization vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (URL Route Trie Parser with Parameter Extraction & Normalization vs Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (URL Route Trie Parser with Parameter Extraction & Normalization vs Cascading Multi-Source Configuration Resolver with Immutability Freezing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (URL Route Trie Parser with Parameter Extraction & Normalization vs Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper)."
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-17",
+      "family_name": "Cryptographic Hash Chain Authenticator with Merkle Path Verification",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Cryptographic Hash Chain Authenticator with Merkle Path Verification vs Linear Pipeline with Backward Compatibility Fallback)."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Cryptographic Hash Chain Authenticator with Merkle Path Verification vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Cryptographic Hash Chain Authenticator with Merkle Path Verification vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Cryptographic Hash Chain Authenticator with Merkle Path Verification vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Cryptographic Hash Chain Authenticator with Merkle Path Verification vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Cryptographic Hash Chain Authenticator with Merkle Path Verification vs Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Cryptographic Hash Chain Authenticator with Merkle Path Verification vs Cascading Multi-Source Configuration Resolver with Immutability Freezing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Cryptographic Hash Chain Authenticator with Merkle Path Verification vs Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper)."
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-18",
+      "family_name": "Bi-Directional Key-Value Map with Injective Inversion Guard",
+      "pair_comparisons": [
+        {
+          "existing_candidate_id": "p8e-candidate-01",
+          "existing_archetype": "Linear Pipeline with Backward Compatibility Fallback",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bi-Directional Key-Value Map with Injective Inversion Guard vs Linear Pipeline with Backward Compatibility Fallback)."
+        },
+        {
+          "existing_candidate_id": "p8e-candidate-02",
+          "existing_archetype": "Fan-Out Event Subscription Filtering with Priority Ordering",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bi-Directional Key-Value Map with Injective Inversion Guard vs Fan-Out Event Subscription Filtering with Priority Ordering)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-07",
+          "existing_archetype": "Event Subscription Filter Routing with Priority Dispatch",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bi-Directional Key-Value Map with Injective Inversion Guard vs Event Subscription Filter Routing with Priority Dispatch)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-08",
+          "existing_archetype": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bi-Directional Key-Value Map with Injective Inversion Guard vs Streaming Telemetry Aggregator with Quantiles and Tag Dimensions)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-16",
+          "existing_archetype": "Token Bucket Rate Limiter with Sliding Window Spike Smoothing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bi-Directional Key-Value Map with Injective Inversion Guard vs Token Bucket Rate Limiter with Sliding Window Spike Smoothing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-26",
+          "existing_archetype": "Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bi-Directional Key-Value Map with Injective Inversion Guard vs Bounded Circular Ring-Buffer with Watermarks & Backpressure Signaling)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-27",
+          "existing_archetype": "Cascading Multi-Source Configuration Resolver with Immutability Freezing",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bi-Directional Key-Value Map with Injective Inversion Guard vs Cascading Multi-Source Configuration Resolver with Immutability Freezing)."
+        },
+        {
+          "existing_candidate_id": "p8e-calibration-28",
+          "existing_archetype": "Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper",
+          "relationship": "DISTINCT",
+          "distinction_mechanism": "Completely orthogonal problem domain and structural mechanism (Bi-Directional Key-Value Map with Injective Inversion Guard vs Lease-Based Resource Pool with Ownership Tokens & Orphan Reaper)."
+        }
+      ]
+    }
+  ]
+}

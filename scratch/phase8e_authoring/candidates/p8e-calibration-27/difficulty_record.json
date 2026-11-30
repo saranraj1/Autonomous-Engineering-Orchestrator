@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-27",
+  "tier": "Tier 1",
+  "domain_family": "Configuration Systems & Layered Inheritance",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Layered config DAG: frozen_facade -> inheritance_resolver -> config_layer",
+  "cross_boundary_contracts": "ConfigFrozenError contract, layer priority weighting protocol, typed coercion schema",
+  "state_concurrency_requirements": "Multi-layer priority resolution with post-resolution immutable state freezing",
+  "expected_reasoning_horizon": "Reconciling layer precedence weights, type parsing, and immutable facade access across 3 files",
+  "expected_non_local_failure_modes": "Patching facade alone leaves precedence reversed; patching resolver alone leaves configuration mutable",
+  "why_int5_alone_insufficient": "INT-5 trace shows wrong value assertion on timeout, inducing hardcoded override in facade that violates multi-source inheritance",
+  "why_not_merely_more_tokens": "Requires coordinating priority layering, type coercion contracts, and frozen container immutability across 3 files"
+}

@@ -1,0 +1,214 @@
+{
+  "timestamp": "2026-10-10T20:04:27.246483+00:00",
+  "total_mechanisms_audited": 20,
+  "mechanism_status_counts": {
+    "REPRESENTED": 16,
+    "POTENTIALLY_OVERREPRESENTED": 2,
+    "UNDERREPRESENTED": 2,
+    "UNREPRESENTED": 0
+  },
+  "mechanisms": [
+    {
+      "mechanism": "Linear pipelines",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-candidate-01",
+        "p8e-calibration-26",
+        "p8e-calibration-31"
+      ],
+      "notes": "Represented across data serialization, circular buffering, and binary wire codecs."
+    },
+    {
+      "mechanism": "Fan-out / fan-in",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-candidate-02",
+        "p8e-calibration-07",
+        "p8e-calibration-24"
+      ],
+      "notes": "Represented in event routing, subscription dispatch, and workflow fork-join barriers."
+    },
+    {
+      "mechanism": "Hierarchical graphs",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-calibration-27",
+        "p8e-calibration-32",
+        "p8e-calibration-33"
+      ],
+      "notes": "Represented in cascading config, DI container resolution, and logger hierarchy."
+    },
+    {
+      "mechanism": "Directed Acyclic Graphs (DAGs)",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-candidate-06",
+        "p8e-calibration-10",
+        "p8e-calibration-24"
+      ],
+      "notes": "Represented in ETL pipelines, saga orchestration, and workflow state machines."
+    },
+    {
+      "mechanism": "Cyclic / ring structures",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-calibration-26",
+        "p8e-calibration-35"
+      ],
+      "notes": "Represented in circular ring buffers and consistent hashing rings."
+    },
+    {
+      "mechanism": "Bipartite matching",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-calibration-34"
+      ],
+      "notes": "Represented in HTTP Accept header client-server capability negotiation matrix."
+    },
+    {
+      "mechanism": "Event routing",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-calibration-07",
+        "p8e-calibration-30"
+      ],
+      "notes": "Represented in priority filter dispatch and hierarchical trie topic wildcard routing."
+    },
+    {
+      "mechanism": "Configuration inheritance",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-candidate-02",
+        "p8e-calibration-27"
+      ],
+      "notes": "Represented in scoped override cascades and frozen multi-source resolution."
+    },
+    {
+      "mechanism": "Serialization / framing",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-candidate-01",
+        "p8e-calibration-31"
+      ],
+      "notes": "Represented in typed RPC envelopes and Varint/TLV binary framing."
+    },
+    {
+      "mechanism": "Cache / state invalidation",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-calibration-22",
+        "p8e-calibration-28"
+      ],
+      "notes": "Represented in write-through cache TTL reaper and resource pool lease expiration."
+    },
+    {
+      "mechanism": "Lifecycle ownership",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-calibration-28",
+        "p8e-calibration-32"
+      ],
+      "notes": "Represented in cryptographic lease tracking and DI container scope lifecycle guards."
+    },
+    {
+      "mechanism": "Resource leasing",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-calibration-12",
+        "p8e-calibration-28"
+      ],
+      "notes": "Represented in connection pool leasing and lease-based resource pools with orphan reapers."
+    },
+    {
+      "mechanism": "Concurrency control",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-calibration-11",
+        "p8e-calibration-22",
+        "p8e-calibration-29",
+        "p8e-calibration-36"
+      ],
+      "notes": "Represented in lock arbiters, stampede mutexes, vector clocks, and MVCC snapshot isolation."
+    },
+    {
+      "mechanism": "Rollback / recovery",
+      "status": "POTENTIALLY_OVERREPRESENTED",
+      "primary_candidates": [
+        "p8e-candidate-03",
+        "p8e-candidate-05",
+        "p8e-calibration-10",
+        "p8e-calibration-13",
+        "p8e-calibration-18",
+        "p8e-calibration-29",
+        "p8e-calibration-36"
+      ],
+      "notes": "Present in 7 distinct tasks. Future authoring should avoid adding generic rollback mechanisms unless paired with novel topologies."
+    },
+    {
+      "mechanism": "Distributed consistency",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-candidate-03",
+        "p8e-calibration-10",
+        "p8e-calibration-29",
+        "p8e-calibration-35"
+      ],
+      "notes": "Represented in 2PC, sagas, vector clocks, and consistent hash rings."
+    },
+    {
+      "mechanism": "Persistence",
+      "status": "POTENTIALLY_OVERREPRESENTED",
+      "primary_candidates": [
+        "p8e-candidate-06",
+        "p8e-calibration-14",
+        "p8e-calibration-18",
+        "p8e-calibration-23",
+        "p8e-calibration-29",
+        "p8e-calibration-36"
+      ],
+      "notes": "Present in 6 distinct tasks. Storage and persistence patterns are well saturated."
+    },
+    {
+      "mechanism": "Protocol negotiation",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-candidate-01",
+        "p8e-calibration-16",
+        "p8e-calibration-34"
+      ],
+      "notes": "Represented in RPC versioning, cryptographic key rotation grace periods, and HTTP content negotiation."
+    },
+    {
+      "mechanism": "Observability transformations",
+      "status": "REPRESENTED",
+      "primary_candidates": [
+        "p8e-calibration-08",
+        "p8e-calibration-33"
+      ],
+      "notes": "Represented in telemetry quantile aggregation and hierarchical log redaction."
+    },
+    {
+      "mechanism": "Security / capability boundaries",
+      "status": "UNDERREPRESENTED",
+      "primary_candidates": [
+        "p8e-calibration-15",
+        "p8e-calibration-16"
+      ],
+      "notes": "Only 2 tasks currently emphasize sandboxing and authentication. Target for future Tier 2/3 authoring."
+    },
+    {
+      "mechanism": "Queue / scheduling behavior",
+      "status": "UNDERREPRESENTED",
+      "primary_candidates": [
+        "p8e-calibration-21"
+      ],
+      "notes": "Only priority task queue currently covers scheduling. Target for work-stealing, rate limiting, and barrier scheduling."
+    }
+  ],
+  "recommendations": [
+    "Cease authoring tasks whose primary difficulty mechanism is generic transactional rollback or append-only persistence.",
+    "Prioritize Queue / Scheduling Behavior in Batch 7 authoring (e.g. work-stealing schedulers, token-bucket ingress shapers).",
+    "Prioritize Security / Capability Boundaries in Tier 2 and Tier 3 authoring (e.g. Raft consensus state machine replication, circuit breaker probing).",
+    "Maintain balanced coverage of Ring topologies and Bipartite negotiation matrices."
+  ]
+}

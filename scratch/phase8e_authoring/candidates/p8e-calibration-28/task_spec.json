@@ -1,0 +1,47 @@
+{
+  "task_id": "p8e-calibration-28",
+  "title": "Lease-Based Resource Pool with Ownership Token Tracking and Orphan Reaper",
+  "tier": "Tier 1",
+  "domain_family": "Resource Management & Lifecycle Ownership",
+  "description": "Implement lease-based resource pool coordinator with cryptographic ownership tokens, unauthorized release protection, and orphan handle reaper.",
+  "acceptance_criteria": [
+    "Resources are allocated under cryptographic ownership tokens and restored upon authorized release",
+    "Expired unreleased leases are automatically reclaimed by periodic orphan reaper sweeps"
+  ],
+  "invariant_criteria": [
+    "Attempting to release a resource with an invalid or foreign token raises UnauthorizedReleaseError",
+    "Resources with active leases cannot be stolen or released by unauthorized callers"
+  ],
+  "initial_file_hashes": {
+    "src/ownership_token.py": "997d551fec18e711b679fe0482b128e9cdc697b2eec201cfdb8136c26f60e031",
+    "src/orphan_reaper.py": "dc80460a78577f14ef7172515f20be53eb6d51b10b779b550d38c31611181681",
+    "src/leased_resource_pool.py": "53777db9620f8c6310a6d4ea2a86c6fec70ff3aa3c04e33e95c48c3ee7ef9b77"
+  },
+  "reference_file_hashes": {
+    "src/ownership_token.py": "d287d03e0ae351bf117a956df2d2c3c3494f9e15fe53f8047f46450ee6b9154a",
+    "src/orphan_reaper.py": "a10dba34b9e266cc09867896ed588e10a6a17c2d6fa3046dbcc9f928ee00b39c",
+    "src/leased_resource_pool.py": "27d3b5596fb90993de50b56fb67e42a14a2a0ee8659a915b00256733715cd776"
+  },
+  "test_acceptance_hash": "fc1eb749ca816cefe40d99685336ab2518efe52907ba04885e77e2b1e14cad8c",
+  "test_invariants_hash": "3694c4500e5578c9bac78dc4a6bc17a0a73ac1e25a92cd5cc29cd70e57f70e64",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/leased_resource_pool.py",
+    "src/orphan_reaper.py",
+    "src/ownership_token.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-28",
+    "tier": "Tier 1",
+    "domain_family": "Resource Management & Lifecycle Ownership",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Resource management topology: leased_resource_pool -> (orphan_reaper, ownership_token)",
+    "cross_boundary_contracts": "UnauthorizedReleaseError contract, OwnershipToken identity validation, OrphanReaper sweep protocol",
+    "state_concurrency_requirements": "Lease ownership state tracking coordinated with temporal expiration reaper reclamation",
+    "expected_reasoning_horizon": "Synchronizing lease ownership tokens, expiration check logic, and reaper sweep cleanup across 3 files",
+    "expected_non_local_failure_modes": "Patching pool without token verification allows unauthorized handle releases; patching reaper alone leaves pool state inconsistent",
+    "why_int5_alone_insufficient": "INT-5 localized trace only indicates UnauthorizedReleaseError assertion failure, inducing local bypass in pool that drops ownership token security",
+    "why_not_merely_more_tokens": "Requires coordinating cryptographic ownership tokens, temporal lease expiration math, and orphan handle reaping across 3 files"
+  }
+}

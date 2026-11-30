@@ -1,0 +1,151 @@
+{
+  "report_id": "P8E10-GOV31-REG-01",
+  "title": "Phase 8E.10-GOV.3.1 Consolidated Regression & Verification Results",
+  "timestamp_utc": "2026-10-12T04:41:29.966466+00:00",
+  "protocol": "Phase-8.2-Hardened",
+  "protocol_version": "1.2.0-PREREGISTERED-LOCKED",
+  "governance_status": "GATE_SECURITY_REVIEW_BLOCKED",
+  "batch_8_authoring": "STRICTLY_BLOCKED",
+  "summary": {
+    "suites_total": 9,
+    "suites_passed": 9,
+    "suites_failed": 0,
+    "total_tests_tracked": 107,
+    "total_tests_passed": 107,
+    "total_tests_failed": 0,
+    "all_suites_passed": true,
+    "total_duration_seconds": 11.396
+  },
+  "suites": [
+    {
+      "suite_id": "BASE-SUITE",
+      "name": "Original Phase 8E.10 Authorization Gate Tests",
+      "script": "test_authorization_gate.py",
+      "suite_type": "unit_and_integration",
+      "exit_code": 0,
+      "status": "PASSED",
+      "duration_seconds": 1.099,
+      "expected_tests": 11,
+      "stdout_summary": [
+        "",
+        "======================================================================",
+        "ALL REQUIRED NEGATIVE TESTS PASSED STRICTLY."
+      ]
+    },
+    {
+      "suite_id": "ADV-V2-SUITE",
+      "name": "Phase 8E.10-GOV.2 Adversarial Test Suite v2",
+      "script": "test_authorization_gate_adversarial_v2.py",
+      "suite_type": "adversarial_redteam",
+      "exit_code": 0,
+      "status": "PASSED",
+      "duration_seconds": 2.143,
+      "expected_tests": 25,
+      "stdout_summary": [
+        "",
+        "================================================================================",
+        "ALL 25 ADVERSARIAL ATTACK SCENARIOS STRICTLY BLOCKED (100% PASS)."
+      ]
+    },
+    {
+      "suite_id": "GOV3-TOCTOU-COMMIT",
+      "name": "Phase 8E.10-GOV.3 TOCTOU & Commit Integrity Tests",
+      "script": "test_gov3_toctou_and_commit.py",
+      "suite_type": "toctou_and_commit",
+      "exit_code": 0,
+      "status": "PASSED",
+      "duration_seconds": 0.89,
+      "expected_tests": 7,
+      "stdout_summary": [
+        "Executed 7 tests: 7 passed, 0 failed.",
+        "Results written to scratch/phase8e_authoring/reports/phase8e10gov3_tocou_and_commit_tests.json"
+      ]
+    },
+    {
+      "suite_id": "GOV3-REV-ROLLBACK",
+      "name": "Phase 8E.10-GOV.3 Revocation & Rollback Verification Tests",
+      "script": "test_gov3_revocation_rollback.py",
+      "suite_type": "revocation_integrity",
+      "exit_code": 0,
+      "status": "PASSED",
+      "duration_seconds": 0.92,
+      "expected_tests": 10,
+      "stdout_summary": [
+        "Executed 10 revocation tests: 10 passed, 0 failed.",
+        "Results written to scratch/phase8e_authoring/reports/phase8e10gov3_revocation_rollback_tests.json"
+      ]
+    },
+    {
+      "suite_id": "GOV3-ADV-REVAL",
+      "name": "Phase 8E.10-GOV.3 Adversarial Revalidation Suite",
+      "script": "test_gov3_adversarial_revalidation.py",
+      "suite_type": "adversarial_revalidation",
+      "exit_code": 0,
+      "status": "PASSED",
+      "duration_seconds": 0.2,
+      "expected_tests": 25,
+      "stdout_summary": [
+        "Revalidated 25 adversarial scenarios.",
+        "Verified Sound: 22, Qualified: 2, Gaps: 1",
+        "Archived report to scratch/phase8e_authoring/reports/phase8e10gov3_adversarial_test_revalidation.json"
+      ]
+    },
+    {
+      "suite_id": "GOV31-BOUNDARY",
+      "name": "Phase 8E.10-GOV.3.1 Authoring Boundary Direct-Bypass Verification",
+      "script": "test_gov31_authoring_boundary.py",
+      "suite_type": "boundary_bypass_verification",
+      "exit_code": 0,
+      "status": "PASSED",
+      "duration_seconds": 2.547,
+      "expected_tests": 7,
+      "stdout_summary": [
+        "Executed 7 authoring boundary tests.",
+        "Vulnerability GOV3-F01 confirmed open across 7 builder entrypoints.",
+        "Results saved to scratch\\phase8e_authoring\\reports\\phase8e10gov31_authoring_boundary_tests.json"
+      ]
+    },
+    {
+      "suite_id": "GOV31-REV-ROLLBACK",
+      "name": "Phase 8E.10-GOV.3.1 Signed Checkpoint & Rollback Resistance Suite",
+      "script": "test_gov31_revocation_rollback.py",
+      "suite_type": "checkpoint_and_rollback",
+      "exit_code": 0,
+      "status": "PASSED",
+      "duration_seconds": 1.582,
+      "expected_tests": 10,
+      "stdout_summary": [
+        "Executed 10 revocation rollback tests: 10 passed, 0 failed.",
+        "Results saved to scratch\\phase8e_authoring\\reports\\phase8e10gov31_revocation_rollback_tests.json"
+      ]
+    },
+    {
+      "suite_id": "GOV31-BATCH-COMMIT",
+      "name": "Phase 8E.10-GOV.3.1 Transactional Batch Commit & Atomic Rollback Suite",
+      "script": "test_gov31_batch_commit.py",
+      "suite_type": "batch_commit_rollback",
+      "exit_code": 0,
+      "status": "PASSED",
+      "duration_seconds": 0.463,
+      "expected_tests": 5,
+      "stdout_summary": [
+        "Executed 5 batch commit tests: 5 passed, 0 failed.",
+        "Results saved to scratch\\phase8e_authoring\\reports\\phase8e10gov31_batch_commit_tests.json"
+      ]
+    },
+    {
+      "suite_id": "GOV31-CONCURRENCY",
+      "name": "Phase 8E.10-GOV.3.1 Inter-Process Concurrency & Lock Recovery Suite",
+      "script": "test_gov31_concurrency.py",
+      "suite_type": "concurrency_and_locking",
+      "exit_code": 0,
+      "status": "PASSED",
+      "duration_seconds": 1.549,
+      "expected_tests": 7,
+      "stdout_summary": [
+        "Executed 7 concurrency tests: 7 passed, 0 failed.",
+        "Results saved to C:\\Production level projects\\autonomous engineering orchestrator\\scratch\\phase8e_authoring\\reports\\phase8e10gov31_concurrency_tests.json"
+      ]
+    }
+  ]
+}

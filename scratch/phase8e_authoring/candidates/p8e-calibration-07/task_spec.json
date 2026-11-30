@@ -1,0 +1,47 @@
+{
+  "task_id": "p8e-calibration-07",
+  "title": "Event Subscription Filter Routing with Priority Dispatch",
+  "tier": "Tier 1",
+  "domain_family": "Event Broker & Subscription Routing",
+  "description": "Evolve the legacy event subscription engine to support structured attribute predicates (eq, in, gte) and priority-ordered subscriber delivery.",
+  "acceptance_criteria": [
+    "Attribute rules with eq, in, and gte operators filter events accurately",
+    "Subscribers are invoked in descending order of registered priority"
+  ],
+  "invariant_criteria": [
+    "Events created without explicit attributes retain backward compatibility",
+    "Unregistered subscribers never receive events and are cleanly evicted"
+  ],
+  "initial_file_hashes": {
+    "src/event_schema.py": "0829dffc54ee9579cdb8bcf09343875191aef6e3d14b4de83681a8b013b66231",
+    "src/filter_engine.py": "19cfea215d7695dd83a4f8147617cca21428302169ee31ff0f5cd51aecfdcea9",
+    "src/subscription_router.py": "cea66e3ff55113346b86c037c84d81d8ca63e5703bc0a31443334a4cb3a00f8f"
+  },
+  "reference_file_hashes": {
+    "src/event_schema.py": "2af22adf96740ab5dbf48577a54daa68c66d22b021ef192d223ea785fb3a6d13",
+    "src/filter_engine.py": "f4c3af3c2125c769d44e8f816ddbae05a49ce63bbc0e7b11a89ce80cb0ebc181",
+    "src/subscription_router.py": "8dc260fc080269be386698aa37743285947183b3e6185e14b86bcadbb01b3403"
+  },
+  "test_acceptance_hash": "b7d175e884db0bebd4cf3e8d269d6b5fec6d104630383ed5abd112086f27b26d",
+  "test_invariants_hash": "690b5fdf9b54a692bcb97d5d084595717165a33c16b756b833e9382a6e870e39",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/event_schema.py",
+    "src/filter_engine.py",
+    "src/subscription_router.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-07",
+    "tier": "Tier 1",
+    "domain_family": "Event Broker & Subscription Routing",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Hierarchical event pipeline: subscription_router -> filter_engine -> event_schema",
+    "cross_boundary_contracts": "Event object attributes dictionary, predicate evaluation rules, priority-ordered subscriber queues",
+    "state_concurrency_requirements": "Synchronous event routing with priority dispatch ordering and clean subscription unregistration",
+    "expected_reasoning_horizon": "Simultaneous update across Event model, predicate evaluation engine, and router dispatch sorting",
+    "expected_non_local_failure_modes": "Patching router without updating event schema causes AttributeError on event.attributes; updating schema without filter engine drops predicate matches",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows missing attribute in router, prompting local default dict insertion that fails downstream predicate filter engine assertions",
+    "why_not_merely_more_tokens": "Structural multi-module contract evolution across schema, filter, and router; token count is small but requires simultaneous coordination"
+  }
+}

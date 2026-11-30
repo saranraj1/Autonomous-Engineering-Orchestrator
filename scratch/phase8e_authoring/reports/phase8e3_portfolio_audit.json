@@ -1,0 +1,1302 @@
+{
+  "audit_version": "1.0.0-Phase8E.3",
+  "total_evaluated": 18,
+  "total_eligible": 15,
+  "total_rejected": 3,
+  "eligible_candidates": [
+    {
+      "candidate_id": "p8e-calibration-07",
+      "title": "Event Subscription Filter Routing with Priority Dispatch",
+      "tier": "Tier 1",
+      "domain_family": "Event Broker & Subscription Routing",
+      "affected_files_count": 3,
+      "relevant_modules_count": 3,
+      "dependency_graph_characteristics": "Hierarchical event pipeline: subscription_router -> filter_engine -> event_schema",
+      "cross_boundary_contracts": "Event object attributes dictionary, predicate evaluation rules, priority-ordered subscriber queues",
+      "state_concurrency_requirements": "Synchronous event routing with priority dispatch ordering and clean subscription unregistration",
+      "expected_reasoning_horizon": "Simultaneous update across Event model, predicate evaluation engine, and router dispatch sorting",
+      "expected_non_local_failure_modes": "Patching router without updating event schema causes AttributeError on event.attributes; updating schema without filter engine drops predicate matches",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows missing attribute in router, prompting local default dict insertion that fails downstream predicate filter engine assertions",
+      "why_not_merely_more_tokens": "Structural multi-module contract evolution across schema, filter, and router; token count is small but requires simultaneous coordination",
+      "target_files": [
+        "src/event_schema.py",
+        "src/filter_engine.py",
+        "src/subscription_router.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "Attribute rules with eq, in, and gte operators filter events accurately",
+          "Subscribers are invoked in descending order of registered priority"
+        ],
+        "invariant_criteria": [
+          "Events created without explicit attributes retain backward compatibility",
+          "Unregistered subscribers never receive events and are cleanly evicted"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "6e69902320e986b05139a7f199c0fcb4692789491695d975c3ffd0447eb13bde",
+      "manifest_hash": "f67fb9c23c7a57e9b5700d98e379fb9571b74dd89a8e8d1c603fdaa9f4a71cc8"
+    },
+    {
+      "candidate_id": "p8e-calibration-08",
+      "title": "Streaming Telemetry Aggregator with Quantiles and Tag Dimensions",
+      "tier": "Tier 1",
+      "domain_family": "Observability & Streaming Metrics",
+      "affected_files_count": 3,
+      "relevant_modules_count": 3,
+      "dependency_graph_characteristics": "Stream aggregation graph: telemetry_collector -> window_bucket -> metric_types",
+      "cross_boundary_contracts": "MetricPoint and AggregatedMetric dataclass schemas, fixed window division, quantile and tag calculation",
+      "state_concurrency_requirements": "Sequential time series sample insertion with window boundary closure and late-arrival filtering",
+      "expected_reasoning_horizon": "Reconciling summary dataclass fields, bucket sample retention, and collector tag grouping",
+      "expected_non_local_failure_modes": "Collector tags aggregation fails if AggregatedMetric is not updated with tag metadata; percentiles fail if window bucket does not retain sample values",
+      "why_int5_alone_insufficient": "INT-5 localized traceback highlights missing p95 field in AggregatedMetric, prompting a fake static field without implementing sample sorting in window_bucket",
+      "why_not_merely_more_tokens": "Tightly coupled stream aggregation contract requiring coordinated updates across data models, bucketing algorithms, and collection orchestrator",
+      "target_files": [
+        "src/metric_types.py",
+        "src/window_bucket.py",
+        "src/telemetry_collector.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "Aggregated metrics compute min, max, count, sum, and p95 correctly",
+          "Tag dimensions group metrics into isolated time-window buckets"
+        ],
+        "invariant_criteria": [
+          "Metrics arriving beyond late-arrival grace period are safely dropped",
+          "Flushing empty or newly initialized collector produces zero aggregations"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "d52087820331410698be93a199773b0c522101a189ce0ae414dca5ccd30c2f6a",
+      "manifest_hash": "387d2ec552bbb0ab2216c8bcb5a30dd704e21898be41f61dba6c52b14103e43a"
+    },
+    {
+      "candidate_id": "p8e-calibration-10",
+      "title": "Two-Phase Saga Orchestrator with Topological Compensation",
+      "tier": "Tier 2",
+      "domain_family": "Distributed Transactions & Sagas",
+      "affected_files_count": 4,
+      "relevant_modules_count": 4,
+      "dependency_graph_characteristics": "Saga orchestration graph: job_orchestrator -> compensation_journal -> task_worker -> job_state",
+      "cross_boundary_contracts": "Job and Step states (COMPENSATING, COMPENSATED), Journal inverse compensation registry, topological rollback",
+      "state_concurrency_requirements": "Sequential multi-step workflow execution with failover to reverse-order compensation and idempotent retries",
+      "expected_reasoning_horizon": "Coordinating failure detection in orchestrator with inverse action persistence in journal and state tracking",
+      "expected_non_local_failure_modes": "Failure in task worker leaves upstream step effects active if journal does not record compensations; orchestrator crashes if compensation state transitions are not defined",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows the step 3 execution exception, leading to a try-except in the worker that suppresses the failure without triggering rollback of steps 1 and 2",
+      "why_not_merely_more_tokens": "Requires implementing a four-component distributed saga pattern with topological compensation semantics",
+      "target_files": [
+        "src/job_state.py",
+        "src/compensation_journal.py",
+        "src/task_worker.py",
+        "src/job_orchestrator.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "Failed workflow triggers compensation of previous completed steps in exact reverse order",
+          "Successful workflow marks COMPLETED without invoking undo routines"
+        ],
+        "invariant_criteria": [
+          "An unhandled error inside a compensation step sets job state to COMPENSATION_FAILED",
+          "An empty worker list completes immediately with valid COMPLETED state"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "740b2a2e7405ec3be696852439d46c53e217071871928290e3b20c468aa4856f",
+      "manifest_hash": "2161cdf8b089645b866b9fcdeef002f275f13ba2662c94630d622dc391079330"
+    },
+    {
+      "candidate_id": "p8e-calibration-11",
+      "title": "Hierarchical Lock Arbiter with Cycle-Based Deadlock Detection",
+      "tier": "Tier 2",
+      "domain_family": "Concurrency Control & Deadlock Prevention",
+      "affected_files_count": 4,
+      "relevant_modules_count": 4,
+      "dependency_graph_characteristics": "Lock arbitration graph: arbiter -> wait_for_detector -> lock_grant -> resource_graph",
+      "cross_boundary_contracts": "SHARED and EXCLUSIVE lock grant semantics, wait-for cycle graph detection, victim transaction abort",
+      "state_concurrency_requirements": "Concurrent multi-transaction lock acquisition, non-blocking shared reads, mutual exclusion on writes, and cycle abort",
+      "expected_reasoning_horizon": "Integrating shared/exclusive lock compatibility with dependency graph cycle detection in the arbiter",
+      "expected_non_local_failure_modes": "Granting lock without checking wait-for graph causes deadlock; patching arbiter without shared lock support in lock_grant causes read-read concurrency blocks",
+      "why_int5_alone_insufficient": "INT-5 localized traceback shows deadlock timeout; patching arbiter to simply grant all locks violates mutual exclusion invariants on shared/exclusive modes",
+      "why_not_merely_more_tokens": "Requires formal multi-resource concurrency coordinator with Tarjan/DFS cycle detection and grant mode tables",
+      "target_files": [
+        "src/resource_graph.py",
+        "src/lock_grant.py",
+        "src/wait_for_detector.py",
+        "src/arbiter.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "Shared read locks can be concurrently acquired while exclusive locks enforce mutual exclusion",
+          "Circular dependencies in wait-for graph trigger DeadlockException and abort victim transaction"
+        ],
+        "invariant_criteria": [
+          "An exclusive lock denies both shared and exclusive concurrent acquisition attempts",
+          "Releasing all active locks on a resource restores immediate availability for new acquisitions"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "55409b4cf068a69abd5c2f63e4b84d23fcc1fa0f1c38b21c57583479eb93d496",
+      "manifest_hash": "5f8f4b4509400933b7effb32371c0f70006353862e1b0e026165c8e14f635c3e"
+    },
+    {
+      "candidate_id": "p8e-calibration-12",
+      "title": "Resilient Connection Pool with Circuit Breaker and Graceful Drain",
+      "tier": "Tier 2",
+      "domain_family": "Resilient Connection Management & Fault Tolerance",
+      "affected_files_count": 4,
+      "relevant_modules_count": 4,
+      "dependency_graph_characteristics": "Stateful pool architecture: connection_pool -> health_monitor -> circuit_breaker -> connection_state",
+      "cross_boundary_contracts": "ConnectionState lifecycle enum, CircuitBreaker state transitions (CLOSED, OPEN, HALF_OPEN), graceful drain timeout",
+      "state_concurrency_requirements": "Lease borrowing/return, failover to HALF_OPEN canary trial on reset timeout, and non-destructive pool drain",
+      "expected_reasoning_horizon": "Reconciling connection state transitions with circuit breaker trip triggers and graceful drain queuing",
+      "expected_non_local_failure_modes": "Failing to handle HALF_OPEN in circuit breaker permanently locks pool; pool shutdown aborts active leases if drain state is missing in connection_state",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows CircuitBreakerOpenError, leading to an edit that bypasses circuit checking entirely, violating isolation invariants",
+      "why_not_merely_more_tokens": "Requires synchronized coordination of a 4-state lifecycle machine, trip/reset timers, and async drain protocols",
+      "target_files": [
+        "src/connection_state.py",
+        "src/circuit_breaker.py",
+        "src/health_monitor.py",
+        "src/connection_pool.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "Consecutive health failures trip circuit breaker to OPEN, rejecting new acquires until HALF_OPEN reset",
+          "Pool drain marks in-flight leases as DRAINING and blocks new acquires until clean closure"
+        ],
+        "invariant_criteria": [
+          "Pool never allocates more connections than configured max_size limit",
+          "Connections flagged as FAULTY are isolated from normal lease rotation"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "a77a22ce9cd43c691b814c28ee6b2323b95be4a767264619db7d629a42a5e4b6",
+      "manifest_hash": "7c09ff75ce221d41788b9e88e4aae89dc94fbf891dd582919aa02371451a2655"
+    },
+    {
+      "candidate_id": "p8e-calibration-13",
+      "title": "Bi-Directional Schema Evolution with Dual-Writing and Divergence Guard",
+      "tier": "Tier 3",
+      "domain_family": "Schema Evolution & Dual-Write Systems",
+      "affected_files_count": 5,
+      "relevant_modules_count": 5,
+      "dependency_graph_characteristics": "Dual-write facade pattern: schema_facade -> dual_writer -> migration_adapter -> (v1_schema, v2_schema)",
+      "cross_boundary_contracts": "Bi-directional V1/V2 schema conversion contracts, dual-write divergence detection, unified query facade",
+      "state_concurrency_requirements": "Dual-write consistency across shadow storage, divergence logging, and transparent cross-version queries",
+      "expected_reasoning_horizon": "Reconciling multi-module schema mapping with dual-store divergence detection and unified client facades",
+      "expected_non_local_failure_modes": "V1->V2 transform without bi-directional V2->V1 breaks dual-writing; patching facade alone leaves data store inconsistent",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows missing last_name in V2 adapter; patching V2 alone fails when dual_writer attempts V2->V1 backward synchronization",
+      "why_not_merely_more_tokens": "Requires synchronized coordination of 5 distinct modules supporting loss-less bi-directional schema evolution",
+      "target_files": [
+        "src/v1_schema.py",
+        "src/v2_schema.py",
+        "src/migration_adapter.py",
+        "src/dual_writer.py",
+        "src/schema_facade.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "Writes to legacy V1 schema automatically populate modern V2 schema and vice-versa",
+          "Clients querying V1 or V2 retrieve accurate synthesized representations across both stores"
+        ],
+        "invariant_criteria": [
+          "Single-word names and partial addresses are handled without indexing exceptions",
+          "Dual-writer maintains zero divergence during valid cross-version mutations"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "be18073b9ecb18d91e184c041fc709029261444467cbcd79a081e4bc8bc79f68",
+      "manifest_hash": "37b3fa61d6c1d3dcc6060bcdfd42b171006ea7b7036d4cdc699a577cda05ad40"
+    },
+    {
+      "candidate_id": "p8e-calibration-14",
+      "title": "Event Sourcing Aggregate with Snapshot Checkpointing and Concurrency Guard",
+      "tier": "Tier 3",
+      "domain_family": "Event Sourcing & CQRS Projections",
+      "affected_files_count": 5,
+      "relevant_modules_count": 5,
+      "dependency_graph_characteristics": "CQRS pipeline: aggregate_root -> projection_engine -> snapshot_manager -> event_store -> event_envelope",
+      "cross_boundary_contracts": "Versioned EventEnvelope schema, optimistic concurrency sequence checking, snapshot checkpoints, state reconstitution",
+      "state_concurrency_requirements": "Strict monotonically increasing sequence numbers, conflict rejection, and snapshot-bounded event replay",
+      "expected_reasoning_horizon": "Reconciling sequence validation across event store, snapshot persistence, and domain aggregate business logic",
+      "expected_non_local_failure_modes": "Snapshot manager missing sequence check causes duplicate event replay; event store missing sequence lock allows conflicting writes",
+      "why_int5_alone_insufficient": "INT-5 localized traceback highlights balance mismatch during replay, tempting an in-place mutation in the aggregate without fixing replay boundary in projection_engine",
+      "why_not_merely_more_tokens": "Requires multi-component consistency across event envelope, store concurrency, snapshot manager, projection engine, and domain aggregate",
+      "target_files": [
+        "src/event_envelope.py",
+        "src/event_store.py",
+        "src/snapshot_manager.py",
+        "src/projection_engine.py",
+        "src/aggregate_root.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "Aggregates can be reconstituted from snapshot checkpoints plus forward-replayed events",
+          "Event store raises ConcurrencyConflictError when appending events with out-of-order sequence numbers"
+        ],
+        "invariant_criteria": [
+          "Business rule violations (insufficient funds, frozen account) abort without corrupting sequence numbers",
+          "Reconstituted aggregate state precisely matches uninterrupted active execution state"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "ac8c190b2cd5825546d815f027c6495b7e5284c21fb3e95635a36ca6289e2517",
+      "manifest_hash": "7b2b38e53bcebf82252213f996374eec6a3b33d424b84b1921be0552746d4280"
+    },
+    {
+      "candidate_id": "p8e-calibration-15",
+      "title": "Plugin Extension System with Least-Privilege Sandboxing and Leak Guard",
+      "tier": "Tier 3",
+      "domain_family": "Plugin Architecture & Capability Sandboxing",
+      "affected_files_count": 5,
+      "relevant_modules_count": 5,
+      "dependency_graph_characteristics": "Modular runtime system: extension_manager -> plugin_runtime -> resource_tracker -> sandbox_policy -> plugin_contract",
+      "cross_boundary_contracts": "IPlugin capability declaration, sandbox permission verification, resource leak detection, topological dependency order",
+      "state_concurrency_requirements": "Sandboxed plugin execution with handle tracking, leak audit upon unload, and clean lifecycle teardown",
+      "expected_reasoning_horizon": "Coordinating capability verification with resource handle tracking and dependency resolution across 5 modules",
+      "expected_non_local_failure_modes": "Plugin executes without capability check if sandbox_policy is bypassed; unclosed handles cause leak audit failure if resource_tracker is uncoordinated",
+      "why_int5_alone_insufficient": "INT-5 localized traceback highlights a capability error in runtime, prompting local permission bypass that causes subsequent resource leak detection and lifecycle tests to fail",
+      "why_not_merely_more_tokens": "Requires simultaneous architecture coordination across plugin interfaces, sandbox policies, resource trackers, and extension lifecycles",
+      "target_files": [
+        "src/plugin_contract.py",
+        "src/sandbox_policy.py",
+        "src/resource_tracker.py",
+        "src/plugin_runtime.py",
+        "src/extension_manager.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "Plugins requesting undeclared or system-denied capabilities raise CapabilityDeniedError",
+          "Plugins leaving unclosed resource handles trigger ResourceLeakError on unload"
+        ],
+        "invariant_criteria": [
+          "Plugins with unmet dependencies are blocked from registration with MissingDependencyError",
+          "Plugins performing clean handle closure unload without raising errors"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "3ac983dd176f1884142ad2f26e639370ccc2bd6116eb8158c554bbab9990efc2",
+      "manifest_hash": "e9800ecf8700dc35a380ab0b416dc6866135cad64588eee5d7469cf2c7a75e97"
+    },
+    {
+      "candidate_id": "p8e-calibration-16",
+      "title": "Cryptographic Key Rotation with Versioned Token Verifier",
+      "tier": "Tier 1",
+      "domain_family": "Cryptographic Identity & Security Protocols",
+      "affected_files_count": 3,
+      "relevant_modules_count": 3,
+      "dependency_graph_characteristics": "Hierarchical verification pipeline: auth_validator -> (token_codec, key_vault)",
+      "cross_boundary_contracts": "Versioned token envelope with kid header, KeyVault.get_key(kid) status contract",
+      "state_concurrency_requirements": "Synchronous key rollover with non-destructive status lifecycle (ACTIVE -> RETIRING -> EXPIRED)",
+      "expected_reasoning_horizon": "Simultaneous update across codec header format, validator key resolution, and vault retention logic",
+      "expected_non_local_failure_modes": "Patching validator alone fails because codec does not write kid; patching vault alone fails because validator only reads active_key_id",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows signature mismatch or KeyError in validator, prompting local patch that breaks codec header format",
+      "why_not_merely_more_tokens": "Requires coordinating protocol envelope schema, storage retention states, and cryptographic verification across 3 files",
+      "target_files": [
+        "src/auth_validator.py",
+        "src/key_vault.py",
+        "src/token_codec.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "TokenCodec.encode embeds kid and AuthValidator validates active key tokens",
+          "AuthValidator validates retiring key tokens during rotation grace period"
+        ],
+        "invariant_criteria": [
+          "Tampered token signatures are deterministically rejected with ValueError",
+          "Tokens referencing expired or unknown key identifiers are rejected with ValueError"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "a15f76961618399b9ca1474d652e0fbd2974f85fd88873e185001bc723867b43",
+      "manifest_hash": "d3490686ec1206b65584a03468f41dccb9b6307467f0958d92aa5cc109fe22ac"
+    },
+    {
+      "candidate_id": "p8e-calibration-18",
+      "title": "Zero-Downtime Online Schema Migration with Dual-Column Shadowing and Backfill",
+      "tier": "Tier 3",
+      "domain_family": "Database Migrations & Storage Engines",
+      "affected_files_count": 5,
+      "relevant_modules_count": 5,
+      "dependency_graph_characteristics": "Online migration pipeline: migration_coordinator -> (shadow_writer, backfill_cursor, table_schema, record_codec)",
+      "cross_boundary_contracts": "Schema shadow metadata dictionary, RecordCodec transform contract, MigrationSafetyError protocol",
+      "state_concurrency_requirements": "Concurrent write mirroring, backfill idempotency, multi-phase lifecycle state machine (SHADOW_WRITE -> BACKFILL -> CUTOVER)",
+      "expected_reasoning_horizon": "Synchronizing synchronous dual-write interceptor, asynchronous batch backfill, and strict cutover gate across 5 files",
+      "expected_non_local_failure_modes": "Patching coordinator alone leaves shadow writes unmirrored on update; patching shadow writer alone fails backfill idempotency check",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows MigrationSafetyError or assertion failure in coordinator, hiding the 5-file dual-write coordination requirement",
+      "why_not_merely_more_tokens": "Requires understanding data migration lifecycles, shadow writes, and non-blocking backfill coordination across the entire storage layer",
+      "target_files": [
+        "src/backfill_cursor.py",
+        "src/migration_coordinator.py",
+        "src/record_codec.py",
+        "src/shadow_writer.py",
+        "src/table_schema.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "MigrationCoordinator orchestrates through SHADOW_WRITE, BACKFILL, and CUTOVER phases",
+          "In CUTOVER phase, read_effective_column returns transformed values for all rows"
+        ],
+        "invariant_criteria": [
+          "Cutover is rejected with MigrationSafetyError if backfill is incomplete",
+          "Concurrent live updates take precedence and are not overwritten by backfill"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "19dcaaef35596d3052cc00bbd96deae61c99691fda6c4c28f0d814b1468a84e2",
+      "manifest_hash": "cbb0be1640b6d67866c8ebe74068c6b30dc9c6d7fca0986977966f718223cee4"
+    },
+    {
+      "candidate_id": "p8e-candidate-01",
+      "title": "Async RPC Typed Message Dispatcher Protocol Evolution",
+      "tier": "Tier 1",
+      "domain_family": "API Evolution & Serialization",
+      "affected_files_count": 3,
+      "relevant_modules_count": 3,
+      "dependency_graph_characteristics": "Hierarchical pipeline with shared protocol codec: client -> dispatcher -> codec",
+      "cross_boundary_contracts": "MessageEnvelope dataclass with checksum, dispatch_raw method signature, RPC response envelope",
+      "state_concurrency_requirements": "Synchronous request-response with header checksum verification and message correlation",
+      "expected_reasoning_horizon": "Multi-caller contract synchronization requiring simultaneous envelope updates across client and dispatcher",
+      "expected_non_local_failure_modes": "Local patching of dispatcher leaves client call signature incompatible, causing payload decoding failures",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure in dispatcher, inducing an edit that breaks client compatibility without reconciling shared protocol schema",
+      "why_not_merely_more_tokens": "Difficulty stems from multi-caller contract coupling across 3 separate files, not token length or algorithmic complexity",
+      "target_files": [
+        "src/dispatcher.py",
+        "src/client.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "RPCClient.call must encode typed MessageEnvelope and decode typed reply",
+          "Dispatcher.dispatch_raw must handle MessageEnvelope and return MessageEnvelope"
+        ],
+        "invariant_criteria": [
+          "Corrupt envelopes must be rejected with ValueError during decoding",
+          "Response envelopes must preserve the request message_id exactly"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "8b62461d121a9cb79bab23ad00f137f836364a959d222048b690926f308ab671",
+      "manifest_hash": "1574ad0d2617db99173e9282f74fb0395feca7de19256d3932523b9995d716a8"
+    },
+    {
+      "candidate_id": "p8e-candidate-02",
+      "title": "Hierarchical Config Layer with Dynamic Fallbacks",
+      "tier": "Tier 1",
+      "domain_family": "Configuration Systems",
+      "affected_files_count": 3,
+      "relevant_modules_count": 3,
+      "dependency_graph_characteristics": "Layered config architecture: store depends on loader which validates via schema",
+      "cross_boundary_contracts": "ConfigSchema validation dict, migrate_legacy_keys dictionary mapping, dot-notation path accessor",
+      "state_concurrency_requirements": "Read-heavy runtime store with registered change watchers and atomic dictionary swapping",
+      "expected_reasoning_horizon": "Requires coordinated schema migration in loader and dot-notation lookup traversal in store",
+      "expected_non_local_failure_modes": "Modifying loader alone leaves store unable to resolve dot-notation paths, failing client queries",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows KeyError in store, resulting in a local patch that fails schema validation in loader",
+      "why_not_merely_more_tokens": "Complexity comes from cross-module schema synchronization across loader, schema, and store modules",
+      "target_files": [
+        "src/loader.py",
+        "src/store.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "load_hierarchical_config must migrate legacy flat keys before schema validation",
+          "ConfigStore.get must resolve nested dot-notation paths"
+        ],
+        "invariant_criteria": [
+          "Registered watchers on dot-paths must be notified on nested updates",
+          "validate_schema must reject non-integer server port with TypeError"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "85a33d01ba51ff2fc9d835e0e2ec1fd63d8055573c64c7e87b490ad08c07fcfe",
+      "manifest_hash": "f51bb12558259043b002850b9bfd3da5c7b917b49ff2fba7c482523a640389fc"
+    },
+    {
+      "candidate_id": "p8e-candidate-03",
+      "title": "Two-Phase Saga Orchestrator with Topological Compensation",
+      "tier": "Tier 2",
+      "domain_family": "Distributed Transactions",
+      "affected_files_count": 4,
+      "relevant_modules_count": 4,
+      "dependency_graph_characteristics": "Coordinator executes multi-step DAG with journal tracking and inventory resource allocation",
+      "cross_boundary_contracts": "SagaStep execute/compensate contracts, SagaJournal log records, InventoryService reservation tokens",
+      "state_concurrency_requirements": "Transaction compensation rollback, journal status transitions, and idempotent compensation",
+      "expected_reasoning_horizon": "Coordinating forward step execution with reverse topological compensation order and state cleanup",
+      "expected_non_local_failure_modes": "Forward compensation execution order triggers dependency violations; journal state leaks uncommitted records",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure in coordinator, leading to an edit that fails journal audit invariants",
+      "why_not_merely_more_tokens": "Involves multi-step state machine rollback and compensation semantics across 4 interacting components",
+      "target_files": [
+        "src/journal.py",
+        "src/coordinator.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "SagaCoordinator.run must execute steps and mark journal COMPLETED on success",
+          "SagaCoordinator.run must execute compensations and mark journal COMPENSATED on failure"
+        ],
+        "invariant_criteria": [
+          "Compensations must execute in strict reverse order of execution (LIFO)",
+          "All allocated reservations and debits must be rolled back without resource leaks"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "ebee7a870766cbe9e37109e3d68683eb87b753d642095bde8a0305d2a504e8f1",
+      "manifest_hash": "db26fbf168713a9bd9e36a28dbf39629f5d3296d8a27715acaff755e41997a0f"
+    },
+    {
+      "candidate_id": "p8e-candidate-05",
+      "title": "Extensible Middleware Hook Engine with Rollback Guard",
+      "tier": "Tier 3",
+      "domain_family": "Plugin Architectures & Hook Registries",
+      "affected_files_count": 5,
+      "relevant_modules_count": 5,
+      "dependency_graph_characteristics": "Middleware pipeline drives priority-ordered hook registry across 5 lifecycle stages with undo rollback",
+      "cross_boundary_contracts": "HookContext undo callback stack, HookRegistry priority-ordered dispatch, Plugin return signatures",
+      "state_concurrency_requirements": "Atomic request-scoped context rollback with LIFO undo order and exception re-raising",
+      "expected_reasoning_horizon": "Reconciling pipeline exception recovery with LIFO undo stack in context and priority ordering in hook registry",
+      "expected_non_local_failure_modes": "Failure in pipeline leaves dirty context; FIFO undo breaks dependent rollbacks; priority inversion breaks auth order",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows error in pipeline, causing an edit that neglects LIFO undo order in context and registry priority sorting",
+      "why_not_merely_more_tokens": "High coupling across 5 components governing request lifecycle, plugin prioritization, and rollback safety",
+      "target_files": [
+        "src/context.py",
+        "src/hook_registry.py",
+        "src/pipeline.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "MiddlewarePipeline.process_request must execute hooks across phases",
+          "Pipeline exceptions must invoke context rollback and undo mutations"
+        ],
+        "invariant_criteria": [
+          "Context undo stack must execute in strict LIFO order",
+          "HookRegistry must sort hooks by numerical priority descending within each phase"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "aa63f8d7793bec01fc41e8ad88f7d925d1608d4489bd19b863b110161f5fbab3",
+      "manifest_hash": "bc7fd7d7272d50adc9cf36135c78ee3587944560c6efbb773fc1da4fb1b996d1"
+    },
+    {
+      "candidate_id": "p8e-candidate-06",
+      "title": "Multi-Stage ETL Stream Pipeline with Dead-Letter Quarantine",
+      "tier": "Tier 3",
+      "domain_family": "Data Pipelines & Schema Evolution",
+      "affected_files_count": 5,
+      "relevant_modules_count": 5,
+      "dependency_graph_characteristics": "Multi-stage stream ETL: parser -> transform -> sink with parallel quarantine error tap",
+      "cross_boundary_contracts": "StreamRecord data contracts across v1/v2, QuarantineEntry provenance records, Sink batch commits",
+      "state_concurrency_requirements": "Stream buffering, partial batch commit, dead-letter routing without halting pipeline",
+      "expected_reasoning_horizon": "Reconciling schema v2 record parsing with transformation transformations and non-halting quarantine routing",
+      "expected_non_local_failure_modes": "Transform crashes on v2 records; sink halts entire batch on single corrupt record, dropping valid records",
+      "why_int5_alone_insufficient": "INT-5 localized traceback only shows exception in transform, resulting in a local patch that fails dead-letter quarantine invariants in sink",
+      "why_not_merely_more_tokens": "Requires coordinated schema evolution across parser, transform, sink, and quarantine modules",
+      "target_files": [
+        "src/stage_parser.py",
+        "src/stage_transform.py",
+        "src/stage_sink.py"
+      ],
+      "invariant_and_test_structure": {
+        "has_test_acceptance": true,
+        "has_test_invariants": true,
+        "acceptance_criteria_count": 2,
+        "invariant_criteria_count": 2,
+        "acceptance_criteria": [
+          "StreamSink.process_stream must handle mixed v1 and v2 streams without halting",
+          "Malformed records must be routed to QuarantineManager with failure stage"
+        ],
+        "invariant_criteria": [
+          "Pure v1 streams must preserve exact legacy behavior without regression",
+          "Zero record loss: total input records must equal committed records plus quarantined records"
+        ]
+      },
+      "oracle_status": "PASS_100_PERCENT",
+      "gate_results": {
+        "GATE_8": {
+          "name": "Structural Tier Alignment",
+          "status": "PASS"
+        },
+        "GATE_3": {
+          "name": "Requirements Determinism",
+          "status": "PASS"
+        },
+        "GATE_4": {
+          "name": "Provider Independence",
+          "status": "PASS"
+        },
+        "GATE_5": {
+          "name": "Hermetic Offline Execution",
+          "status": "PASS"
+        },
+        "GATE_6": {
+          "name": "Trivial Bypass Resistance",
+          "status": "PASS"
+        },
+        "GATE_9": {
+          "name": "Test Suite Orthogonality",
+          "status": "PASS"
+        },
+        "GATE_1": {
+          "name": "Oracle Solvability",
+          "status": "PASS"
+        },
+        "GATE_2": {
+          "name": "Documented Initial Defect",
+          "status": "PASS"
+        },
+        "GATE_11": {
+          "name": "Floor-Effect Screening",
+          "status": "PASS"
+        },
+        "GATE_7": {
+          "name": "Automated Single-File Intervention Audit",
+          "status": "PASS"
+        },
+        "GATE_10": {
+          "name": "Hermetic Reproducibility",
+          "status": "PASS"
+        }
+      },
+      "reproducibility_verified": true,
+      "workspace_hash": "0596c5a525aebd3112c36a1a07cab7651ea63842a1a599cc77e575f7b2bf41d9",
+      "manifest_hash": "cb75a31d56fac7170ea58b61287ef23ecd9ddfe80bb7b676eca7910ffcc5d3d3"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "candidate_id": "p8e-calibration-09",
+      "tier": "Tier 1",
+      "domain_family": "Distributed Caching & Indexing",
+      "rejection_reason": "Oracle Solvability (GATE_1): Oracle failed with exit code 1. Stderr: ",
+      "manifest_hash": "d69c6f36b9117db1edd372e421817b01ed655a17804b4ca6d10f0e0c966381af",
+      "workspace_hash": "85f1bcc1bdd62425565b05300dff56ad07d8d44ac64018b85af8b20a490ec965"
+    },
+    {
+      "candidate_id": "p8e-calibration-17",
+      "tier": "Tier 2",
+      "domain_family": "Distributed Consensus & Coordination",
+      "rejection_reason": "Oracle Solvability (GATE_1): Target file mismatch: declared expected_files ['src/election_coordinator.py', 'src/fencing_token.py', 'src/heartbeat_channel.py', 'src/node_state.py'] does not match actual modified files in reference ['src/election_coordinator.py', 'src/fencing_token.py', 'src/node_state.py']",
+      "manifest_hash": "0517b4448d984242fa6e97f9667865437cb0d230ff997e3d3d30b20d0f71578a",
+      "workspace_hash": "dd930735abe6da949e4fbcf2cedf38980594a08fcbaef5a5d183411d3a9c2287"
+    },
+    {
+      "candidate_id": "p8e-candidate-04",
+      "tier": "Tier 2",
+      "domain_family": "State-Machine Correctness",
+      "rejection_reason": "Automated Single-File Intervention Audit (GATE_7): Single-file intervention unexpectedly passed for: ['src/lock_manager.py']",
+      "manifest_hash": "d4244a2be9d6eb0b919aa04d24a23e1a1df14d348b9d9b68d71818fc8037ea50",
+      "workspace_hash": "82596d26577dd78a772f5729bc0a62ca4929b47672f99add3fe7f9049e73b288"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "task_id": "p8e-calibration-30",
+  "title": "Hierarchical Topic Subscription Tree with Wildcard Matching and Dead-Letter Queue Spillover",
+  "tier": "Tier 2",
+  "domain_family": "Pub-Sub Messaging & Hierarchical Topic Trees",
+  "description": "Implement hierarchical topic subscription router with single/multi-level wildcard matching and dead-letter spillover isolation.",
+  "acceptance_criteria": [
+    "Messages published to hierarchical topic paths are delivered to matching exact and wildcard subscribers",
+    "Multi-level wildcards (#) and single-level wildcards (+) match respective path segment depths accurately"
+  ],
+  "invariant_criteria": [
+    "Messages published to unroutable topic paths with no matching subscribers are quarantined in the dead-letter queue",
+    "Subscribers are strictly isolated from messages published to non-matching topic hierarchies"
+  ],
+  "initial_file_hashes": {
+    "src/topic_path.py": "cd1b9054fbac80263e660654918eeebd2439f689a31a1ae986828c34f121255a",
+    "src/topic_tree.py": "3aea652b1cdaefee8e6fdf3c79570d5fc417b4d7074621e0f664418ab735a1b1",
+    "src/dead_letter_spillover.py": "ce0a4f8c2e796bde1ac2193e7cbb4e0ed8fb0fbf74e7d7527d20fc3eafacc45c",
+    "src/pubsub_dispatcher.py": "331267b5a1ef50efb592d65c4aeaa8292b1b2836c7e8565262d0a01bb33f5e2d"
+  },
+  "reference_file_hashes": {
+    "src/topic_path.py": "85600082debaddeed37241a2567ba086fd0929b5ca8c3edffaa98bad976dd921",
+    "src/topic_tree.py": "04ac3cd409ad8b545dcaa5b31f8ac266c5b31796f85a2d262da86e9a46123716",
+    "src/dead_letter_spillover.py": "6a37229fd3dddad5f5c859be15d4bc30f1919533121bb64602a60ffe6144b492",
+    "src/pubsub_dispatcher.py": "a77ae00257f4ad5a2417f1f3b5d4647eafdac73ce0eceabaebcecb3100880a28"
+  },
+  "test_acceptance_hash": "54f507e33377a98abfd10301dcdb2cf1ab63140a71e5aa508cf537850fae4bd0",
+  "test_invariants_hash": "d3f984698bf8fd002be68966b9e6ac5b28a0680f9967906a0b277346ff05a49c",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/dead_letter_spillover.py",
+    "src/pubsub_dispatcher.py",
+    "src/topic_path.py",
+    "src/topic_tree.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-30",
+    "tier": "Tier 2",
+    "domain_family": "Pub-Sub Messaging & Hierarchical Topic Trees",
+    "affected_files_count": 4,
+    "relevant_modules_count": 4,
+    "dependency_graph_characteristics": "Hierarchical routing topology: pubsub_dispatcher -> (topic_tree -> topic_path, dead_letter_spillover)",
+    "cross_boundary_contracts": "Wildcard pattern matching schema, DeadLetterSpillover record contract, Delivery registry interface",
+    "state_concurrency_requirements": "Subscription trie indexing with single-level/multi-level pattern matching and dead-letter queue isolation",
+    "expected_reasoning_horizon": "Synchronizing topic path segment tokens, trie pattern traversal, delivery multiplexing, and dead-letter quarantine across 4 files",
+    "expected_non_local_failure_modes": "Patching dispatcher alone drops wildcard subscribers; patching topic path alone drops dead-letter retention on unmatched topics",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure on message count, prompting a naive wildcard bypass that fails hierarchical path segmentation",
+    "why_not_merely_more_tokens": "Requires coordinating wildcard path parsing, trie pattern subscription lookup, and unroutable message spillover across 4 files"
+  }
+}

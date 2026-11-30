@@ -1,0 +1,126 @@
+{
+  "p8e-calibration-25": {
+    "tier": "Tier 1",
+    "domain_family": "Network Protocols & Frame Parsing",
+    "workspace_hash": "bfc0bc5343b99bfd623e9eeb56a7407f7a703d9fcfe59a60a83f9ba1cdf86ed5",
+    "manifest_hash": "efe17ac8d4f4f795825c679d41723eed8eea004092ee2b2a9b0163b40c74003f",
+    "test_hashes": {
+      "test_acceptance.py": "450601274c7097aace920d9af2c8b369e617602170bfbd4aad31de9cd98f27b3",
+      "test_invariants.py": "599f3184b9986535cea378e8273275f6891fc98b9e5716db885b9fe6025181f8"
+    },
+    "initial_file_hashes": {
+      "src/crc16_verifier.py": "5849fd7e843ad2aaad7cff6aafb02ccf0c1727a2740d646dd27b624126851a2d",
+      "src/frame_decoder.py": "0769cdb352ea462a6d8b8d5cb701c2cba4898bac2c6faf0e94a8590a9d53dc48",
+      "src/stream_session.py": "2518911e72d73d93b9658b2254a0e76265c1f4a993bb9716e200b31ad42b1a18"
+    },
+    "reference_file_hashes": {
+      "src/crc16_verifier.py": "13845d16fefbe5371745201dfb8fed57d9c8dc825a94e0c3b9b626c2fb213fcb",
+      "src/frame_decoder.py": "7e5f3493a97f3db9897e3b9247a8801573c4906208baae75caabfcaf9804854c",
+      "src/stream_session.py": "49713fb201f70e486ab6a7d89628ba108d3b4879b5bd516e876299d859f6e456"
+    }
+  },
+  "p8e-calibration-26": {
+    "tier": "Tier 1",
+    "domain_family": "Producer-Consumer Buffering & Flow Control",
+    "workspace_hash": "aff9d64b6908b4938ea5058601227785417a8bf33180d21ba1d7676cd4d6a42a",
+    "manifest_hash": "dd501ea0489405a1906b7d3d4f431b33b9ba3f731af4fda2b3d796a838c61511",
+    "test_hashes": {
+      "test_acceptance.py": "0c8b27718656d10a34a16356b83b3db9c9e06906f5e54165ad32323d55b0dde4",
+      "test_invariants.py": "c03c40844913b94bb2ce34a2b6a44d688116fd04d36f5c91c3e485bd1b7c2925"
+    },
+    "initial_file_hashes": {
+      "src/watermark_notifier.py": "3ce2ec08d330cb9a5dad5044b51a666438f9094232622e7fee1b58e99148d6d5",
+      "src/ring_buffer_core.py": "47d88af3512c572b2d5128a47e01165cf6b05799961121ad116cf05676c50f2f",
+      "src/channel_flow_controller.py": "245b73cd6036e672f9882b0078146ce0b86b78bbfcc3bb1057d2ebe081f475b0"
+    },
+    "reference_file_hashes": {
+      "src/watermark_notifier.py": "0b4f9182bba56d37c76e87f861607aaa0a2d658026dc658f3614307cec3ec5c3",
+      "src/ring_buffer_core.py": "afd7c7f8a7d4d337c5ac781ba4fe7872c564f68d105f490aa80b6a4a92fecd4f",
+      "src/channel_flow_controller.py": "06ecc8a6ffa161196fb90a5645d389c1703d53d05684e8e2d0a358c0469257ad"
+    }
+  },
+  "p8e-calibration-27": {
+    "tier": "Tier 1",
+    "domain_family": "Configuration Systems & Layered Inheritance",
+    "workspace_hash": "1a7f0bf7d0cf07b30f3b60e66db62f69341f5911e7b3086070587c9ed5f09e73",
+    "manifest_hash": "a950c16baa07c1dda7629e7ac14a23ff7fa39e020b2307076d2f25178d6c16bd",
+    "test_hashes": {
+      "test_acceptance.py": "099b960bd1302dbe7236e483617de40c3f45a18ab262fbd502508a5f56c58e21",
+      "test_invariants.py": "049d49eb130bde86ec0bde6fd20c1298cb653b80d4937bddcc998d3be07902af"
+    },
+    "initial_file_hashes": {
+      "src/config_layer.py": "cdabfed17abcf1765390b07a41677dd4f7225548e08b6fafc056a80e0356ac78",
+      "src/inheritance_resolver.py": "943d2f48fbfc20f44bcefe93a2b4d6c1bde0a6ba11f7e9c87e8e2e49ab72d519",
+      "src/frozen_config_facade.py": "a33589c88db5fc37d64fc3eab3c69befd8fbfa15f16727d4635e82280f98cab7"
+    },
+    "reference_file_hashes": {
+      "src/config_layer.py": "5a0459ce85d9619b1c5bf26e8f6369ca5f8a3cd0039ec69b7938cea464461334",
+      "src/inheritance_resolver.py": "48967fd4a9716275196848177c80a9d49c546cf35136dc8a810ce60cade5c8e8",
+      "src/frozen_config_facade.py": "6befc47e7933ac288390d35375f85d4ccc3d8c67aab3f9184e98f575a5db74cd"
+    }
+  },
+  "p8e-calibration-28": {
+    "tier": "Tier 1",
+    "domain_family": "Resource Management & Lifecycle Ownership",
+    "workspace_hash": "df9eefdb09e9e733a87a472bf2fbbedb923feded7b76e4c1d9233c544a3234c5",
+    "manifest_hash": "5ec012331057bfe46efbe3bf01d683faee87403750665a8c558d5f75de70c66a",
+    "test_hashes": {
+      "test_acceptance.py": "fc1eb749ca816cefe40d99685336ab2518efe52907ba04885e77e2b1e14cad8c",
+      "test_invariants.py": "3694c4500e5578c9bac78dc4a6bc17a0a73ac1e25a92cd5cc29cd70e57f70e64"
+    },
+    "initial_file_hashes": {
+      "src/ownership_token.py": "997d551fec18e711b679fe0482b128e9cdc697b2eec201cfdb8136c26f60e031",
+      "src/orphan_reaper.py": "dc80460a78577f14ef7172515f20be53eb6d51b10b779b550d38c31611181681",
+      "src/leased_resource_pool.py": "53777db9620f8c6310a6d4ea2a86c6fec70ff3aa3c04e33e95c48c3ee7ef9b77"
+    },
+    "reference_file_hashes": {
+      "src/ownership_token.py": "d287d03e0ae351bf117a956df2d2c3c3494f9e15fe53f8047f46450ee6b9154a",
+      "src/orphan_reaper.py": "a10dba34b9e266cc09867896ed588e10a6a17c2d6fa3046dbcc9f928ee00b39c",
+      "src/leased_resource_pool.py": "27d3b5596fb90993de50b56fb67e42a14a2a0ee8659a915b00256733715cd776"
+    }
+  },
+  "p8e-calibration-29": {
+    "tier": "Tier 2",
+    "domain_family": "Distributed Concurrency & Version Vector Coordination",
+    "workspace_hash": "d0b76c594bf408181ae50b1e8344d080b750e98700ed757fa10e18e582b9b95a",
+    "manifest_hash": "c78ae0c824d5a8fe1b707717a3fbd9cbe01925f40410816cb3e1f528a64e4e94",
+    "test_hashes": {
+      "test_acceptance.py": "4a979173aaf910b98955667a3c33adc3974d0de6e49b0149e08d4fe0ac3310d5",
+      "test_invariants.py": "21eab91ce608807fb27166764e85f640bdcb9021c6ebb8056f5b4aa5f7d8a6c9"
+    },
+    "initial_file_hashes": {
+      "src/version_vector.py": "b5ab6ac8282ee115ffc5bb6c183eb11601f52baaf28956c6341f8bf5b467c2c8",
+      "src/partition_shard.py": "ee116da424d17d035b319c50ecb285938e8bff0af224450962963fe4545d245f",
+      "src/conflict_detector.py": "a4546a53c8a57ac01118f7b3453683352e38a65a1a28f987c6dae13da8fea03d",
+      "src/transaction_coordinator.py": "5bb7552fa14c3094193596f3354187a1e8189f5bdeccd289bfd96dee5f830c7b"
+    },
+    "reference_file_hashes": {
+      "src/version_vector.py": "cb1f3c28edcd5c951307aea7d1f14b2e427517ae326da93ce053a49bcd04bead",
+      "src/partition_shard.py": "280e420eb391e6e5aa6e69d03ed283e438b2f6a6919e8b473a534e92027caeef",
+      "src/conflict_detector.py": "4b5549c804cad61d185ecf79a532051a55b4387555051add4f8ec2e3e46ddccd",
+      "src/transaction_coordinator.py": "c5f40356bdd3ac6d8cdad5f657f376cc637d1a279cdc962ffb78b55c84bed900"
+    }
+  },
+  "p8e-calibration-30": {
+    "tier": "Tier 2",
+    "domain_family": "Pub-Sub Messaging & Hierarchical Topic Trees",
+    "workspace_hash": "d162e8e28ae326891a1759ac973f50457686ccaba7e25bd2caa39d498b12d499",
+    "manifest_hash": "d7d67d7a68fcde9b35485e1e7807f637e5680f27f840992d093952912363cdef",
+    "test_hashes": {
+      "test_acceptance.py": "54f507e33377a98abfd10301dcdb2cf1ab63140a71e5aa508cf537850fae4bd0",
+      "test_invariants.py": "d3f984698bf8fd002be68966b9e6ac5b28a0680f9967906a0b277346ff05a49c"
+    },
+    "initial_file_hashes": {
+      "src/topic_path.py": "cd1b9054fbac80263e660654918eeebd2439f689a31a1ae986828c34f121255a",
+      "src/topic_tree.py": "3aea652b1cdaefee8e6fdf3c79570d5fc417b4d7074621e0f664418ab735a1b1",
+      "src/dead_letter_spillover.py": "ce0a4f8c2e796bde1ac2193e7cbb4e0ed8fb0fbf74e7d7527d20fc3eafacc45c",
+      "src/pubsub_dispatcher.py": "331267b5a1ef50efb592d65c4aeaa8292b1b2836c7e8565262d0a01bb33f5e2d"
+    },
+    "reference_file_hashes": {
+      "src/topic_path.py": "85600082debaddeed37241a2567ba086fd0929b5ca8c3edffaa98bad976dd921",
+      "src/topic_tree.py": "04ac3cd409ad8b545dcaa5b31f8ac266c5b31796f85a2d262da86e9a46123716",
+      "src/dead_letter_spillover.py": "6a37229fd3dddad5f5c859be15d4bc30f1919533121bb64602a60ffe6144b492",
+      "src/pubsub_dispatcher.py": "a77ae00257f4ad5a2417f1f3b5d4647eafdac73ce0eceabaebcecb3100880a28"
+    }
+  }
+}

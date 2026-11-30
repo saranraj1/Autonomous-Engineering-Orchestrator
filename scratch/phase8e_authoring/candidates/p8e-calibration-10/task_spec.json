@@ -1,0 +1,50 @@
+{
+  "task_id": "p8e-calibration-10",
+  "title": "Two-Phase Saga Orchestrator with Topological Compensation",
+  "tier": "Tier 2",
+  "domain_family": "Distributed Transactions & Sagas",
+  "description": "Implement reverse-order step compensation and failure lifecycle state machine across workflow orchestrator, journal, and workers.",
+  "acceptance_criteria": [
+    "Failed workflow triggers compensation of previous completed steps in exact reverse order",
+    "Successful workflow marks COMPLETED without invoking undo routines"
+  ],
+  "invariant_criteria": [
+    "An unhandled error inside a compensation step sets job state to COMPENSATION_FAILED",
+    "An empty worker list completes immediately with valid COMPLETED state"
+  ],
+  "initial_file_hashes": {
+    "src/job_state.py": "905798b1d9b5e807daa41a6bda3293a294075869e8c11124047a6ff91c3422a8",
+    "src/compensation_journal.py": "a35a69492a52689a9424d57dfa4e4d061538f0968029ec6128b07c0e5b833fb1",
+    "src/task_worker.py": "0686eca17e32f58f7a43cafebc9aeaeb1ec79bbf16ff6032790dcc7002fb1c77",
+    "src/job_orchestrator.py": "ee8ef57836316012676213abc433fdd785271d8ff9b6c64bfe1d78b185f9c5ec"
+  },
+  "reference_file_hashes": {
+    "src/job_state.py": "e77d6997c244d1366c73bae14d38e085d1007c86b6b5c6a0ecb8c7a202c04e52",
+    "src/compensation_journal.py": "5e64709b33dd4a20d7907783f762ddffb00f729567399d66a528fdd1700f3727",
+    "src/task_worker.py": "2db533deb87ffc02d6f5a5ade1c76ba257648b395ebec5d7736351fd985fbed1",
+    "src/job_orchestrator.py": "894b0f374e53d569fc71debdc4fc61477a660dcb4dc236b2779a36db2408c27f"
+  },
+  "test_acceptance_hash": "c97ba1b17c64999dc978a9e032587471be73b9b28ed6c48820703b754d15def0",
+  "test_invariants_hash": "d52e097de797020ea1f1a98c949bf23d10a55a289e4e580799fc2476342f23e3",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/job_state.py",
+    "src/compensation_journal.py",
+    "src/task_worker.py",
+    "src/job_orchestrator.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-10",
+    "tier": "Tier 2",
+    "domain_family": "Distributed Transactions & Sagas",
+    "affected_files_count": 4,
+    "relevant_modules_count": 4,
+    "dependency_graph_characteristics": "Saga orchestration graph: job_orchestrator -> compensation_journal -> task_worker -> job_state",
+    "cross_boundary_contracts": "Job and Step states (COMPENSATING, COMPENSATED), Journal inverse compensation registry, topological rollback",
+    "state_concurrency_requirements": "Sequential multi-step workflow execution with failover to reverse-order compensation and idempotent retries",
+    "expected_reasoning_horizon": "Coordinating failure detection in orchestrator with inverse action persistence in journal and state tracking",
+    "expected_non_local_failure_modes": "Failure in task worker leaves upstream step effects active if journal does not record compensations; orchestrator crashes if compensation state transitions are not defined",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows the step 3 execution exception, leading to a try-except in the worker that suppresses the failure without triggering rollback of steps 1 and 2",
+    "why_not_merely_more_tokens": "Requires implementing a four-component distributed saga pattern with topological compensation semantics"
+  }
+}

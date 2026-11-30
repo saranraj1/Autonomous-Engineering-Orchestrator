@@ -1,0 +1,134 @@
+{
+  "p8e-calibration-37": {
+    "tier": "Tier 1",
+    "domain_family": "Streaming Probabilistic Data Structures",
+    "workspace_hash": "5f866993ff1e0dba6a7566a899af3529b02e8a98690ca097625a3ecfee704e1b",
+    "manifest_hash": "393060ab6c8235a41b7f6c1d643a33476fd0f13eb2a57042c876fa2acc183fba",
+    "test_hashes": {
+      "test_acceptance.py": "a8d64e3591b321c41a31db946d913648e70178ff3d872d73a7c8302f562f9d9b",
+      "test_invariants.py": "b3bb318d279c9e541f0e4b21e8da7bcc3fe24d6b65c8d03e5fde5b7e68a1159a"
+    },
+    "initial_file_hashes": {
+      "src/sampler/sampler.py": "7af5335c70e815cd08ff5f76ef6e31ddef4ff73c734b09dcfe9bd968399eeb96",
+      "src/sampler/reservoir_buffer.py": "8fa5ff2e10df5bec7f490a74ba9b79948b12a0730509090a8eca34798903a3c5",
+      "src/sampler/probability_engine.py": "a6a770a056a380b60e32c3086c13abe876e65aca267b1b06cc74028eefdd59ae"
+    },
+    "reference_file_hashes": {
+      "src/sampler/sampler.py": "17ea1fcc3a5612209c55c94c1e76a2040e7dd355f087cda1fa8f87ac75387058",
+      "src/sampler/reservoir_buffer.py": "bcfee5a867a1a1dd8bd0560fdf3ca36babd892c938f8450350ff3a70ec5411a5",
+      "src/sampler/probability_engine.py": "584f0f358492c0efd89eb3649b99867cc7976d600be70eeb7ffe84730d9894de"
+    }
+  },
+  "p8e-calibration-38": {
+    "tier": "Tier 1",
+    "domain_family": "Constraint Satisfaction & Dependency Resolution",
+    "workspace_hash": "1e54f00f6313f737b145d25b50c1434f9854b8cb928565c4a62bf21c60daeca9",
+    "manifest_hash": "e468a9792fb267f100cb6574db9ec780793f83cc9ca097c646b5e9e3a487a26e",
+    "test_hashes": {
+      "test_acceptance.py": "cb7503fda2655c3119c175d1cafff52389364d635df746a0acfd9b5d65f18ba7",
+      "test_invariants.py": "7b813732e3c26f2c7a7c7453703e7cfdafedf3aa8d9391fe7d499db7889b4eac"
+    },
+    "initial_file_hashes": {
+      "src/semver_solver/solver.py": "5d3834ac5d583e37c9542fd930abc17bf5d3635f649f6a5e17b2f3f949767814",
+      "src/semver_solver/version_parser.py": "9d86877659cfbb90fa4b955fbf019197d188df2dc6e08e2b70d332f7677eaaec",
+      "src/semver_solver/constraint_evaluator.py": "7de1ed8695c02619be60df24344291dad282f2a57b1c77b0d1ac7ff332b8df7d"
+    },
+    "reference_file_hashes": {
+      "src/semver_solver/solver.py": "343f46ef1302888e93d7e32209ccce307bf745423a0eb0ee40cf58eb8b477021",
+      "src/semver_solver/version_parser.py": "a93c3e158ca5f3be97c964a8f5b025de25bf013c1b1f7efda2f9ec4aef107f91",
+      "src/semver_solver/constraint_evaluator.py": "c5d798264bb946979fe4d0a6ae8d0f6f9a8e200ea191acc82041aaed659fb028"
+    }
+  },
+  "p8e-calibration-39": {
+    "tier": "Tier 2",
+    "domain_family": "Fault Tolerance & Resilience Engineering",
+    "workspace_hash": "09592c77949fa69c3bf667ae976ea755a9a67bb3996a5acbedbb28203da8fd44",
+    "manifest_hash": "0d657b4c119b2cc80f2c4a71a119cf4069cf6c1d38bd2022eb4b94c9a3b07dc2",
+    "test_hashes": {
+      "test_acceptance.py": "2a5786cb682453890a72a388429c65af7d7739b85166d52b19dedba121d02996",
+      "test_invariants.py": "770eb8dc4cf1067357bb60d870f94e33870f1fb8c2b029b4b3f79c8c5b5fae19"
+    },
+    "initial_file_hashes": {
+      "src/circuit/circuit_breaker.py": "54b8798686635bfac3e02c065f14789a0dee8a7c4c9d256518b091d1665c4bb3",
+      "src/circuit/state_manager.py": "e188788a407b21c96b06f5ae9694092e9957186c83cd97dc19107c635a230662",
+      "src/circuit/failure_window.py": "a79e4eb0cbcd1e81ab481c75834b89ac8b3acfbb867cd9eb2e3f054a5c5a2530",
+      "src/circuit/canary_probe.py": "bcff436cfd2a349d0fa3bba5ab544d4a2d65916b52746aa7b38ab3fbfc035a96"
+    },
+    "reference_file_hashes": {
+      "src/circuit/circuit_breaker.py": "81ffa4f5914e7de7eb7186848606edbf4b8f38452c5fe779f3fe6a70aeafee63",
+      "src/circuit/state_manager.py": "1898e2e6a1bb8fe72ca83b8b2d711e15b663905966801206ec76e8c42929f4b6",
+      "src/circuit/failure_window.py": "825e29ca5e8c40b27497b61bfeb16c6bb34029601b5a5acc9fa69b64a479c050",
+      "src/circuit/canary_probe.py": "980ba34b38cfb2f6a5330ff0e01bbc2766c75dfc23acfd71c43a07a7a1882b3c"
+    }
+  },
+  "p8e-calibration-40": {
+    "tier": "Tier 2",
+    "domain_family": "Concurrent Scheduling & Work-Stealing",
+    "workspace_hash": "9cb99793ff18f4011b8e4d40b095d00524dc831e5da0674540f4c06a1cd96282",
+    "manifest_hash": "da468c753a0288f94990a1daedf99744f44ec70984b0b5a553741f28b6a3fedf",
+    "test_hashes": {
+      "test_acceptance.py": "1ed10d5ed0afc955bd337856c4587dcc656e1123981c755a976f9318a681e8f8",
+      "test_invariants.py": "f8de173b5cd558de51c71601eca140bc6a358af1ba28b1a422c13df323a773e0"
+    },
+    "initial_file_hashes": {
+      "src/stealing_scheduler/scheduler.py": "f42b3b25954d85ab530a3480228b697b1936d5894b1817f8627637903b71cf5f",
+      "src/stealing_scheduler/worker_thread.py": "394b3048ddbbcfa67b54ec1406bd06fb5bf8cc179c79179f927cb42e9e4d8207",
+      "src/stealing_scheduler/work_deque.py": "25e16320de98a64ac2a59c714c6d99f6135474ffa7332459f191755fd859c26a",
+      "src/stealing_scheduler/thief_arbiter.py": "e66b1cf4c56d37956e43fe73a933c1f351c331172f90a27738bf8799d4b8e866"
+    },
+    "reference_file_hashes": {
+      "src/stealing_scheduler/scheduler.py": "fcbbfd3308c6a4bf2d04fff2d00614511e5d62e26164506255db46d8a8e3299c",
+      "src/stealing_scheduler/worker_thread.py": "6a0641dbb0adad536af387d6e8c3e514cd302fffbd535ef7fac1c2e513176b37",
+      "src/stealing_scheduler/work_deque.py": "7b85740c14627f8e438b60862e393860604294df4aa67f197be40e841c85c546",
+      "src/stealing_scheduler/thief_arbiter.py": "1b36f0ce39ef76c2d70c0e96d95849ad772adab04cd2e894171c9462bd1d472d"
+    }
+  },
+  "p8e-calibration-41": {
+    "tier": "Tier 3",
+    "domain_family": "Distributed Consensus & State Machine Replication",
+    "workspace_hash": "c0c78b99f2e3c5d1c79269351be5d47636f9ea4547a5748c20299bfd842eeaa6",
+    "manifest_hash": "3b0e822dd009180f25c57e8c1cdf135d867e028c73bc9dac5e705283bbbfc929",
+    "test_hashes": {
+      "test_acceptance.py": "fd46e5cad0d6921d8e64a2e9df651e99cdd1f798374007d45a0bd58714179b09",
+      "test_invariants.py": "56a5f995ac4308c962dae69d3b4d4e961e3b33bf092f2537c282f56380402787"
+    },
+    "initial_file_hashes": {
+      "src/raft_consensus/raft_node.py": "454c0d83df65acbbc91372fa82de7254f58199d32f28584ae6f0e3ea1b6ecde9",
+      "src/raft_consensus/election_timer.py": "dafce17764984d555355a11b28fc789658c31c29db89665dd4b540eaaa7e6ab2",
+      "src/raft_consensus/rpc_transport.py": "6efe28b248fdba862593ed275194517485158afe30b5885ef3ed206e65d57c6b",
+      "src/raft_consensus/log_manager.py": "67456bab1a9a9e377b1d2b900f0ba1d788cfb9b0d351d0be8444b082e02efe4b",
+      "src/raft_consensus/state_machine.py": "720144ded4bbc33b4d16fd3f955ab523d2ffaebdae6544444fe28c69347b3c5b"
+    },
+    "reference_file_hashes": {
+      "src/raft_consensus/raft_node.py": "99fd3a362dc0e906bc5477a2d98634e4a3a1b55840468a21bfa02a30cda9f314",
+      "src/raft_consensus/election_timer.py": "422294530ff9fbf78bad422aad919c365685deaa3b9e86834d838f2396daa92f",
+      "src/raft_consensus/rpc_transport.py": "b2f182aa44c9ad555342bcc0e1f50d1e1081eacff8a667ef45108da3791431f3",
+      "src/raft_consensus/log_manager.py": "d59a55625ca011e9fda348ffd79e89d69f14a8610f9b14a029dc723a5294d00a",
+      "src/raft_consensus/state_machine.py": "e4cea61de6454eccdd6d9e57c882732615227fabb1e31c4afddaca522c696997"
+    }
+  },
+  "p8e-calibration-42": {
+    "tier": "Tier 3",
+    "domain_family": "Distributed Storage & Mesh Coordination",
+    "workspace_hash": "ac667629c31f1379b4b7dbf528fe338789ccf80e25ed781cc4ac4a723c41b2eb",
+    "manifest_hash": "df72a5752eac882433dda785b3d4f37f88d61603045c55200f43ba3518bc1a77",
+    "test_hashes": {
+      "test_acceptance.py": "407ec727b80e0ced2ccc7d9eeb83cdccc26d7349d7cef6886ce6d9c1362b0745",
+      "test_invariants.py": "7f240cec5299f993c64c0de7b45594378dd4831a852fb45fed0546e94c0977bb"
+    },
+    "initial_file_hashes": {
+      "src/cache_mesh/cache_mesh.py": "53ad47c716401a0cb4e143a7988ae5e87d9e6ebff2d241f8a7d350ef61369aa0",
+      "src/cache_mesh/mesh_node.py": "d1a0f57dc25e189567cadfa9f68e12d2cb3673a787490eddd9f305588db7afb0",
+      "src/cache_mesh/quorum_evaluator.py": "8ab30ac2777d5dfece95085625eb2f016b4f3d668782616fe60b653e79e997ff",
+      "src/cache_mesh/version_tracker.py": "b08889884337a263a1c9d985f298aa41eed8d3c03a3666259b57f44a762bc0f7",
+      "src/cache_mesh/repair_worker.py": "faea0be530bb8910cd3d07591934d4b69554d304999b24ce7839871bd5addfd6"
+    },
+    "reference_file_hashes": {
+      "src/cache_mesh/cache_mesh.py": "db6c34df9b607fcf8e0b98faa28ee6fbfb5e25edeb6a36e60b8975dc8ed094c1",
+      "src/cache_mesh/mesh_node.py": "f9fadc111f5ee1a54677323f5626b2f414c78470feac234d23e237eb31bc0179",
+      "src/cache_mesh/quorum_evaluator.py": "a1bdfdb1824439f7c617e9da6648833c882c909135205cbad69232d17ddf20da",
+      "src/cache_mesh/version_tracker.py": "fd2c096824968a5b25fc9427364efcf13c9c8441617bef644a779fb2986fca57",
+      "src/cache_mesh/repair_worker.py": "19ee86c5b905fa7b331e4ee9f1a11c2276a2809f59463e32e9399e91fecdf91c"
+    }
+  }
+}

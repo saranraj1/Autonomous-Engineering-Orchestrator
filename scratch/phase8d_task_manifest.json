@@ -1,0 +1,107 @@
+[
+  {
+    "task_spec_id": "p8d-task-01",
+    "task_class": "Class A \u2014 Simple Implementation",
+    "task_spec_hash": "5c30e7a14a7c4b90bca871659b6af2b2ef98897954601b891cd596779433d03d",
+    "acceptance_criteria_hash": "4cf56cf3731c31854d73c0e1f66a005dcb83a4b82345899562ddbf8c8469af4b",
+    "verification_command_hash": "d6e33c101cd9d8edb06c21f73b75b963847e2e53742bf32eda10c76b2accc9fe"
+  },
+  {
+    "task_spec_id": "p8d-task-02",
+    "task_class": "Class A \u2014 Simple Implementation",
+    "task_spec_hash": "a4d5ef0bdf71d7c31c99a3eb906a0178f6772292acdef7fbccbbcd8bdd1cc097",
+    "acceptance_criteria_hash": "a890122e62d0c41c5e2261b705e112f01dff698282e887c41ac03bb7ee3a86b3",
+    "verification_command_hash": "ec5c83d59deb237ce466f299701ef580a405688b6eac576bb816e2013b1b84ca"
+  },
+  {
+    "task_spec_id": "p8d-task-03",
+    "task_class": "Class A \u2014 Simple Implementation",
+    "task_spec_hash": "dcf736abf92d64589cf30038b96620cd6f9233c43b8e8bc53ec225457ce3c285",
+    "acceptance_criteria_hash": "14f0a0d8228cd834638155dceac95f93c5104c0fa15a340247052a2d4a37d265",
+    "verification_command_hash": "5dabaec03567ed0d154504f78cc1143ba8ddb8df3b1c0e2c7352a4bfd1741223"
+  },
+  {
+    "task_spec_id": "p8d-task-04",
+    "task_class": "Class B \u2014 Bug Fix",
+    "task_spec_hash": "95cb67bfe97f1eabce556e5d50df1f035c7308c40f9724127aec0f5584ee3896",
+    "acceptance_criteria_hash": "5a8ecc32b6c828d69aa176608027d26cb60f1823413675a419d96ca9a386e409",
+    "verification_command_hash": "192f567afdb1cc5437512a658f3e49ae76ff42f46e02fe526975e2dea3797566"
+  },
+  {
+    "task_spec_id": "p8d-task-05",
+    "task_class": "Class B \u2014 Bug Fix",
+    "task_spec_hash": "cc2d814e13a1e5f31f5548ce82ae025843381c6bbc51d635e0b9263229810551",
+    "acceptance_criteria_hash": "1e8425a6a85687826981c9928bbc405fa536819af0a19e2bb72655fce392526a",
+    "verification_command_hash": "740bb40953550b1897ef4ab6238a7d123eb68aa83598658c305cc242de0be77b"
+  },
+  {
+    "task_spec_id": "p8d-task-06",
+    "task_class": "Class B \u2014 Bug Fix",
+    "task_spec_hash": "0378ed04ff07939b0fe7a43ad08cdf00713d3ce5307cc21862e16067ef349b09",
+    "acceptance_criteria_hash": "07df93bb109a43fa928e322cae8bb68ae33dc356c322bfafceb3ce38428d77d0",
+    "verification_command_hash": "21d28f4f74691228a64bf5dd80080827970349e0914573408ffd043af4a90c86"
+  },
+  {
+    "task_spec_id": "p8d-task-07",
+    "task_class": "Class C \u2014 Multi-File Feature",
+    "task_spec_hash": "d18620e0ec0bcc456fe35dacf1d263d42ed9eb42c7949738bb96775f05d9cb5c",
+    "acceptance_criteria_hash": "3d12b329717af3e53657f2b5798ed529172917facd6729cbf38b14f79e95f82b",
+    "verification_command_hash": "f2f2e7055f924bd4007c785378fcf9c6338d35d66c87d7569a83f958183f60b3"
+  },
+  {
+    "task_spec_id": "p8d-task-08",
+    "task_class": "Class C \u2014 Multi-File Feature",
+    "task_spec_hash": "aa262703f0b584c2f5f812dfe8bba59b2b538f06ca480f489ab6d8c9f6564cba",
+    "acceptance_criteria_hash": "8cc9cef4952ba69cd127befe19f8bc124d86a515c55fd992bb99dcb2fddf1486",
+    "verification_command_hash": "f6c950b39058aff907645b403bc5a0b266f6f8127dbef1a99d4fda197c26d948"
+  },
+  {
+    "task_spec_id": "p8d-task-09",
+    "task_class": "Class C \u2014 Multi-File Feature",
+    "task_spec_hash": "57ab9c40567340732709d309a518907e84e6ee0f1e71deec31f72bd8bd9200b1",
+    "acceptance_criteria_hash": "2f3c120c5fa8227a72488bec063ec11357269283971978d2d79688e9775f6d7d",
+    "verification_command_hash": "8ac9e8714f53c55a346dd41ecaf2874f1b7bd52d2ce473fcdda6c0e4dea2cd64"
+  },
+  {
+    "task_spec_id": "p8d-task-10",
+    "task_class": "Class D \u2014 Data Processing",
+    "task_spec_hash": "33139fa55a02fd073c1a760c9f8aac0bdf522bd2ce7700ae9705491e11f0cb5b",
+    "acceptance_criteria_hash": "2fe6f1b88160a879b89ef982ac25bc99a81ae5520936c710464f7e952f15f081",
+    "verification_command_hash": "4e173d8f1f9da84721312ca47518ce7c240943c9d85e3d7af585c2105487fc0b"
+  },
+  {
+    "task_spec_id": "p8d-task-11",
+    "task_class": "Class D \u2014 Data Processing",
+    "task_spec_hash": "810b92da16981d1a9512d5545602634d1233a741a05aa54b3ce051e722f8ad68",
+    "acceptance_criteria_hash": "db77c119b1b8d53d65a0e9b271ec0af19aba3f7fd3f866900e4cca790cb8f5e6",
+    "verification_command_hash": "8effa78591030c27801676865b075b34999764d542566e7c569e65492dc60f6d"
+  },
+  {
+    "task_spec_id": "p8d-task-12",
+    "task_class": "Class D \u2014 Data Processing",
+    "task_spec_hash": "e0858be978c00506f8557c6759b80145ccb0f21c2b8d928b1fa50296e1d9469a",
+    "acceptance_criteria_hash": "567c4cfbfae5ebb5e6cafa86db2cfede49bfd967738832c4b9ae031f52bccee6",
+    "verification_command_hash": "86e05e81c447b95aef5728d80e5b37b953386678c381e1039c25a051a14eb555"
+  },
+  {
+    "task_spec_id": "p8d-task-13",
+    "task_class": "Class E \u2014 Diagnostic Self-Repair",
+    "task_spec_hash": "4c5fdfd58791ac61784587def8eb9a98d494c022161110e2ef4de5f81a93a7d2",
+    "acceptance_criteria_hash": "252d86063c216ff42178e9123e2e8d381e6619b631b45d8e47a3fc68447d0227",
+    "verification_command_hash": "55d0a3636004ef49492b635a485fc6d25ddaaad9f1277207bb5cf0a020f5f13f"
+  },
+  {
+    "task_spec_id": "p8d-task-14",
+    "task_class": "Class E \u2014 Diagnostic Self-Repair",
+    "task_spec_hash": "02686a131d495e13b23efcd483226ad872e3004f72e90a00e23d5730c0000256",
+    "acceptance_criteria_hash": "921d0d6345aeb103473e86cd602dbec4d5684f7582a871d2747b83148a1ab4dd",
+    "verification_command_hash": "d81c9b9da3cb72e38cda84ca4a47ee5e8e232e35bb35626480a3ca9ad7a0dd2c"
+  },
+  {
+    "task_spec_id": "p8d-task-15",
+    "task_class": "Class E \u2014 Diagnostic Self-Repair",
+    "task_spec_hash": "f39091c898d0a359dd69446572a4ace6b5cb1ebfe552b6bdf5ec8ab3936cf3a2",
+    "acceptance_criteria_hash": "5457a89094979d98edd0be896b46a33e8ee00b761e1a4bb41776b97adf80c2a8",
+    "verification_command_hash": "48699085eeca3784fd5fca45b9426866c16d07e2b41dd1f4ea6638dddce89176"
+  }
+]

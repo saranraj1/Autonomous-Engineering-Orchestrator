@@ -1,0 +1,23 @@
+"""Token codec for encoding and decoding signed tokens."""
+
+import hmac
+import hashlib
+import json
+import base64
+
+class TokenCodec:
+    @staticmethod
+    def encode(payload: dict, secret: str, key_id: str | None = None) -> str:
+        # Defect: does not embed key_id header into token string
+        data_bytes = json.dumps(payload, sort_keys=True).encode("utf-8")
+        sig = hmac.new(secret.encode("utf-8"), data_bytes, hashlib.sha256).hexdigest()
+        raw = json.dumps({"payload": payload, "sig": sig}).encode("utf-8")
+        return base64.urlsafe_b64encode(raw).decode("utf-8")
+
+    @staticmethod
+    def decode(token_str: str) -> dict:
+        try:
+            raw = base64.urlsafe_b64decode(token_str.encode("utf-8"))
+            return json.loads(raw.decode("utf-8"))
+        except Exception as e:
+            raise ValueError(f"Malformed token: {e}")

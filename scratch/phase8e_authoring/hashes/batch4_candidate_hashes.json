@@ -1,0 +1,134 @@
+{
+  "p8e-calibration-19": {
+    "tier": "Tier 1",
+    "domain_family": "Network Protocols & Frame Parsing",
+    "workspace_hash": "b24ac175b091b10abbe0ae6866cc751ff3dbeda7c9f1775f738d11811ee7a325",
+    "manifest_hash": "3539e0415dd3ff83878327a61496dd355045fc7b556cd9515b4d2aef9d77c5af",
+    "test_hashes": {
+      "test_acceptance.py": "8d63612334d0dcb0febd3c82b285be6da87c97b0ec2a9c61c645b37fb58de1d9",
+      "test_invariants.py": "768f8e54fe3a1833d7f2cda555d6687f69397bf7ce223f8c72cda2c555d59bbc"
+    },
+    "initial_file_hashes": {
+      "src/crc_verifier.py": "1d9edd8d50025d3d9bb05b56c7a7bf8c906db98b9691a5f48a099212b57617b1",
+      "src/frame_decoder.py": "f688711b9b69a91aef345f78b03abe7f4c5dfce903c066254d3725121066feab",
+      "src/stream_session.py": "ea60062bcf57463a21e0bdc43509b1d37ca1126b52e62730c984a74d294b967d"
+    },
+    "reference_file_hashes": {
+      "src/crc_verifier.py": "3a915c361e214df1b698dee6edeba7ee566bcfe949cf5985984496cd9eef20f4",
+      "src/frame_decoder.py": "1726448e394051f3f8159276555844b652d1851af7089583611055d3edda1ca3",
+      "src/stream_session.py": "49713fb201f70e486ab6a7d89628ba108d3b4879b5bd516e876299d859f6e456"
+    }
+  },
+  "p8e-calibration-20": {
+    "tier": "Tier 1",
+    "domain_family": "Rate Limiting & Traffic Shaping",
+    "workspace_hash": "777be6158050616ba3730fcd421379eb6b5ebabd48c55d025c7fea920d81178a",
+    "manifest_hash": "75edde45b20b5572e28edbaff6299621ef2484ba573bcaf127df1cf6ef7c6a8a",
+    "test_hashes": {
+      "test_acceptance.py": "ad6e10b5a9cbc3f251f7cdaee1016f348ddf42535aba3d1d7532019d5d90e89a",
+      "test_invariants.py": "b6db6f615db2eb0b018b46902eee380a737fccbfc8c2061a876e2672c106a9e0"
+    },
+    "initial_file_hashes": {
+      "src/token_reservoir.py": "e51118cdc6c929514dc4781378bf79ea3938a2e980f6d1c2084c329fa348ae6a",
+      "src/sliding_log.py": "1ddc8abe1d024857b2da5967b028b1c68963a52ed73348de6b24dac859cca3f6",
+      "src/rate_limiter_facade.py": "192ae4220f781bd7616bea9e92628d503562fb8d5018f6b2ad20ebc3f6587acd"
+    },
+    "reference_file_hashes": {
+      "src/token_reservoir.py": "a985adffec5909fb882c1b8e98491787ed7700895a4ca98614c86582692b9658",
+      "src/sliding_log.py": "7e01cfb56cf4637e5091e03e557bf37107464510dc908ae5392f7a3906dda52d",
+      "src/rate_limiter_facade.py": "9566f4dd82a3c2b3df61c9ede9343be440efa77052395919046ba4b54031a505"
+    }
+  },
+  "p8e-calibration-21": {
+    "tier": "Tier 2",
+    "domain_family": "Asynchronous Task Queues & Schedulers",
+    "workspace_hash": "2eda0f1cbab61de39d8e07576cd47dbb622d9aabea8b04b486eb1c2e61974c3d",
+    "manifest_hash": "9b24d1a71724ecba788cd14598b6ae56bb65e931b1acf476bdd90d5814527011",
+    "test_hashes": {
+      "test_acceptance.py": "a0d018674a14649b53b9ecff1863485d3fde8c4a687f5f78474762cca84e969b",
+      "test_invariants.py": "680fabe4be7c2c47078d3d93304fbe08c47c55781d26beb32e9f20d2230b0751"
+    },
+    "initial_file_hashes": {
+      "src/task_envelope.py": "3c116ca0928eda28044a87b3d6218b5ca28845b2d007c72eebfffe326e0c4dda",
+      "src/priority_heap.py": "467b643f350a177ab9642711537f1ab8f157a88c5c0ec6664764227e98e1474a",
+      "src/retry_backoff_policy.py": "1b0635edee839af07ae0bc7a7c035c72a41611c191d154b4c57cd8db001fb480",
+      "src/queue_dispatcher.py": "b517e9b4e4f7638ea83ddb4e4119142a4c9f3396ac6bf4b3004fe5aea4213f6c"
+    },
+    "reference_file_hashes": {
+      "src/task_envelope.py": "e4fa3d3fbccb4dc6e1d62a7ddb710dd85ff8e2f56ced90e209ea38e1ebb44c00",
+      "src/priority_heap.py": "4dbab01a5a3e58826530a8d599f68d632f7ab3b58b4b7c916e39acab800c5d17",
+      "src/retry_backoff_policy.py": "26c0ccdade5cd0c64a583105deaec05d72f75654e2e0d2f012fd04c92e283fb8",
+      "src/queue_dispatcher.py": "aef8cf62394108afdc5afa12d93e8e5788cb4577c41b51c09612018b56edfd03"
+    }
+  },
+  "p8e-calibration-22": {
+    "tier": "Tier 2",
+    "domain_family": "Distributed Caching & Concurrency Control",
+    "workspace_hash": "f8b63221f2fc9c23723da9f8473af8fd47c74d18ba4caafaf5c5238113b70f14",
+    "manifest_hash": "1cae39ec6e052fe9fef87d90f0321db66c1cb46bc4a7949a65cd6744ac83160e",
+    "test_hashes": {
+      "test_acceptance.py": "c76bab0e08fc89fc6295c6ba49d15fbd8443b135e5e0fbaeafdc2318b755964b",
+      "test_invariants.py": "912a19f33a49eea5e96689803387ad57747b45d18cba1a80466012ef6d8082d9"
+    },
+    "initial_file_hashes": {
+      "src/cache_entry.py": "956b5f471308b0468a769a73a144f11aa2f82fdd7edc6d09f1ad6163064c71c7",
+      "src/stampede_guard.py": "75fbd30cf0f311fcafd3537b2d8b3008629e71eb4328fc27ca37c44f9328e3e6",
+      "src/storage_backend.py": "67577ef160bfe325358f6ba04d041ab85511fd178a271dbd99506fbedc64c5e7",
+      "src/cache_facade.py": "13406777dc40503dd81e58d9247f94338a8b6c6f6de0b41ed0aee953b04c20ad"
+    },
+    "reference_file_hashes": {
+      "src/cache_entry.py": "9e072c41d94236188875583d431029a35b02170a7cb4d9f221f07ac0012ce721",
+      "src/stampede_guard.py": "da676a3320661f12f91c17cf90ecc1b953ec152215c2b378cf81f013b066cef3",
+      "src/storage_backend.py": "8d79d983265232e758bc7e99366358b844933917c396d9254c24ad6ddaa16ae1",
+      "src/cache_facade.py": "6927379f7e181fc4746e036c97264146c943d3a19cf5faa56bb41d456b025f94"
+    }
+  },
+  "p8e-calibration-23": {
+    "tier": "Tier 3",
+    "domain_family": "Storage Engines & Log-Structured Storage",
+    "workspace_hash": "27daa45b3d8d11af33ed952f3fd0dd224de42f5b4333deeb3faddd60b154918a",
+    "manifest_hash": "93281f7e596d843512bdbbe171da069ef6996001f9f99bc73ec193f0b73cfe03",
+    "test_hashes": {
+      "test_acceptance.py": "fc6c8b0ef30c23263abbab2b0bc8eff45b820e15c3a3d47fa201c35cc92e7b6e",
+      "test_invariants.py": "5a900eda1d02e080868c97cd76a00dcbda1d9bff3477b133bb06191480037f23"
+    },
+    "initial_file_hashes": {
+      "src/wal_logger.py": "70aa9f2e89d14c0f379c62a5e8cb7b52fc9a54b594651151dbcded5baa355d81",
+      "src/memtable.py": "4c3a5ba7b4ab6e3b38c2986dc8e686cd7de4fb6cbee47c93ed4a3357ce033612",
+      "src/sparse_index.py": "44dec0cee4d2706196eb54dc6e2a9997b1874b1de344d50d2d1fc90d69e0c27f",
+      "src/sstable_segment.py": "87e6e2aeb0c237c075c06a49331589bc52c1692095772d91c6b8446fd5ad6bdc",
+      "src/lsm_engine.py": "f4ebf6a52d1450d7c5f2449cee173487176fd03bb5774824ae5b4428d6f85c17"
+    },
+    "reference_file_hashes": {
+      "src/wal_logger.py": "bb4f0af8130b514d1da2c1962efbffcf7fa5072d6f03fbdd40b0a8b5cf1a7af9",
+      "src/memtable.py": "1805056e3cca7a97f4decdaadb095f977062d6f7b26a0a05d1663f25816568a4",
+      "src/sparse_index.py": "ef54cf7a6c50aa95856ed47e696b7696ea4636956c7d15309aa718ee6a7a680d",
+      "src/sstable_segment.py": "eb257f282ef471a3a3aa628381f3f4f6c14b52a62e94e9d36bc78200ad8a24c0",
+      "src/lsm_engine.py": "1a9b87328c13de50b4c859ed8d8c31c6f784b7c4401aca2fdfed9878e1f25ef6"
+    }
+  },
+  "p8e-calibration-24": {
+    "tier": "Tier 3",
+    "domain_family": "Workflow Engines & Hierarchical State Machines",
+    "workspace_hash": "ef57416bed35e41472705b58f30adb827d2e7438774cc3f6d60e4f57b04b1942",
+    "manifest_hash": "5b0efc72032aacf2d41774ecf324e9822fbb704794464e3268e2e064bf2347d6",
+    "test_hashes": {
+      "test_acceptance.py": "2b9534d390b4204b7b499e3d40b1c91128d3e960a2b37412dd2ad32401727a2a",
+      "test_invariants.py": "7a714ff4c7ebe357dd54ae937b859e913d503f68350141866c96c2d359d79c22"
+    },
+    "initial_file_hashes": {
+      "src/state_context.py": "ab330cc6745b44552227499480641f518a0f054baf2801700876b904e6189b19",
+      "src/transition_rule.py": "60cf87a56f23d1c7b39c6902ee11d34fc2b221cd67fb0c8aad76efa369ebb2e3",
+      "src/timer_scheduler.py": "0a5bb3bc348762fbdfa4bda9240a22b822064dc6599808c462eeec969517adbd",
+      "src/fork_join_coordinator.py": "15293c110c49ff06af7f360434021065b63746238bf9b3b18de5b8dd6cf6cd01",
+      "src/workflow_engine.py": "069e1144346527e8789ff0c246c60e87a439c8ecce4ab7e8f512e2f39ca675ff"
+    },
+    "reference_file_hashes": {
+      "src/state_context.py": "52c77108b3fcd8cb39a1963dd3c3376e8e603bcada4f8cbefda7a4e9273503b6",
+      "src/transition_rule.py": "4ea66c473a3d3e0540c0cc4daecb46c8a6b5cedfc7c9fa31a8019105a660a4d5",
+      "src/timer_scheduler.py": "d240416c0dd5a5cb3102e52c3cc6ec5fd641b988e022d684128a4454d3e38e09",
+      "src/fork_join_coordinator.py": "9fe65243fe7d8363b5c06b82814c48d7b6b880f422dd93240655c43e7a519839",
+      "src/workflow_engine.py": "6fa4a2cda220c1038da047b52148302d870e36f5230e6448e10c3fa408be1c18"
+    }
+  }
+}

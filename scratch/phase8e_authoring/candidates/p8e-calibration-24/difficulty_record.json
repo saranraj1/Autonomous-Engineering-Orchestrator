@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-24",
+  "tier": "Tier 3",
+  "domain_family": "Workflow Engines & Hierarchical State Machines",
+  "affected_files_count": 5,
+  "relevant_modules_count": 5,
+  "dependency_graph_characteristics": "Workflow DAG: workflow_engine -> (fork_join_coordinator, transition_rule, timer_scheduler, state_context)",
+  "cross_boundary_contracts": "TransitionRule guard predicate, ForkJoinCoordinator branch barrier contract, TimerScheduler deadline interface",
+  "state_concurrency_requirements": "Hierarchical state tree transitions, parallel barrier completion tracking, deadline timer expiration checks",
+  "expected_reasoning_horizon": "Synchronizing state context path, transition guard rules, parallel fork-join barrier, and timer scheduler across 5 files",
+  "expected_non_local_failure_modes": "Patching engine alone allows premature join transition; patching coordinator alone drops timer timeout transitions",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows WorkflowTransitionError in attempt_join, inducing local patch that bypasses multi-branch join barriers",
+  "why_not_merely_more_tokens": "Requires coordinating parallel branch synchronization, hierarchical state context, guard predicate contracts, and timer deadlines across 5 files"
+}

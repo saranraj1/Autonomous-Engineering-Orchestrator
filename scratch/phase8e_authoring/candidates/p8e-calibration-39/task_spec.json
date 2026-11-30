@@ -1,0 +1,52 @@
+{
+  "task_id": "p8e-calibration-39",
+  "title": "Circuit Breaker with Half-Open Probing & Failure Rate Sliding Window",
+  "tier": "Tier 2",
+  "domain_family": "Fault Tolerance & Resilience Engineering",
+  "description": "Implement a fault-tolerant circuit breaker with sliding window error rates, half-open trial probing, and recovery timers across 4 files.",
+  "acceptance_criteria": [
+    "Circuit transitions from CLOSED to OPEN when error rate exceeds threshold over min calls.",
+    "OPEN circuit rejects calls immediately with CircuitOpenError without executing wrapped function.",
+    "Circuit transitions to HALF_OPEN after recovery timeout and closes upon consecutive canary successes."
+  ],
+  "invariant_criteria": [
+    "Sliding window prunes outdated events past window size and calculates exact failure ratios.",
+    "Canary probe strictly limits trials in HALF_OPEN to max_probes and detects health threshold.",
+    "Circuit breaker re-raises underlying functional exceptions while updating state metrics."
+  ],
+  "initial_file_hashes": {
+    "src/circuit/circuit_breaker.py": "54b8798686635bfac3e02c065f14789a0dee8a7c4c9d256518b091d1665c4bb3",
+    "src/circuit/state_manager.py": "e188788a407b21c96b06f5ae9694092e9957186c83cd97dc19107c635a230662",
+    "src/circuit/failure_window.py": "a79e4eb0cbcd1e81ab481c75834b89ac8b3acfbb867cd9eb2e3f054a5c5a2530",
+    "src/circuit/canary_probe.py": "bcff436cfd2a349d0fa3bba5ab544d4a2d65916b52746aa7b38ab3fbfc035a96"
+  },
+  "reference_file_hashes": {
+    "src/circuit/circuit_breaker.py": "81ffa4f5914e7de7eb7186848606edbf4b8f38452c5fe779f3fe6a70aeafee63",
+    "src/circuit/state_manager.py": "1898e2e6a1bb8fe72ca83b8b2d711e15b663905966801206ec76e8c42929f4b6",
+    "src/circuit/failure_window.py": "825e29ca5e8c40b27497b61bfeb16c6bb34029601b5a5acc9fa69b64a479c050",
+    "src/circuit/canary_probe.py": "980ba34b38cfb2f6a5330ff0e01bbc2766c75dfc23acfd71c43a07a7a1882b3c"
+  },
+  "test_acceptance_hash": "2a5786cb682453890a72a388429c65af7d7739b85166d52b19dedba121d02996",
+  "test_invariants_hash": "770eb8dc4cf1067357bb60d870f94e33870f1fb8c2b029b4b3f79c8c5b5fae19",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/circuit/circuit_breaker.py",
+    "src/circuit/state_manager.py",
+    "src/circuit/failure_window.py",
+    "src/circuit/canary_probe.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-39",
+    "tier": "Tier 2",
+    "domain_family": "Fault Tolerance & Resilience Engineering",
+    "affected_files_count": 4,
+    "relevant_modules_count": 4,
+    "dependency_graph_characteristics": "Hierarchical resilience pipeline (breaker -> state_manager -> failure_window & canary_probe)",
+    "cross_boundary_contracts": "Typed state machine enum and sliding window statistics protocol across 4 modules",
+    "state_concurrency_requirements": "Time-sensitive state transitions with timeout progression and sliding bucket pruning",
+    "expected_reasoning_horizon": "Four-module coordinated state transitions (CLOSED, OPEN, HALF_OPEN) with probe tracking",
+    "expected_non_local_failure_modes": "Patching state manager alone fails window pruning or canary limit invariance",
+    "why_int5_alone_insufficient": "Local traceback does not expose state transition timing or trial limit leakage",
+    "why_not_merely_more_tokens": "Requires rigorous time-window math and multi-state machine invariants across 4 files"
+  }
+}

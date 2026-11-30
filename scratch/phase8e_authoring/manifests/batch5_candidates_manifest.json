@@ -1,0 +1,294 @@
+{
+  "manifest_version": "1.0.0-Phase8E.5",
+  "description": "Batch 5 calibration candidates (p8e-calibration-25 to 30)",
+  "candidates": {
+    "p8e-calibration-25": {
+      "task_id": "p8e-calibration-25",
+      "title": "Length-Prefixed Binary Frame Decoder with CRC-16 and Stream Chunk Reassembly",
+      "tier": "Tier 1",
+      "domain_family": "Network Protocols & Frame Parsing",
+      "description": "Implement length-prefixed binary frame decoder with CRC-16 checksum verification and fragmented stream buffer reassembly.",
+      "acceptance_criteria": [
+        "Complete binary frames decode into typed Frame instances with matching stream ID and payload",
+        "Fragmented incoming byte streams across arbitrary chunk boundaries are accurately reassembled"
+      ],
+      "invariant_criteria": [
+        "Corrupted frame payloads with invalid CRC-16 checksums are rejected with FrameCorruptionError",
+        "Oversized frames exceeding maximum configured payload bounds (1024 bytes) are rejected with FrameBoundsError"
+      ],
+      "initial_file_hashes": {
+        "src/crc16_verifier.py": "5849fd7e843ad2aaad7cff6aafb02ccf0c1727a2740d646dd27b624126851a2d",
+        "src/frame_decoder.py": "0769cdb352ea462a6d8b8d5cb701c2cba4898bac2c6faf0e94a8590a9d53dc48",
+        "src/stream_session.py": "2518911e72d73d93b9658b2254a0e76265c1f4a993bb9716e200b31ad42b1a18"
+      },
+      "reference_file_hashes": {
+        "src/crc16_verifier.py": "13845d16fefbe5371745201dfb8fed57d9c8dc825a94e0c3b9b626c2fb213fcb",
+        "src/frame_decoder.py": "7e5f3493a97f3db9897e3b9247a8801573c4906208baae75caabfcaf9804854c",
+        "src/stream_session.py": "49713fb201f70e486ab6a7d89628ba108d3b4879b5bd516e876299d859f6e456"
+      },
+      "test_acceptance_hash": "450601274c7097aace920d9af2c8b369e617602170bfbd4aad31de9cd98f27b3",
+      "test_invariants_hash": "599f3184b9986535cea378e8273275f6891fc98b9e5716db885b9fe6025181f8",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/crc16_verifier.py",
+        "src/frame_decoder.py",
+        "src/stream_session.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-25",
+        "tier": "Tier 1",
+        "domain_family": "Network Protocols & Frame Parsing",
+        "affected_files_count": 3,
+        "relevant_modules_count": 3,
+        "dependency_graph_characteristics": "Hierarchical decoding pipeline: stream_session -> frame_decoder -> crc16_verifier",
+        "cross_boundary_contracts": "Frame dataclass contract, CRC-16 byte slice verification contract, buffer offset consumption slice",
+        "state_concurrency_requirements": "Stream buffer accumulator maintaining partial frame state across chunk feed boundaries",
+        "expected_reasoning_horizon": "Synchronizing length-prefixed header unpacking, CRC-16 checksum verification, and buffer offset slicing across 3 files",
+        "expected_non_local_failure_modes": "Patching frame decoder alone fails because session drops buffer chunks; patching session alone fails on corrupted CRC validation",
+        "why_int5_alone_insufficient": "INT-5 localized traceback only shows FrameDecodeError or IndexError in decoder, inducing local hack that breaks streaming chunk accumulation",
+        "why_not_merely_more_tokens": "Requires coordinating binary wire format, CRC-16 CCITT arithmetic, and stateful byte buffer reassembly across 3 separate files"
+      }
+    },
+    "p8e-calibration-26": {
+      "task_id": "p8e-calibration-26",
+      "title": "Bounded Circular Ring-Buffer with Watermark Event Notifications and Backpressure Signaling",
+      "tier": "Tier 1",
+      "domain_family": "Producer-Consumer Buffering & Flow Control",
+      "description": "Implement bounded circular ring buffer with head/tail index wrapping, watermark hysteresis event alerts, and backpressure error signaling.",
+      "acceptance_criteria": [
+        "Elements pushed to circular buffer are retrieved in strict FIFO ordering",
+        "Crossing high and low fill thresholds triggers HIGH_WATERMARK and LOW_WATERMARK event notifications"
+      ],
+      "invariant_criteria": [
+        "Offering items beyond buffer capacity raises BackpressureExceededError without corrupting buffer state",
+        "Failed overflow offers leave existing elements intact and queue depth unchanged"
+      ],
+      "initial_file_hashes": {
+        "src/watermark_notifier.py": "3ce2ec08d330cb9a5dad5044b51a666438f9094232622e7fee1b58e99148d6d5",
+        "src/ring_buffer_core.py": "47d88af3512c572b2d5128a47e01165cf6b05799961121ad116cf05676c50f2f",
+        "src/channel_flow_controller.py": "245b73cd6036e672f9882b0078146ce0b86b78bbfcc3bb1057d2ebe081f475b0"
+      },
+      "reference_file_hashes": {
+        "src/watermark_notifier.py": "0b4f9182bba56d37c76e87f861607aaa0a2d658026dc658f3614307cec3ec5c3",
+        "src/ring_buffer_core.py": "afd7c7f8a7d4d337c5ac781ba4fe7872c564f68d105f490aa80b6a4a92fecd4f",
+        "src/channel_flow_controller.py": "06ecc8a6ffa161196fb90a5645d389c1703d53d05684e8e2d0a358c0469257ad"
+      },
+      "test_acceptance_hash": "0c8b27718656d10a34a16356b83b3db9c9e06906f5e54165ad32323d55b0dde4",
+      "test_invariants_hash": "c03c40844913b94bb2ce34a2b6a44d688116fd04d36f5c91c3e485bd1b7c2925",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/channel_flow_controller.py",
+        "src/ring_buffer_core.py",
+        "src/watermark_notifier.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-26",
+        "tier": "Tier 1",
+        "domain_family": "Producer-Consumer Buffering & Flow Control",
+        "affected_files_count": 3,
+        "relevant_modules_count": 3,
+        "dependency_graph_characteristics": "Producer-consumer pipeline: channel_flow_controller -> (ring_buffer_core, watermark_notifier)",
+        "cross_boundary_contracts": "BackpressureExceededError contract, WatermarkNotifier alert states, RingBuffer pointer arithmetic",
+        "state_concurrency_requirements": "Head/tail circular array indexing coordinated with watermark hysteresis threshold tracking",
+        "expected_reasoning_horizon": "Synchronizing circular buffer head/tail wrap, backpressure overflow protection, and watermark alert transitions across 3 files",
+        "expected_non_local_failure_modes": "Patching controller without circular pointer wrap causes buffer leakage; patching buffer without watermark evaluation drops flow control signals",
+        "why_int5_alone_insufficient": "INT-5 localized trace only catches buffer full index error, inducing local array resizing that destroys circular capacity and backpressure contracts",
+        "why_not_merely_more_tokens": "Requires understanding circular array arithmetic, backpressure flow semantics, and hysteresis threshold event tracking across 3 modules"
+      }
+    },
+    "p8e-calibration-27": {
+      "task_id": "p8e-calibration-27",
+      "title": "Cascading Configuration Resolver with Multi-Source Layering and Immutability Freezing",
+      "tier": "Tier 1",
+      "domain_family": "Configuration Systems & Layered Inheritance",
+      "description": "Implement cascading configuration resolver with layer priority precedence, type coercion, and frozen immutable access.",
+      "acceptance_criteria": [
+        "Configurations resolve hierarchically with higher priority layers overriding lower priority defaults",
+        "Typed integer accessors coerce string representations accurately"
+      ],
+      "invariant_criteria": [
+        "Attempting to mutate resolved configuration raises ConfigFrozenError",
+        "Resolved configuration dictionaries are deeply isolated from subsequent caller mutations"
+      ],
+      "initial_file_hashes": {
+        "src/config_layer.py": "cdabfed17abcf1765390b07a41677dd4f7225548e08b6fafc056a80e0356ac78",
+        "src/inheritance_resolver.py": "943d2f48fbfc20f44bcefe93a2b4d6c1bde0a6ba11f7e9c87e8e2e49ab72d519",
+        "src/frozen_config_facade.py": "a33589c88db5fc37d64fc3eab3c69befd8fbfa15f16727d4635e82280f98cab7"
+      },
+      "reference_file_hashes": {
+        "src/config_layer.py": "5a0459ce85d9619b1c5bf26e8f6369ca5f8a3cd0039ec69b7938cea464461334",
+        "src/inheritance_resolver.py": "48967fd4a9716275196848177c80a9d49c546cf35136dc8a810ce60cade5c8e8",
+        "src/frozen_config_facade.py": "6befc47e7933ac288390d35375f85d4ccc3d8c67aab3f9184e98f575a5db74cd"
+      },
+      "test_acceptance_hash": "099b960bd1302dbe7236e483617de40c3f45a18ab262fbd502508a5f56c58e21",
+      "test_invariants_hash": "049d49eb130bde86ec0bde6fd20c1298cb653b80d4937bddcc998d3be07902af",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/config_layer.py",
+        "src/frozen_config_facade.py",
+        "src/inheritance_resolver.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-27",
+        "tier": "Tier 1",
+        "domain_family": "Configuration Systems & Layered Inheritance",
+        "affected_files_count": 3,
+        "relevant_modules_count": 3,
+        "dependency_graph_characteristics": "Layered config DAG: frozen_facade -> inheritance_resolver -> config_layer",
+        "cross_boundary_contracts": "ConfigFrozenError contract, layer priority weighting protocol, typed coercion schema",
+        "state_concurrency_requirements": "Multi-layer priority resolution with post-resolution immutable state freezing",
+        "expected_reasoning_horizon": "Reconciling layer precedence weights, type parsing, and immutable facade access across 3 files",
+        "expected_non_local_failure_modes": "Patching facade alone leaves precedence reversed; patching resolver alone leaves configuration mutable",
+        "why_int5_alone_insufficient": "INT-5 trace shows wrong value assertion on timeout, inducing hardcoded override in facade that violates multi-source inheritance",
+        "why_not_merely_more_tokens": "Requires coordinating priority layering, type coercion contracts, and frozen container immutability across 3 files"
+      }
+    },
+    "p8e-calibration-28": {
+      "task_id": "p8e-calibration-28",
+      "title": "Lease-Based Resource Pool with Ownership Token Tracking and Orphan Reaper",
+      "tier": "Tier 1",
+      "domain_family": "Resource Management & Lifecycle Ownership",
+      "description": "Implement lease-based resource pool coordinator with cryptographic ownership tokens, unauthorized release protection, and orphan handle reaper.",
+      "acceptance_criteria": [
+        "Resources are allocated under cryptographic ownership tokens and restored upon authorized release",
+        "Expired unreleased leases are automatically reclaimed by periodic orphan reaper sweeps"
+      ],
+      "invariant_criteria": [
+        "Attempting to release a resource with an invalid or foreign token raises UnauthorizedReleaseError",
+        "Resources with active leases cannot be stolen or released by unauthorized callers"
+      ],
+      "initial_file_hashes": {
+        "src/ownership_token.py": "997d551fec18e711b679fe0482b128e9cdc697b2eec201cfdb8136c26f60e031",
+        "src/orphan_reaper.py": "dc80460a78577f14ef7172515f20be53eb6d51b10b779b550d38c31611181681",
+        "src/leased_resource_pool.py": "53777db9620f8c6310a6d4ea2a86c6fec70ff3aa3c04e33e95c48c3ee7ef9b77"
+      },
+      "reference_file_hashes": {
+        "src/ownership_token.py": "d287d03e0ae351bf117a956df2d2c3c3494f9e15fe53f8047f46450ee6b9154a",
+        "src/orphan_reaper.py": "a10dba34b9e266cc09867896ed588e10a6a17c2d6fa3046dbcc9f928ee00b39c",
+        "src/leased_resource_pool.py": "27d3b5596fb90993de50b56fb67e42a14a2a0ee8659a915b00256733715cd776"
+      },
+      "test_acceptance_hash": "fc1eb749ca816cefe40d99685336ab2518efe52907ba04885e77e2b1e14cad8c",
+      "test_invariants_hash": "3694c4500e5578c9bac78dc4a6bc17a0a73ac1e25a92cd5cc29cd70e57f70e64",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/leased_resource_pool.py",
+        "src/orphan_reaper.py",
+        "src/ownership_token.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-28",
+        "tier": "Tier 1",
+        "domain_family": "Resource Management & Lifecycle Ownership",
+        "affected_files_count": 3,
+        "relevant_modules_count": 3,
+        "dependency_graph_characteristics": "Resource management topology: leased_resource_pool -> (orphan_reaper, ownership_token)",
+        "cross_boundary_contracts": "UnauthorizedReleaseError contract, OwnershipToken identity validation, OrphanReaper sweep protocol",
+        "state_concurrency_requirements": "Lease ownership state tracking coordinated with temporal expiration reaper reclamation",
+        "expected_reasoning_horizon": "Synchronizing lease ownership tokens, expiration check logic, and reaper sweep cleanup across 3 files",
+        "expected_non_local_failure_modes": "Patching pool without token verification allows unauthorized handle releases; patching reaper alone leaves pool state inconsistent",
+        "why_int5_alone_insufficient": "INT-5 localized trace only indicates UnauthorizedReleaseError assertion failure, inducing local bypass in pool that drops ownership token security",
+        "why_not_merely_more_tokens": "Requires coordinating cryptographic ownership tokens, temporal lease expiration math, and orphan handle reaping across 3 files"
+      }
+    },
+    "p8e-calibration-29": {
+      "task_id": "p8e-calibration-29",
+      "title": "Partitioned Key-Value Store with Multi-Version Vector Concurrency Control and Write-Conflict Rollback",
+      "tier": "Tier 2",
+      "domain_family": "Distributed Concurrency & Version Vector Coordination",
+      "description": "Implement partitioned store coordinator with version vector clock causality, conflict detection, staged writes, and atomic commit/rollback.",
+      "acceptance_criteria": [
+        "Transactions modifying multiple partition shards commit atomically across all targets",
+        "Sequential updates with dominating version vectors advance state deterministically"
+      ],
+      "invariant_criteria": [
+        "Concurrent conflicting writes with non-dominating vectors are rejected with WriteConflictError",
+        "Aborted or rolled-back transactions leave committed partition storage completely unmodified"
+      ],
+      "initial_file_hashes": {
+        "src/version_vector.py": "b5ab6ac8282ee115ffc5bb6c183eb11601f52baaf28956c6341f8bf5b467c2c8",
+        "src/partition_shard.py": "ee116da424d17d035b319c50ecb285938e8bff0af224450962963fe4545d245f",
+        "src/conflict_detector.py": "a4546a53c8a57ac01118f7b3453683352e38a65a1a28f987c6dae13da8fea03d",
+        "src/transaction_coordinator.py": "5bb7552fa14c3094193596f3354187a1e8189f5bdeccd289bfd96dee5f830c7b"
+      },
+      "reference_file_hashes": {
+        "src/version_vector.py": "cb1f3c28edcd5c951307aea7d1f14b2e427517ae326da93ce053a49bcd04bead",
+        "src/partition_shard.py": "280e420eb391e6e5aa6e69d03ed283e438b2f6a6919e8b473a534e92027caeef",
+        "src/conflict_detector.py": "4b5549c804cad61d185ecf79a532051a55b4387555051add4f8ec2e3e46ddccd",
+        "src/transaction_coordinator.py": "c5f40356bdd3ac6d8cdad5f657f376cc637d1a279cdc962ffb78b55c84bed900"
+      },
+      "test_acceptance_hash": "4a979173aaf910b98955667a3c33adc3974d0de6e49b0149e08d4fe0ac3310d5",
+      "test_invariants_hash": "21eab91ce608807fb27166764e85f640bdcb9021c6ebb8056f5b4aa5f7d8a6c9",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/conflict_detector.py",
+        "src/partition_shard.py",
+        "src/transaction_coordinator.py",
+        "src/version_vector.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-29",
+        "tier": "Tier 2",
+        "domain_family": "Distributed Concurrency & Version Vector Coordination",
+        "affected_files_count": 4,
+        "relevant_modules_count": 4,
+        "dependency_graph_characteristics": "Coordinator star graph: transaction_coordinator -> (conflict_detector, partition_shard, version_vector)",
+        "cross_boundary_contracts": "VersionVector causality comparison protocol, WriteConflictError schema, Shard staging lifecycle",
+        "state_concurrency_requirements": "Multi-partition staged write buffers with version vector causality conflict detection and atomic rollback",
+        "expected_reasoning_horizon": "Synchronizing vector clock dominance checks, partition write staging, atomic multi-shard commit, and conflict abort across 4 files",
+        "expected_non_local_failure_modes": "Patching coordinator without staging applies partial dirty writes; patching shard without vector dominance checks accepts conflicting updates",
+        "why_int5_alone_insufficient": "INT-5 localized traceback only shows WriteConflictError assertion failure, inducing local patch that skips vector causality validation",
+        "why_not_merely_more_tokens": "Requires coordinating version vector causality mathematics, multi-partition atomic staging, and rollback isolation across 4 distinct modules"
+      }
+    },
+    "p8e-calibration-30": {
+      "task_id": "p8e-calibration-30",
+      "title": "Hierarchical Topic Subscription Tree with Wildcard Matching and Dead-Letter Queue Spillover",
+      "tier": "Tier 2",
+      "domain_family": "Pub-Sub Messaging & Hierarchical Topic Trees",
+      "description": "Implement hierarchical topic subscription router with single/multi-level wildcard matching and dead-letter spillover isolation.",
+      "acceptance_criteria": [
+        "Messages published to hierarchical topic paths are delivered to matching exact and wildcard subscribers",
+        "Multi-level wildcards (#) and single-level wildcards (+) match respective path segment depths accurately"
+      ],
+      "invariant_criteria": [
+        "Messages published to unroutable topic paths with no matching subscribers are quarantined in the dead-letter queue",
+        "Subscribers are strictly isolated from messages published to non-matching topic hierarchies"
+      ],
+      "initial_file_hashes": {
+        "src/topic_path.py": "cd1b9054fbac80263e660654918eeebd2439f689a31a1ae986828c34f121255a",
+        "src/topic_tree.py": "3aea652b1cdaefee8e6fdf3c79570d5fc417b4d7074621e0f664418ab735a1b1",
+        "src/dead_letter_spillover.py": "ce0a4f8c2e796bde1ac2193e7cbb4e0ed8fb0fbf74e7d7527d20fc3eafacc45c",
+        "src/pubsub_dispatcher.py": "331267b5a1ef50efb592d65c4aeaa8292b1b2836c7e8565262d0a01bb33f5e2d"
+      },
+      "reference_file_hashes": {
+        "src/topic_path.py": "85600082debaddeed37241a2567ba086fd0929b5ca8c3edffaa98bad976dd921",
+        "src/topic_tree.py": "04ac3cd409ad8b545dcaa5b31f8ac266c5b31796f85a2d262da86e9a46123716",
+        "src/dead_letter_spillover.py": "6a37229fd3dddad5f5c859be15d4bc30f1919533121bb64602a60ffe6144b492",
+        "src/pubsub_dispatcher.py": "a77ae00257f4ad5a2417f1f3b5d4647eafdac73ce0eceabaebcecb3100880a28"
+      },
+      "test_acceptance_hash": "54f507e33377a98abfd10301dcdb2cf1ab63140a71e5aa508cf537850fae4bd0",
+      "test_invariants_hash": "d3f984698bf8fd002be68966b9e6ac5b28a0680f9967906a0b277346ff05a49c",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/dead_letter_spillover.py",
+        "src/pubsub_dispatcher.py",
+        "src/topic_path.py",
+        "src/topic_tree.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-30",
+        "tier": "Tier 2",
+        "domain_family": "Pub-Sub Messaging & Hierarchical Topic Trees",
+        "affected_files_count": 4,
+        "relevant_modules_count": 4,
+        "dependency_graph_characteristics": "Hierarchical routing topology: pubsub_dispatcher -> (topic_tree -> topic_path, dead_letter_spillover)",
+        "cross_boundary_contracts": "Wildcard pattern matching schema, DeadLetterSpillover record contract, Delivery registry interface",
+        "state_concurrency_requirements": "Subscription trie indexing with single-level/multi-level pattern matching and dead-letter queue isolation",
+        "expected_reasoning_horizon": "Synchronizing topic path segment tokens, trie pattern traversal, delivery multiplexing, and dead-letter quarantine across 4 files",
+        "expected_non_local_failure_modes": "Patching dispatcher alone drops wildcard subscribers; patching topic path alone drops dead-letter retention on unmatched topics",
+        "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure on message count, prompting a naive wildcard bypass that fails hierarchical path segmentation",
+        "why_not_merely_more_tokens": "Requires coordinating wildcard path parsing, trie pattern subscription lookup, and unroutable message spillover across 4 files"
+      }
+    }
+  }
+}

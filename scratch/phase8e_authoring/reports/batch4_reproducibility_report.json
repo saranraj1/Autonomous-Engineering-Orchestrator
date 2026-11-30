@@ -1,0 +1,148 @@
+{
+  "timestamp": "2026-10-01T04:48:07.652567+00:00",
+  "protocol": "Phase-8.2-Hardened",
+  "candidates_audited": 6,
+  "eligible_count": 4,
+  "rejected_count": 2,
+  "all_reproducible": true,
+  "results": {
+    "p8e-calibration-19": {
+      "candidate_id": "p8e-calibration-19",
+      "tier": "Tier 1",
+      "title": "Length-Prefixed Binary Frame Decoder with CRC-32 and Stream Reassembly",
+      "status": "REJECTED",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 2,
+        "oracle_passed": false,
+        "oracle_exit": 1
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 2,
+        "oracle_passed": false,
+        "oracle_exit": 1
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": false
+    },
+    "p8e-calibration-20": {
+      "candidate_id": "p8e-calibration-20",
+      "tier": "Tier 1",
+      "title": "Sliding-Window Rate Limiter with Burst Token Reservoir",
+      "status": "REJECTED",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    },
+    "p8e-calibration-21": {
+      "candidate_id": "p8e-calibration-21",
+      "tier": "Tier 2",
+      "title": "Priority Task Queue with Exponential Retry Backoff and Dead-Letter Isolation",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    },
+    "p8e-calibration-22": {
+      "candidate_id": "p8e-calibration-22",
+      "tier": "Tier 2",
+      "title": "Write-Through Caching Layer with Single-Flight Stampede Mutex and TTL Invalidation",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    },
+    "p8e-calibration-23": {
+      "candidate_id": "p8e-calibration-23",
+      "tier": "Tier 3",
+      "title": "LSM-Tree Memtable Compaction with Write-Ahead Log (WAL) Recovery",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 1,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    },
+    "p8e-calibration-24": {
+      "candidate_id": "p8e-calibration-24",
+      "tier": "Tier 3",
+      "title": "Hierarchical Workflow State Machine with Timed Event Transitions and Fork-Join Sync",
+      "status": "ELIGIBLE",
+      "cycle_1": {
+        "cycle": 1,
+        "init_passed": false,
+        "init_exit": 2,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "cycle_2": {
+        "cycle": 2,
+        "init_passed": false,
+        "init_exit": 2,
+        "oracle_passed": true,
+        "oracle_exit": 0
+      },
+      "identical_behavior_confirmed": true,
+      "initial_defect_verified": true,
+      "oracle_pass_verified": true
+    }
+  }
+}

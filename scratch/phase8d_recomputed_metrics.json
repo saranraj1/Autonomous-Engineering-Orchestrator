@@ -1,0 +1,38 @@
+{
+  "CONDITION_A": {
+    "n": 15,
+    "mean_wall_clock_seconds": 46.25513841333498,
+    "mean_cost_usd": 0.005897999999999998,
+    "total_cost_usd": 0.08846999999999997,
+    "mean_input_tokens": 664.6666666666666,
+    "mean_output_tokens": 260.26666666666665,
+    "mean_total_tokens": 924.9333333333333,
+    "mean_invocations": 2.0,
+    "cost_accounting_parity_verified": true,
+    "token_accounting_parity_verified": true
+  },
+  "CONDITION_B": {
+    "n": 15,
+    "mean_wall_clock_seconds": 56.82638407333288,
+    "mean_cost_usd": 0.0109584,
+    "total_cost_usd": 0.164376,
+    "mean_input_tokens": 1559.4666666666667,
+    "mean_output_tokens": 418.6666666666667,
+    "mean_total_tokens": 1978.1333333333334,
+    "mean_invocations": 4.0,
+    "cost_accounting_parity_verified": true,
+    "token_accounting_parity_verified": true
+  },
+  "CONDITION_C": {
+    "n": 15,
+    "mean_wall_clock_seconds": 51.94244484000034,
+    "mean_cost_usd": 0.0073100000000000005,
+    "total_cost_usd": 0.10965000000000001,
+    "mean_input_tokens": 989.3333333333334,
+    "mean_output_tokens": 289.46666666666664,
+    "mean_total_tokens": 1278.8,
+    "mean_invocations": 3.0,
+    "cost_accounting_parity_verified": true,
+    "token_accounting_parity_verified": true
+  }
+}

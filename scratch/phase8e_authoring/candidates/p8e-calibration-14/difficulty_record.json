@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-14",
+  "tier": "Tier 3",
+  "domain_family": "Event Sourcing & CQRS Projections",
+  "affected_files_count": 5,
+  "relevant_modules_count": 5,
+  "dependency_graph_characteristics": "CQRS pipeline: aggregate_root -> projection_engine -> snapshot_manager -> event_store -> event_envelope",
+  "cross_boundary_contracts": "Versioned EventEnvelope schema, optimistic concurrency sequence checking, snapshot checkpoints, state reconstitution",
+  "state_concurrency_requirements": "Strict monotonically increasing sequence numbers, conflict rejection, and snapshot-bounded event replay",
+  "expected_reasoning_horizon": "Reconciling sequence validation across event store, snapshot persistence, and domain aggregate business logic",
+  "expected_non_local_failure_modes": "Snapshot manager missing sequence check causes duplicate event replay; event store missing sequence lock allows conflicting writes",
+  "why_int5_alone_insufficient": "INT-5 localized traceback highlights balance mismatch during replay, tempting an in-place mutation in the aggregate without fixing replay boundary in projection_engine",
+  "why_not_merely_more_tokens": "Requires multi-component consistency across event envelope, store concurrency, snapshot manager, projection engine, and domain aggregate"
+}

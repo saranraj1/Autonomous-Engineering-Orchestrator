@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-34",
+  "tier": "Tier 1",
+  "domain_family": "HTTP Protocols & Header Negotiation",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Hierarchical evaluation pipeline: MediaType <- QMatrixMatcher <- ContentNegotiator",
+  "cross_boundary_contracts": "Quality factor float parsing and scoring, specificity weight tuples, HTTP 406 rejection triggers",
+  "state_concurrency_requirements": "Stateless determinism and strict RFC 7231 content negotiation precedence",
+  "expected_reasoning_horizon": "Mime parameter parsing, wildcard match hierarchy, tuple sorting on (q, specificity, server_pref)",
+  "expected_non_local_failure_modes": "Fixing quality parsing without specificity ranking breaks wildcard tie-breakers; fixing negotiator fallback without QMatrix match logic causes 406 errors on valid wildcards",
+  "why_int5_alone_insufficient": "Requires cohesive multi-file coordination across RFC 7231 header parsing, matrix preference scoring, and rejection signaling",
+  "why_not_merely_more_tokens": "Demands exact adherence to specificity ranking and quality factor bounds across 3 coupled modules"
+}

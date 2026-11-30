@@ -1,0 +1,46 @@
+{
+  "task_id": "p8e-candidate-01",
+  "title": "Async RPC Typed Message Dispatcher Protocol Evolution",
+  "tier": "Tier 1",
+  "domain_family": "API Evolution & Serialization",
+  "description": "Migrate RPC client and dispatcher to typed MessageEnvelope protocol with message correlation and checksum integrity.",
+  "acceptance_criteria": [
+    "RPCClient.call must encode typed MessageEnvelope and decode typed reply",
+    "Dispatcher.dispatch_raw must handle MessageEnvelope and return MessageEnvelope"
+  ],
+  "invariant_criteria": [
+    "Corrupt envelopes must be rejected with ValueError during decoding",
+    "Response envelopes must preserve the request message_id exactly"
+  ],
+  "initial_file_hashes": {
+    "src/codec.py": "95ca42dacc13ca72b11272c514aaed4040f1603d2b86a27f7a748f90c85e861a",
+    "src/dispatcher.py": "e0ee0a7eda473d2f87b4ba9974e358069ead9cd17063e3abce93c8f4e0110dde",
+    "src/client.py": "c5e52bc82741cbf4dafd4d42901f1710ce96a614254107ca84cd4b1499a8c5c2"
+  },
+  "reference_file_hashes": {
+    "src/codec.py": "95ca42dacc13ca72b11272c514aaed4040f1603d2b86a27f7a748f90c85e861a",
+    "src/dispatcher.py": "839f34b99c00e55f38e2bca3cf7d04b536132f528aac194f64cc81ff3f076300",
+    "src/client.py": "6f1a828db104021f7cf1bf4a2b4350b69e72f5b9a1335bcf43123ef833c2ad13"
+  },
+  "test_acceptance_hash": "5c06ff6ecaecdb2788345d68d9996c27678fbaa7107ac91ad6d4883b211cc098",
+  "test_invariants_hash": "49a4fe67e1a5fd6404ced29bb860b5d887c18c53189d89bcd27d2342b1e8e0e4",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/dispatcher.py",
+    "src/client.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-candidate-01",
+    "tier": "Tier 1",
+    "domain_family": "API Evolution & Serialization",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Hierarchical pipeline with shared protocol codec: client -> dispatcher -> codec",
+    "cross_boundary_contracts": "MessageEnvelope dataclass with checksum, dispatch_raw method signature, RPC response envelope",
+    "state_concurrency_requirements": "Synchronous request-response with header checksum verification and message correlation",
+    "expected_reasoning_horizon": "Multi-caller contract synchronization requiring simultaneous envelope updates across client and dispatcher",
+    "expected_non_local_failure_modes": "Local patching of dispatcher leaves client call signature incompatible, causing payload decoding failures",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows assertion failure in dispatcher, inducing an edit that breaks client compatibility without reconciling shared protocol schema",
+    "why_not_merely_more_tokens": "Difficulty stems from multi-caller contract coupling across 3 separate files, not token length or algorithmic complexity"
+  }
+}

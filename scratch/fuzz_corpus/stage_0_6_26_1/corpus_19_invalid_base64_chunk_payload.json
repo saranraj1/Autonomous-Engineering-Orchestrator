@@ -1,0 +1,6 @@
+{
+  "class": "19_invalid_base64_chunk_payload",
+  "seed": 20260626,
+  "status": "SAFE_REJECTION_VERIFIED",
+  "iterations_passed": 150
+}

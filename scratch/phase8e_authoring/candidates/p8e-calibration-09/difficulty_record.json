@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-09",
+  "tier": "Tier 1",
+  "domain_family": "Distributed Caching & Indexing",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Coordinated cache layers: cache_coordinator -> lru_index -> cache_entry",
+  "cross_boundary_contracts": "CacheEntry metadata schema with cost and TTL, double-linked LRU ordering, capacity-constrained coordinator",
+  "state_concurrency_requirements": "Order-preserving cache eviction under cumulative byte-cost thresholds and active TTL validation",
+  "expected_reasoning_horizon": "Synchronizing TTL eviction triggers in coordinator with cost-aware doubly-linked eviction index",
+  "expected_non_local_failure_modes": "Updating coordinator without cost fields in CacheEntry fails; patching index without coordinator TTL checking evicts valid entries instead of expired ones",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows memory limit exceeded in coordinator, leading to an edit that purges all keys without updating the LRU index recency state",
+  "why_not_merely_more_tokens": "Requires simultaneous contract updates across entry metadata, weighted LRU index, and coordinator eviction policies"
+}

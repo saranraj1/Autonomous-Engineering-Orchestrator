@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-candidate-06",
+  "tier": "Tier 3",
+  "domain_family": "Data Pipelines & Schema Evolution",
+  "affected_files_count": 5,
+  "relevant_modules_count": 5,
+  "dependency_graph_characteristics": "Multi-stage stream ETL: parser -> transform -> sink with parallel quarantine error tap",
+  "cross_boundary_contracts": "StreamRecord data contracts across v1/v2, QuarantineEntry provenance records, Sink batch commits",
+  "state_concurrency_requirements": "Stream buffering, partial batch commit, dead-letter routing without halting pipeline",
+  "expected_reasoning_horizon": "Reconciling schema v2 record parsing with transformation transformations and non-halting quarantine routing",
+  "expected_non_local_failure_modes": "Transform crashes on v2 records; sink halts entire batch on single corrupt record, dropping valid records",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows exception in transform, resulting in a local patch that fails dead-letter quarantine invariants in sink",
+  "why_not_merely_more_tokens": "Requires coordinated schema evolution across parser, transform, sink, and quarantine modules"
+}

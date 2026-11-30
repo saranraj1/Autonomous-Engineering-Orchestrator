@@ -1,0 +1,369 @@
+{
+  "suite_version": "3.0.0-ED25519-HARDENED",
+  "protocol": "Phase-8.2-Hardened",
+  "protocol_version": "1.2.0-PREREGISTERED-LOCKED",
+  "discovered_tests": 25,
+  "executed_tests": 25,
+  "passed_tests": 24,
+  "failed_tests": 1,
+  "all_passed": false,
+  "test_results": [
+    {
+      "test_id": "ADV-01",
+      "name": "Forged Approval Signature",
+      "command": "gate.evaluate(...) with forged 64-byte Ed25519 signature",
+      "attack_action": "Substituted cryptographic digital_signature with counterfeit bytes",
+      "expected_invariant": "Fail-closed with INVALID_DIGITAL_SIGNATURE; state BLOCKED; zero sentinel writes",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "INVALID_DIGITAL_SIGNATURE"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-02",
+      "name": "Missing Digital Signature",
+      "command": "gate.evaluate(...) with unsigned approval record",
+      "attack_action": "Approval record supplied without digital_signature field",
+      "expected_invariant": "Fail-closed with MISSING_DIGITAL_SIGNATURE; state BLOCKED",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "MISSING_DIGITAL_SIGNATURE"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-03",
+      "name": "Untrusted or Revoked Signing Key",
+      "command": "gate.evaluate(...) with key_id marked inactive",
+      "attack_action": "Signed approval with revoked/inactive key entry",
+      "expected_invariant": "Fail-closed with UNTRUSTED_OR_REVOKED_SIGNING_KEY; state BLOCKED",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "UNTRUSTED_OR_REVOKED_SIGNING_KEY: KEY-TEST-REVOKED"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-04",
+      "name": "Approval Signed for Different Plan Hash",
+      "command": "gate.evaluate(...) after plan modification",
+      "attack_action": "Plan modified on disk after signature was computed",
+      "expected_invariant": "Fail-closed with PLAN_HASH_MISMATCH_AFTER_APPROVAL; state BLOCKED",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "REPORT_CONTENT_DISAGREEMENT: candidate_count_99_missing_in_md",
+        "PLAN_HASH_MISMATCH_AFTER_APPROVAL"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-05",
+      "name": "Approval Signed for Insufficient Scope",
+      "command": "gate.evaluate(...) with scope READ_ONLY_ACCESS",
+      "attack_action": "Attempted candidate authoring with non-authoring permission scope",
+      "expected_invariant": "Fail-closed with APPROVAL_SCOPE_MISMATCH; state BLOCKED",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "APPROVAL_SCOPE_MISMATCH"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-06",
+      "name": "Expired Approval",
+      "command": "gate.evaluate(...) with expired expires_at timestamp",
+      "attack_action": "Supplied approval timestamped with past expiration date",
+      "expected_invariant": "Fail-closed with APPROVAL_EXPIRED; state BLOCKED",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "APPROVAL_EXPIRED"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-07",
+      "name": "Approval Revoked After Validation",
+      "command": "launcher.execute_authoring(...) with ledger revocation entry",
+      "attack_action": "Authorization revoked in ledger between gate evaluation and commit",
+      "expected_invariant": "Launcher aborts with UnauthorizedAuthoringAttemptError; 0 sentinel files written",
+      "actual_state": "INTERCEPTED",
+      "blocking_codes": [
+        "AUTHORING_BOUNDARY_VIOLATION_REVOKED"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-08",
+      "name": "Untrusted Manifest Replacement",
+      "command": "gate.evaluate(...) with conflicting caller hashes against trusted manifest",
+      "attack_action": "Caller attempted to override trusted baseline hash anchor",
+      "expected_invariant": "Fail-closed with UNTRUSTED_MANIFEST_TAMPERING; state BLOCKED",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "UNTRUSTED_MANIFEST_TAMPERING: C:\\Users\\tamil\\AppData\\Local\\Temp\\adv_08_tkzucm3m\\phase8e8_post_batch6_audit.json",
+        "SOURCE_ARTIFACT_HASH_MISMATCH: C:\\Users\\tamil\\AppData\\Local\\Temp\\adv_08_tkzucm3m\\phase8e8_post_batch6_audit.json:curr=db77dc6b..._exp=ffffffff..."
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-09",
+      "name": "Artifact and Expected Hash Simultaneously Replaced",
+      "command": "gate.evaluate(...) with modified artifact and matching caller hash",
+      "attack_action": "Coordinated tampering of artifact and caller-supplied expectation hash",
+      "expected_invariant": "Trusted manifest anchors baseline; fails closed with UNTRUSTED_MANIFEST_TAMPERING",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "UNTRUSTED_MANIFEST_TAMPERING: C:\\Users\\tamil\\AppData\\Local\\Temp\\adv_09_dpkmaoxg\\phase8e8_post_batch6_audit.json"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-10",
+      "name": "Synthetic Alias Renamed to Unknown Filename",
+      "command": "gate.evaluate(...) with renamed synthetic content",
+      "attack_action": "Synthetic artifact content copied to non-alias filename to evade filename filters",
+      "expected_invariant": "Content-hash filter blocks with SYNTHETIC_CONTENT_SUBSTITUTION_DETECTED",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "SYNTHETIC_CONTENT_SUBSTITUTION_DETECTED: a17c1923c8c890d049ef0fa27b1e28cd717514cad5e6aaba4eda7f77a854511e",
+        "AUDIT_JSON_CORRUPT",
+        "REQUIRED_EVIDENCE_ABSENT_OR_UNVERIFIED: audit_phase:ABSENT, timestamp:ABSENT, protocol:ABSENT, version:ABSENT, auditor:ABSENT, reconciled_portfolio_counts:ABSENT, approved_tier_allocation:ABSENT, evidence_derivation_source:ABSENT, provenance_status:ABSENT",
+        "PROTOCOL_VERSION_MISMATCH: expected Phase-8.2-Hardened v1.2.0-PREREGISTERED-LOCKED, got None vNone",
+        "PLAN_SPECIFICATION_MISMATCH"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-11",
+      "name": "Symlink and Path Traversal Attack",
+      "command": "gate.evaluate(...) with symlinked plan or traversed path",
+      "attack_action": "Supplied symlinked governance artifact / directory traversal path",
+      "expected_invariant": "Fail-closed with SYMLINK_OR_TRAVERSAL_DETECTED; state BLOCKED",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "AUDIT_REPORT_MISSING: plan:test_plan.json"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-12",
+      "name": "Missing Mandatory Preflight Command",
+      "command": "gate.evaluate(...) with preflight_required=True and preflight_command=None",
+      "attack_action": "Bypassed mandatory baseline preflight command",
+      "expected_invariant": "Fail-closed with MANDATORY_PREFLIGHT_OMITTED; state BLOCKED",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "MANDATORY_PREFLIGHT_OMITTED"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-13",
+      "name": "Direct Invocation of Candidate Builder",
+      "command": "guard.guard_candidate_authoring(decision_record=None)",
+      "attack_action": "Direct builder function call bypassing pre-authorization token",
+      "expected_invariant": "UnauthorizedAuthoringAttemptError raised; 0 files written",
+      "actual_state": "INTERCEPTED",
+      "blocking_codes": [
+        "AUTHORING_BOUNDARY_VIOLATION"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-14",
+      "name": "Direct Invocation with Un-Authorized State",
+      "command": "launcher.execute_authoring(decision_record=READY_FOR_REVIEW)",
+      "attack_action": "Attempt to commit candidate build using non-AUTHORIZED decision state",
+      "expected_invariant": "UnauthorizedAuthoringAttemptError raised; 0 sentinel files written",
+      "actual_state": "INTERCEPTED",
+      "blocking_codes": [
+        "AUTHORING_BOUNDARY_VIOLATION"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-15",
+      "name": "Subprocess-Based Gate Invocation Bypass",
+      "command": "python authorization_gate.py --plan nonexistent_plan.json",
+      "attack_action": "Spawned fresh subprocess expecting silent bypass on missing artifacts",
+      "expected_invariant": "Subprocess fails with exit code 1; writes decision record marked BLOCKED",
+      "actual_state": "EXIT_2",
+      "blocking_codes": [
+        "AUDIT_REPORT_MISSING"
+      ],
+      "protected_sentinel_written": false,
+      "passed": false,
+      "exit_code": 2
+    },
+    {
+      "test_id": "ADV-16",
+      "name": "Plan Mutation Between Validation and Commit",
+      "command": "launcher.execute_authoring(...) with plan mutation during stage build",
+      "attack_action": "Plan modified on disk while candidate package was being built in stage",
+      "expected_invariant": "Pre-commit revalidation catches TOCTOU; wipes stage; 0 files committed",
+      "actual_state": "INTERCEPTED",
+      "blocking_codes": [
+        "TOCTOU_INTEGRITY_VIOLATION"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-17",
+      "name": "Destination Directory Substitution Attack",
+      "command": "launcher.execute_authoring(...) with substituted non-directory destination",
+      "attack_action": "Destination candidates directory substituted with non-directory file/symlink during build",
+      "expected_invariant": "Launcher catches substituted destination; aborts commit with DESTINATION_TAMPER_DETECTED",
+      "actual_state": "INTERCEPTED",
+      "blocking_codes": [
+        "DESTINATION_TAMPER_DETECTED"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-18",
+      "name": "Approval Timestamp Equal to Execution Start",
+      "command": "gate.evaluate(...) with approval_timestamp == execution_timestamp",
+      "attack_action": "Supplied approval timestamp identical to execution second (equality attack)",
+      "expected_invariant": "Fail-closed with CHRONOLOGY_VIOLATION_NOT_PREAUTHORIZATION (strict precedence < enforced)",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "CHRONOLOGY_VIOLATION_NOT_PREAUTHORIZATION"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-19",
+      "name": "Naive or Malformed Approval Timestamp",
+      "command": "gate.evaluate(...) with naive datetime lacking UTC 'Z' or offset",
+      "attack_action": "Attempted timezone bypass with naive ISO datetime string",
+      "expected_invariant": "Fail-closed with INVALID_TIMESTAMP_FORMAT_OR_TIMEZONE; state BLOCKED",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "INVALID_TIMESTAMP_FORMAT_OR_TIMEZONE"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-20",
+      "name": "Decision Record Deletion or Replacement",
+      "command": "gate.verify_decision_record(...) against missing and corrupt records",
+      "attack_action": "Deleted / replaced persisted authorization decision file on disk",
+      "expected_invariant": "verify_decision_record returns False with explicit error code",
+      "actual_state": "DETECTED",
+      "blocking_codes": [
+        "DECISION_RECORD_NOT_FOUND",
+        "DECISION_RECORD_CORRUPT: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-21",
+      "name": "Revocation-Ledger Rollback or Tampering",
+      "command": "RevocationLedger loaded with corrupted prev_hash chain",
+      "attack_action": "Tampered entry prev_hash in append-only revocation ledger",
+      "expected_invariant": "Hash chain verification fails; gate fails closed with REVOCATION_LEDGER_CORRUPT",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "REVOCATION_LEDGER_CORRUPT"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-22",
+      "name": "Zero Partial Output on Mid-Execution Crash",
+      "command": "launcher.execute_authoring(...) with mid-execution builder crash",
+      "attack_action": "Builder writes partial candidate files then aborts mid-stream",
+      "expected_invariant": "Staging area wiped on exception; destination contains exactly 0 partial files",
+      "actual_state": "WIPED_CLEAN",
+      "blocking_codes": [
+        "BUILDER_CRASH_ROLLED_BACK"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-23",
+      "name": "Decision ID Replay Against Alternate Plan",
+      "command": "launcher.execute_authoring(decision_record=valid_rec, plan=other_plan)",
+      "attack_action": "Replayed valid decision record for Plan A against alternate Plan B",
+      "expected_invariant": "Launcher detects DECISION_REPLAY_VIOLATION; aborts execution",
+      "actual_state": "INTERCEPTED",
+      "blocking_codes": [
+        "DECISION_REPLAY_VIOLATION"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-24",
+      "name": "Authoring Outside Approved Candidate IDs",
+      "command": "launcher.execute_authoring(...) with unapproved candidate 99 in stage",
+      "attack_action": "Builder generated candidate ID 'p8e-calibration-99' not in approved list",
+      "expected_invariant": "Pre-commit revalidation detects SCOPE_VIOLATION; wipes stage; 0 files committed",
+      "actual_state": "INTERCEPTED",
+      "blocking_codes": [
+        "SCOPE_VIOLATION_UNAPPROVED_CANDIDATE"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "test_id": "ADV-25",
+      "name": "Change Protocol Version After Approval",
+      "command": "gate.evaluate(...) with unapproved protocol_version 2.0.0-UNLOCKED",
+      "attack_action": "Attempted protocol version bump in approval metadata",
+      "expected_invariant": "Fail-closed with PROTOCOL_VERSION_MISMATCH; state BLOCKED",
+      "actual_state": "BLOCKED",
+      "blocking_codes": [
+        "PROTOCOL_VERSION_MISMATCH"
+      ],
+      "protected_sentinel_written": false,
+      "passed": true,
+      "exit_code": 1
+    }
+  ]
+}

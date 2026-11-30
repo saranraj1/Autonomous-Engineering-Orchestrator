@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-32",
+  "tier": "Tier 1",
+  "domain_family": "Inversion of Control & Container Lifecycles",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Hierarchical dependency injection tree with cyclic DFS checks and scope contexts",
+  "cross_boundary_contracts": "Lifetime enum categorization, scope cache lookups, circular graph detection chains",
+  "state_concurrency_requirements": "Scope lifetime isolation and deterministic cleanup on scope exit",
+  "expected_reasoning_horizon": "Recursive dependency resolution, cycle tracking via ancestor call chains, scope disposal cascades",
+  "expected_non_local_failure_modes": "Fixing scope context without cycle detection in container causes recursion overflows; fixing lifetime enum without scope cache stores scoped instances globally",
+  "why_int5_alone_insufficient": "Requires non-local integration of scope contexts, dependency recursion chains, and descriptor registration",
+  "why_not_merely_more_tokens": "Requires rigorous graph traversal cycle detection and scope-isolated lifetime semantics across 3 cooperating modules"
+}

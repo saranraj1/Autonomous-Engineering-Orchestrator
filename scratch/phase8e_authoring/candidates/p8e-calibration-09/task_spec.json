@@ -1,0 +1,47 @@
+{
+  "task_id": "p8e-calibration-09",
+  "title": "Cost-Weighted Cache Coordinator with LRU Multi-Index",
+  "tier": "Tier 1",
+  "domain_family": "Distributed Caching & Indexing",
+  "description": "Implement cost-weighted capacity tracking, LRU access re-ordering, and TTL invalidation across cache coordinator and index.",
+  "acceptance_criteria": [
+    "Cache enforces max_cost_bytes limit by evicting least recently used entries",
+    "Entries past ttl_seconds are invalidated on read and release byte capacity"
+  ],
+  "invariant_criteria": [
+    "Cache current_cost_bytes never exceeds max_cost_bytes under any insertion pattern",
+    "Items exceeding total cache capacity are rejected without wiping existing entries"
+  ],
+  "initial_file_hashes": {
+    "src/cache_entry.py": "958c610cf4025ebf9bcc90a75041d93611e0ab3204859648a637d047d0732e10",
+    "src/lru_index.py": "fbacd38a901b7375cc589b8cdec36f2898d89bfe1dbd171417f5071fdddfba0c",
+    "src/cache_coordinator.py": "0b6dae46c4b1b521ea08a559aa6294cf90c608f9cf7c32484435645520b48475"
+  },
+  "reference_file_hashes": {
+    "src/cache_entry.py": "fcb3a4a0340ce561e05bd410adb83959a435e8bc915d95a53135653c996180ab",
+    "src/lru_index.py": "95c51a17aed77c8f392b28965da8976437dcc4db4bba3d70c4dba85525739243",
+    "src/cache_coordinator.py": "d214813ce8620a54d21539d0f96190e764f42d95b21c9cc4e86f2030b551a09c"
+  },
+  "test_acceptance_hash": "d9f63d3472dbe98e733fc55f756971c678c9df818e437e516f1de1e1c18dd1d4",
+  "test_invariants_hash": "d992a34522f368a62e8421519d1dc0d8d6c9cae46feb2219e3edaf7e49b256c4",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/cache_entry.py",
+    "src/lru_index.py",
+    "src/cache_coordinator.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-09",
+    "tier": "Tier 1",
+    "domain_family": "Distributed Caching & Indexing",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Coordinated cache layers: cache_coordinator -> lru_index -> cache_entry",
+    "cross_boundary_contracts": "CacheEntry metadata schema with cost and TTL, double-linked LRU ordering, capacity-constrained coordinator",
+    "state_concurrency_requirements": "Order-preserving cache eviction under cumulative byte-cost thresholds and active TTL validation",
+    "expected_reasoning_horizon": "Synchronizing TTL eviction triggers in coordinator with cost-aware doubly-linked eviction index",
+    "expected_non_local_failure_modes": "Updating coordinator without cost fields in CacheEntry fails; patching index without coordinator TTL checking evicts valid entries instead of expired ones",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows memory limit exceeded in coordinator, leading to an edit that purges all keys without updating the LRU index recency state",
+    "why_not_merely_more_tokens": "Requires simultaneous contract updates across entry metadata, weighted LRU index, and coordinator eviction policies"
+  }
+}

@@ -1,0 +1,426 @@
+{
+  "pilot_metadata": {
+    "experiment_id": "phase8d-pilot-live-01",
+    "protocol_version": "Phase-8.1-Hardened",
+    "sample_size_tasks": 15,
+    "total_executions": 45,
+    "date": "2026-08-21"
+  },
+  "condition_summary": {
+    "CONDITION_A": {
+      "n": 15,
+      "first_pass_successes": 0,
+      "first_pass_rate": 0.0,
+      "final_successes": 0,
+      "final_success_rate": 0.0,
+      "repair_attempts": 15,
+      "repair_successes": 0,
+      "repair_success_rate": 0.0,
+      "mean_wall_clock_seconds": 46.25513841333498,
+      "mean_cost_usd": 0.005897999999999998,
+      "total_cost_usd": 0.08846999999999997,
+      "mean_input_tokens": 664.6666666666666,
+      "mean_output_tokens": 260.26666666666665,
+      "mean_total_tokens": 924.9333333333333,
+      "mean_model_invocations": 2.0
+    },
+    "CONDITION_B": {
+      "n": 15,
+      "first_pass_successes": 0,
+      "first_pass_rate": 0.0,
+      "final_successes": 0,
+      "final_success_rate": 0.0,
+      "repair_attempts": 15,
+      "repair_successes": 0,
+      "repair_success_rate": 0.0,
+      "mean_wall_clock_seconds": 56.82638407333288,
+      "mean_cost_usd": 0.0109584,
+      "total_cost_usd": 0.164376,
+      "mean_input_tokens": 1559.4666666666667,
+      "mean_output_tokens": 418.6666666666667,
+      "mean_total_tokens": 1978.1333333333334,
+      "mean_model_invocations": 4.0
+    },
+    "CONDITION_C": {
+      "n": 15,
+      "first_pass_successes": 0,
+      "first_pass_rate": 0.0,
+      "final_successes": 0,
+      "final_success_rate": 0.0,
+      "repair_attempts": 15,
+      "repair_successes": 0,
+      "repair_success_rate": 0.0,
+      "mean_wall_clock_seconds": 51.94244484000034,
+      "mean_cost_usd": 0.0073100000000000005,
+      "total_cost_usd": 0.10965000000000001,
+      "mean_input_tokens": 989.3333333333334,
+      "mean_output_tokens": 289.46666666666664,
+      "mean_total_tokens": 1278.8,
+      "mean_model_invocations": 3.0
+    }
+  },
+  "paired_comparisons": {
+    "B_vs_A": {
+      "control_condition": "CONDITION_A",
+      "treatment_condition": "CONDITION_B",
+      "n_pairs": 15,
+      "table_2x2": {
+        "both_pass_a": 0,
+        "ctrl_pass_treat_fail_b": 0,
+        "ctrl_fail_treat_pass_c": 0,
+        "both_fail_d": 15
+      },
+      "p_treatment": 0.0,
+      "p_control": 0.0,
+      "risk_difference": 0.0,
+      "newcombe_95_ci": [
+        -0.20388330103584862,
+        0.20388330103584862
+      ],
+      "mcnemar_exact_p_2sided": 1.0,
+      "mcnemar_exact_p_greater": 1.0,
+      "pairs": [
+        {
+          "task_spec_id": "p8d-task-01",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-02",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-03",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-04",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-05",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-06",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-07",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-08",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-09",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-10",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-11",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-12",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-13",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-14",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-15",
+          "CONDITION_A_final": false,
+          "CONDITION_B_final": false
+        }
+      ]
+    },
+    "C_vs_A": {
+      "control_condition": "CONDITION_A",
+      "treatment_condition": "CONDITION_C",
+      "n_pairs": 15,
+      "table_2x2": {
+        "both_pass_a": 0,
+        "ctrl_pass_treat_fail_b": 0,
+        "ctrl_fail_treat_pass_c": 0,
+        "both_fail_d": 15
+      },
+      "p_treatment": 0.0,
+      "p_control": 0.0,
+      "risk_difference": 0.0,
+      "newcombe_95_ci": [
+        -0.20388330103584862,
+        0.20388330103584862
+      ],
+      "mcnemar_exact_p_2sided": 1.0,
+      "mcnemar_exact_p_greater": 1.0,
+      "pairs": [
+        {
+          "task_spec_id": "p8d-task-01",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-02",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-03",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-04",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-05",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-06",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-07",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-08",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-09",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-10",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-11",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-12",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-13",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-14",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-15",
+          "CONDITION_A_final": false,
+          "CONDITION_C_final": false
+        }
+      ]
+    },
+    "B_vs_C": {
+      "control_condition": "CONDITION_C",
+      "treatment_condition": "CONDITION_B",
+      "n_pairs": 15,
+      "table_2x2": {
+        "both_pass_a": 0,
+        "ctrl_pass_treat_fail_b": 0,
+        "ctrl_fail_treat_pass_c": 0,
+        "both_fail_d": 15
+      },
+      "p_treatment": 0.0,
+      "p_control": 0.0,
+      "risk_difference": 0.0,
+      "newcombe_95_ci": [
+        -0.20388330103584862,
+        0.20388330103584862
+      ],
+      "mcnemar_exact_p_2sided": 1.0,
+      "mcnemar_exact_p_greater": 1.0,
+      "pairs": [
+        {
+          "task_spec_id": "p8d-task-01",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-02",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-03",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-04",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-05",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-06",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-07",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-08",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-09",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-10",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-11",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-12",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-13",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-14",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        },
+        {
+          "task_spec_id": "p8d-task-15",
+          "CONDITION_C_final": false,
+          "CONDITION_B_final": false
+        }
+      ]
+    }
+  },
+  "role_breakdown": {
+    "CONDITION_A": {
+      "IMPLEMENTER": {
+        "count": 15,
+        "total_cost": 0.04237199999999999,
+        "total_latency_ms": 228114.34780000855,
+        "total_input_tokens": 4794,
+        "total_output_tokens": 1866
+      },
+      "DIAGNOSTIC_REPAIR": {
+        "count": 15,
+        "total_cost": 0.046098,
+        "total_latency_ms": 464227.7782000019,
+        "total_input_tokens": 5176,
+        "total_output_tokens": 2038
+      }
+    },
+    "CONDITION_B": {
+      "PLANNER": {
+        "count": 15,
+        "total_cost": 0.037871999999999996,
+        "total_latency_ms": 149883.90039998194,
+        "total_input_tokens": 4554,
+        "total_output_tokens": 1614
+      },
+      "IMPLEMENTER": {
+        "count": 15,
+        "total_cost": 0.04481400000000001,
+        "total_latency_ms": 264695.6597000026,
+        "total_input_tokens": 6468,
+        "total_output_tokens": 1694
+      },
+      "REVIEWER": {
+        "count": 15,
+        "total_cost": 0.042881999999999997,
+        "total_latency_ms": 118711.64650000719,
+        "total_input_tokens": 7264,
+        "total_output_tokens": 1406
+      },
+      "DIAGNOSTIC_REPAIR": {
+        "count": 15,
+        "total_cost": 0.038807999999999995,
+        "total_latency_ms": 317984.0987999851,
+        "total_input_tokens": 5106,
+        "total_output_tokens": 1566
+      }
+    },
+    "CONDITION_C": {
+      "IMPLEMENTER": {
+        "count": 15,
+        "total_cost": 0.037812,
+        "total_latency_ms": 262224.53160001896,
+        "total_input_tokens": 4794,
+        "total_output_tokens": 1562
+      },
+      "REVIEWER": {
+        "count": 15,
+        "total_cost": 0.03654,
+        "total_latency_ms": 153450.64870001806,
+        "total_input_tokens": 5280,
+        "total_output_tokens": 1380
+      },
+      "DIAGNOSTIC_REPAIR": {
+        "count": 15,
+        "total_cost": 0.035297999999999996,
+        "total_latency_ms": 362546.9219999868,
+        "total_input_tokens": 4766,
+        "total_output_tokens": 1400
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "task_id": "p8e-calibration-35",
+  "title": "Consistent Hash Ring with Virtual Nodes, Partition Routing, and Replica Placement",
+  "tier": "Tier 2",
+  "domain_family": "Distributed Systems & Partition Routing",
+  "description": "Implement consistent hashing ring with virtual node distribution, deterministic SHA-256 token hashing, multi-replica clockwise placement, and partition migration planning.",
+  "acceptance_criteria": [
+    "Keys route deterministically to owning physical nodes via virtual node token placement",
+    "Multi-replica routing returns distinct physical node assignments clockwise along the ring",
+    "Departing nodes trigger precise migration plans reassigning only affected partition keys to remaining nodes"
+  ],
+  "invariant_criteria": [
+    "Routing requests on an empty hash ring raise EmptyRingError",
+    "Registering duplicate node IDs raises DuplicateNodeError",
+    "Requesting more replicas than available physical nodes raises InsufficientNodesError",
+    "Empty or whitespace-only node identifiers raise InvalidNodeError"
+  ],
+  "initial_file_hashes": {
+    "src/virtual_node.py": "55eb4c395f84bc65cd035bb0d4b503dd03d8e6282e2620f5065383e4b6a2478d",
+    "src/hash_ring.py": "b49316c839929cb0197a248dff61b516c7324c7b063788a6e849c68e09197025",
+    "src/replica_router.py": "ab0af3c7e8c10bd7be3eb3d025e2780bdf597e6455e4fc70c7f2d0b1c0962cb8",
+    "src/partition_coordinator.py": "bd09ea009b4c558ca5b95fbe600936cfb81e02d7f987883ddbc4d520066a4335"
+  },
+  "reference_file_hashes": {
+    "src/virtual_node.py": "ef58b2df85c1a743d07f268663658a56bbf9afa4388fb8682119ae7204000ee2",
+    "src/hash_ring.py": "d9779835bf93f439879f1a475d82bf35e0eba3e8626b347856dfa04951f6193e",
+    "src/replica_router.py": "26fe8ecbb24ebb1bb57c83ec4314019524991732cce95faeb5eeea8c8bc7ed02",
+    "src/partition_coordinator.py": "b6d9269b4a85aed86b10c3c9525a1748a88b9bcbe4f1fa1ebe803027f03f768a"
+  },
+  "test_acceptance_hash": "25cf9f9f7ad89ac4744bdaf8b13bd608e1dc10a8cd35b85da6183d9eceb48e58",
+  "test_invariants_hash": "b1988da50e2547940f1d21b0e7ed75ff55b69874b6498d484c82180ac3985ecb",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/virtual_node.py",
+    "src/hash_ring.py",
+    "src/replica_router.py",
+    "src/partition_coordinator.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-35",
+    "tier": "Tier 2",
+    "domain_family": "Distributed Systems & Partition Routing",
+    "affected_files_count": 4,
+    "relevant_modules_count": 4,
+    "dependency_graph_characteristics": "Ring topology with vnode token hashing, binary bisect search, and replica deduplication",
+    "cross_boundary_contracts": "SHA-256 vnode token calculation, integer ring wrap-around, distinct replica set guarantees",
+    "state_concurrency_requirements": "Deterministic token ordering, stateful node membership management, migration plan isolation",
+    "expected_reasoning_horizon": "Virtual node dispersion on 32-bit integer ring, clockwise successor search with wrap-around, replica deduplication across collocated vnodes",
+    "expected_non_local_failure_modes": "Fixing vnode hashing without ring wrap-around drops high-hash keys; fixing wrap-around without router physical deduplication assigns multiple replicas to the same physical server",
+    "why_int5_alone_insufficient": "Demands cross-module synchronization across deterministic hashing, sorted ring search, physical node deduplication, and topology rebalancing",
+    "why_not_merely_more_tokens": "Requires rigorous consistent hashing mathematical invariants across 4 coupled modules"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-candidate-05",
+  "tier": "Tier 3",
+  "domain_family": "Plugin Architectures & Hook Registries",
+  "affected_files_count": 5,
+  "relevant_modules_count": 5,
+  "dependency_graph_characteristics": "Middleware pipeline drives priority-ordered hook registry across 5 lifecycle stages with undo rollback",
+  "cross_boundary_contracts": "HookContext undo callback stack, HookRegistry priority-ordered dispatch, Plugin return signatures",
+  "state_concurrency_requirements": "Atomic request-scoped context rollback with LIFO undo order and exception re-raising",
+  "expected_reasoning_horizon": "Reconciling pipeline exception recovery with LIFO undo stack in context and priority ordering in hook registry",
+  "expected_non_local_failure_modes": "Failure in pipeline leaves dirty context; FIFO undo breaks dependent rollbacks; priority inversion breaks auth order",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows error in pipeline, causing an edit that neglects LIFO undo order in context and registry priority sorting",
+  "why_not_merely_more_tokens": "High coupling across 5 components governing request lifecycle, plugin prioritization, and rollback safety"
+}

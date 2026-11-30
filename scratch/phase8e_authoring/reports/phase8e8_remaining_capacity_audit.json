@@ -1,0 +1,452 @@
+{
+  "timestamp": "2026-10-10T20:04:27.251484+00:00",
+  "tier_audits": {
+    "tier1": {
+      "current_eligible": 12,
+      "target_eligible": 20,
+      "remaining_required": 8,
+      "identified_candidate_opportunities": 12,
+      "structural_slack": 4,
+      "status": "TIER1_CAPACITY_SUPPORTED",
+      "families": [
+        {
+          "family_id": "FAM-12",
+          "title": "Reservoir Sampling Stream with Dynamic Replacement Probabilities",
+          "archetype": "Streaming Probabilistic Sampler with Invariant Sample Bounds",
+          "nearest_neighbor": "p8e-calibration-08 (Telemetry Aggregator)",
+          "dependency_topology": "Stream pipeline (sampler -> reservoir storage -> probability calculator)",
+          "failure_propagation": "Invalid probability or non-positive capacity raises ValueError without corrupting reservoir",
+          "state_lifecycle": "Sequential element index tracking over unbounded stream",
+          "synchronization": "Synchronous item ingestion with deterministic pseudorandom seed",
+          "expected_oracle": "test_acceptance.py (uniform sample distribution) + test_invariants.py (strict capacity bound maintenance)",
+          "expected_gate7": "Single-file patch fails reservoir replacement math or size invariance",
+          "distinction_rationale": "Algorithm R / A-Chao maintains fixed sample size K over infinite stream using index-based probability math, completely distinct from time-bucket quantiles.",
+          "duplication_risk": "Low",
+          "qualification_risk": "Low (strictly multi-file coupled)",
+          "capacity_category": "SINGLE_INSTANCE"
+        },
+        {
+          "family_id": "FAM-13",
+          "title": "Semantic Version Range Constraint Solver & Compatibility Matrix",
+          "archetype": "Constraint Solver with Caret/Tilde Range Bisection",
+          "nearest_neighbor": "p8e-candidate-01 (RPC Versioning)",
+          "dependency_topology": "Graph resolver (solver facade -> version parser -> constraint evaluator)",
+          "failure_propagation": "Unsatisfiable version constraint raises VersionConflictException with conflict path",
+          "state_lifecycle": "Stateless resolution over immutable package manifest registries",
+          "synchronization": "Synchronous constraint propagation",
+          "expected_oracle": "test_acceptance.py (SemVer 2.0 caret/tilde resolution) + test_invariants.py (conflict path identification and invalid range rejection)",
+          "expected_gate7": "Single-file patch fails range boundary math or conflict propagation",
+          "distinction_rationale": "Evaluates SemVer 2.0 range bounds (^1.2.0, ~2.0.0, >=1.0 <2.0) across package dependency matrices, structurally distinct from data serialization.",
+          "duplication_risk": "Low",
+          "qualification_risk": "Low (strictly multi-file coupled)",
+          "capacity_category": "SINGLE_INSTANCE"
+        },
+        {
+          "family_id": "FAM-14",
+          "title": "Bounded Memory Arena with Chunk Allocation Bitmasks",
+          "archetype": "Low-Level Buffer Arena with Offset Tracking",
+          "nearest_neighbor": "p8e-calibration-28 (Resource Pool)",
+          "dependency_topology": "Memory manager (arena facade -> chunk allocator -> bitmask tracker)",
+          "failure_propagation": "Out of memory raises ArenaOutOfMemoryException without corrupting existing allocations",
+          "state_lifecycle": "Bitmask state tracking allocated vs free contiguous chunks",
+          "synchronization": "Atomic word bitwise operations for chunk allocation",
+          "expected_oracle": "test_acceptance.py (contiguous chunk allocation and free) + test_invariants.py (double-free rejection and bounds enforcement)",
+          "expected_gate7": "Single-file patch fails bitmask alignment or double-free guard",
+          "distinction_rationale": "Manages raw byte offsets and power-of-two chunk alignment bitmasks without high-level string tokens or temporal leases.",
+          "duplication_risk": "Low",
+          "qualification_risk": "Low (strictly multi-file coupled)",
+          "capacity_category": "SINGLE_INSTANCE"
+        },
+        {
+          "family_id": "FAM-15",
+          "title": "Bit-Packed Binary Message Framing with Protocol Flag Envelopes",
+          "archetype": "Header-Bitfield Parser with Magic Byte Validation",
+          "nearest_neighbor": "p8e-calibration-31 (Varint/TLV Codec)",
+          "dependency_topology": "Packet parser (stream reader -> header validator -> bitfield decoder)",
+          "failure_propagation": "Invalid magic bytes or reserved bit set raises ProtocolViolationException",
+          "state_lifecycle": "Fixed-size header chunk buffering with payload length slicing",
+          "synchronization": "Synchronous byte stream processing",
+          "expected_oracle": "test_acceptance.py (multi-flag envelope parsing) + test_invariants.py (reserved bit enforcement and magic byte rejection)",
+          "expected_gate7": "Single-file patch fails flag bitmask extraction or header boundary validation",
+          "distinction_rationale": "Operates on fixed 8-byte binary headers with bitfield flags (compression, encryption, priority) and magic byte guards, distinct from variable-length TLV.",
+          "duplication_risk": "Low",
+          "qualification_risk": "Low (strictly multi-file coupled)",
+          "capacity_category": "SINGLE_INSTANCE"
+        },
+        {
+          "family_id": "FAM-17",
+          "title": "Cryptographic Hash Chain Authenticator with Merkle Path Verification",
+          "archetype": "Merkle Tree Audit Path Verifier with Root Commitment",
+          "nearest_neighbor": "p8e-calibration-16 (Key Rotation)",
+          "dependency_topology": "Authentication chain (tree verifier -> audit path parser -> hash engine)",
+          "failure_propagation": "Tampered audit sibling hash raises ProofInvalidException",
+          "state_lifecycle": "Immutable tree root commitment with dynamic leaf audit proofs",
+          "synchronization": "Synchronous SHA-256 tree hashing",
+          "expected_oracle": "test_acceptance.py (valid Merkle proof verification) + test_invariants.py (tampered sibling or root rejection)",
+          "expected_gate7": "Single-file patch fails sibling hash ordering or root comparison",
+          "distinction_rationale": "Binary Merkle tree hashing and audit path verification is structurally distinct from HMAC token verification and key rotation.",
+          "duplication_risk": "Low",
+          "qualification_risk": "Low (strictly multi-file coupled)",
+          "capacity_category": "SINGLE_INSTANCE"
+        },
+        {
+          "family_id": "FAM-18",
+          "title": "Bi-Directional Key-Value Map with Injective Inversion Guard",
+          "archetype": "Bi-Directional Invertible Index with Uniqueness Invariant",
+          "nearest_neighbor": "p8e-candidate-01 (API Evolution)",
+          "dependency_topology": "Dual-index map (bimap facade -> forward index -> inverse index)",
+          "failure_propagation": "Non-injective insertion raises DuplicateValueException, preserving both indexes intact",
+          "state_lifecycle": "Symmetric dual-hash map synchronization",
+          "synchronization": "Synchronous atomic forward/inverse insertion",
+          "expected_oracle": "test_acceptance.py (bi-directional lookup and inverse view) + test_invariants.py (atomic rollback on duplicate value insertion)",
+          "expected_gate7": "Single-file patch fails inverse index synchronization or collision rollback",
+          "distinction_rationale": "Maintains strict 1-to-1 bijection across two hash maps with transactional rollback on collision, distinct from message serialization.",
+          "duplication_risk": "Low",
+          "qualification_risk": "Low (strictly multi-file coupled)",
+          "capacity_category": "SINGLE_INSTANCE"
+        },
+        {
+          "family_id": "FAM-09",
+          "title": "Bounded Work-Stealing Deque with Contention Arbitration",
+          "archetype": "Double-Ended Lock-Free Queue with Worker-Thief Asymmetry",
+          "nearest_neighbor": "p8e-calibration-26 (Ring Buffer)",
+          "dependency_topology": "Deque structure (deque facade -> worker interface -> thief interface)",
+          "failure_propagation": "Empty steal attempts return sentinel None without raising; race condition triggers retry",
+          "state_lifecycle": "Worker LIFO push/pop at bottom; Thief FIFO steal at top",
+          "synchronization": "Atomic CAS bottom/top index synchronization",
+          "expected_oracle": "test_acceptance.py (LIFO worker pop and FIFO thief steal) + test_invariants.py (no duplicate delivery during concurrent steal)",
+          "expected_gate7": "Single-file patch fails bottom/top index arbitration invariant",
+          "distinction_rationale": "Asymmetric double-ended access (local LIFO worker vs remote FIFO thief) with contention arbitration, distinct from FIFO ring buffer.",
+          "duplication_risk": "Medium",
+          "qualification_risk": "Low (strictly multi-file coupled)",
+          "capacity_category": "SINGLE_INSTANCE"
+        },
+        {
+          "family_id": "FAM-11",
+          "title": "Finite State Machine Transition Guard with Audit Ledger",
+          "archetype": "Flat FSM Transition Table with Pre-Condition Guards",
+          "nearest_neighbor": "p8e-calibration-24 (Hierarchical Workflow DAG)",
+          "dependency_topology": "FSM container (fsm engine -> transition validator -> audit ledger)",
+          "failure_propagation": "Illegal state transition raises InvalidTransitionException and appends rejection entry to ledger",
+          "state_lifecycle": "Explicit atomic state transition with history audit trail",
+          "synchronization": "Synchronous state transition evaluation",
+          "expected_oracle": "test_acceptance.py (legal state transitions and guard checks) + test_invariants.py (rejection audit logging and state immutability on error)",
+          "expected_gate7": "Single-file patch fails guard predicate evaluation or ledger audit integrity",
+          "distinction_rationale": "3-file flat FSM with transition table and audit log, structurally distinct from 5-file hierarchical workflow with fork-join barriers.",
+          "duplication_risk": "Medium",
+          "qualification_risk": "Low (strictly multi-file coupled)",
+          "capacity_category": "SINGLE_INSTANCE"
+        },
+        {
+          "family_id": "FAM-19",
+          "title": "Token-Bucket Ingress Rate Limiter with Sliding Window Spike Smoothing",
+          "archetype": "Token Bucket Ingress Controller with Temporal Leaky Fill",
+          "nearest_neighbor": "p8e-calibration-21 (Priority Queue)",
+          "dependency_topology": "Rate limiter (limiter facade -> token bucket -> time clock)",
+          "failure_propagation": "Exhausted token bucket returns Rejected with retry-after duration",
+          "state_lifecycle": "Continuous fractional token replenishment based on delta-time",
+          "synchronization": "Thread-safe atomic token decrement and clock update",
+          "expected_oracle": "test_acceptance.py (burst capacity and sustained rate limit) + test_invariants.py (rejection when empty and correct retry-after headers)",
+          "expected_gate7": "Single-file patch fails token replenishment math or burst allowance",
+          "distinction_rationale": "Token bucket rate limiting with mathematical continuous refill, distinct from priority task scheduling.",
+          "duplication_risk": "Low",
+          "qualification_risk": "Low (strictly multi-file coupled)",
+          "capacity_category": "SINGLE_INSTANCE"
+        },
+        {
+          "family_id": "FAM-20",
+          "title": "Task Batch Aggregator with Timeout Flush & Chunk Packaging",
+          "archetype": "Time-and-Size Bounded Batch Flusher",
+          "nearest_neighbor": "p8e-calibration-26 (Ring Buffer)",
+          "dependency_topology": "Batch flusher (aggregator -> batch accumulator -> flush trigger)",
+          "failure_propagation": "Downstream flush failure buffers batch and triggers exponential retry",
+          "state_lifecycle": "Accumulating elements until max_batch_size reached OR timeout_ms elapsed",
+          "synchronization": "Timer thread condition variable signaling batch readiness",
+          "expected_oracle": "test_acceptance.py (size-based and timeout-based flushes) + test_invariants.py (zero element loss on flush error)",
+          "expected_gate7": "Single-file patch fails timer condition signal or batch boundary slicing",
+          "distinction_rationale": "Dual-trigger (size OR timeout) batch aggregation, distinct from fixed circular ring buffer.",
+          "duplication_risk": "Low",
+          "qualification_risk": "Low (strictly multi-file coupled)",
+          "capacity_category": "SINGLE_INSTANCE"
+        },
+        {
+          "family_id": "FAM-21",
+          "title": "LRU Memory Cache with Reference Pinning & Weakref Eviction",
+          "archetype": "Doubly-Linked Hash Map with Pinning Guard",
+          "nearest_neighbor": "p8e-calibration-22 (Write-Through Cache)",
+          "dependency_topology": "In-memory cache (cache facade -> doubly linked list -> hash table)",
+          "failure_propagation": "Attempt to evict pinned item raises EvictionError without modifying list",
+          "state_lifecycle": "O(1) node movement to head on access; tail eviction of unpinned nodes",
+          "synchronization": "Synchronous list pointer manipulation",
+          "expected_oracle": "test_acceptance.py (LRU eviction order and pin/unpin) + test_invariants.py (pinned entries never evicted regardless of age)",
+          "expected_gate7": "Single-file patch fails doubly-linked pointer updates or pin exclusion",
+          "distinction_rationale": "In-memory doubly-linked list LRU with item reference pinning, distinct from multi-threaded single-flight mutex cache.",
+          "duplication_risk": "Low",
+          "qualification_risk": "Low (strictly multi-file coupled)",
+          "capacity_category": "SINGLE_INSTANCE"
+        },
+        {
+          "family_id": "FAM-22",
+          "title": "Multi-Source Metric Quantile Sampler with Reservoir Merging",
+          "archetype": "Distributed Histogram with Quantile Approximation",
+          "nearest_neighbor": "p8e-calibration-08 (Telemetry Aggregator)",
+          "dependency_topology": "Sampler (quantile estimator -> t-digest / greenwald-khanna -> merger)",
+          "failure_propagation": "Incompatible compression factors raise MergeError",
+          "state_lifecycle": "Centroid cluster generation and dynamic merge compression",
+          "synchronization": "Thread-safe centroid array updates",
+          "expected_oracle": "test_acceptance.py (quantile approximation accuracy) + test_invariants.py (centroid count memory bound maintenance)",
+          "expected_gate7": "Single-file patch fails centroid merge math or quantile interpolation",
+          "distinction_rationale": "T-Digest centroid merge approximation, distinct from raw sliding window bucket arrays.",
+          "duplication_risk": "Low",
+          "qualification_risk": "Low (strictly multi-file coupled)",
+          "capacity_category": "SINGLE_INSTANCE"
+        }
+      ]
+    },
+    "tier2": {
+      "current_eligible": 9,
+      "target_eligible": 20,
+      "remaining_required": 11,
+      "identified_candidate_opportunities": 16,
+      "structural_slack": 5,
+      "status": "TIER2_CAPACITY_SUPPORTED",
+      "families": [
+        {
+          "family_id": "FAM-T2-01",
+          "title": "Circuit Breaker with Half-Open Probing & Failure Rate Sliding Window",
+          "archetype": "3-State Circuit Breaker with Ring-Buffer Failure Rate Window",
+          "nearest_neighbor": "p8e-calibration-12 (Connection Pool with Breaker)",
+          "distinction_rationale": "Dedicated standalone circuit breaker library operating on call wrappers, sliding error percentages, and probe timeouts across 4 files without connection leasing."
+        },
+        {
+          "family_id": "FAM-T2-02",
+          "title": "Bounded Work-Stealing Task Scheduler with Thief Contention Arbitration",
+          "archetype": "Multi-Worker Scheduler with Local Deques and Contention Resolution",
+          "nearest_neighbor": "p8e-calibration-21 (Priority Queue)",
+          "distinction_rationale": "Multi-threaded worker pool where each worker owns a local deque and steals from peers on idle with random backoff, distinct from single priority heap."
+        },
+        {
+          "family_id": "FAM-T2-03",
+          "title": "Dynamic Adaptive Load Shedder with CPU/Latency Feedback Loop",
+          "archetype": "Feedback-Driven Ingress Shedder with EMA Response Time Tracking",
+          "nearest_neighbor": "p8e-calibration-21 (Priority Queue)",
+          "distinction_rationale": "Rejects low-priority requests dynamically when exponential moving average (EMA) latency exceeds target SLA threshold across 4 files."
+        },
+        {
+          "family_id": "FAM-T2-04",
+          "title": "Distributed Lease Heartbeat Coordinator with Fencing Tokens",
+          "archetype": "Leader Lease Manager with Monotonic Fencing Tokens",
+          "nearest_neighbor": "p8e-calibration-28 (Resource Pool)",
+          "distinction_rationale": "Focuses on leader election, heartbeat renewal, and monotonically increasing fencing tokens to prevent split-brain zombies across 4 files."
+        },
+        {
+          "family_id": "FAM-T2-05",
+          "title": "Gossip Protocol Membership Ledger with Failure Detector (SWIM)",
+          "archetype": "Decentralized Membership Ledger with Ping-Ack Indirect Probing",
+          "nearest_neighbor": "p8e-calibration-35 (Consistent Hash Ring)",
+          "distinction_rationale": "Peer-to-peer gossip protocol with indirect ping probing and suspicion timers across 4 files without hash placement."
+        },
+        {
+          "family_id": "FAM-T2-06",
+          "title": "Distributed Barrier Synchronization Coordinator with Timed Join Quorum",
+          "archetype": "Multi-Party Barrier with Phase Roll and Quorum Timeout",
+          "nearest_neighbor": "p8e-calibration-10 (Saga Coordinator)",
+          "distinction_rationale": "Cyclic barrier allowing N parties to rendezvous before phase advance, with generation counters and timed aborts."
+        },
+        {
+          "family_id": "FAM-T2-07",
+          "title": "Multi-Index Inverted Search Query Engine with Boolean AST Evaluation",
+          "archetype": "Inverted Index with Posting List Intersection and Union",
+          "nearest_neighbor": "p8e-calibration-30 (Topic Subscription Tree)",
+          "distinction_rationale": "Parses boolean query ASTs (AND, OR, NOT) and intersects sorted posting lists across 4 files without pub-sub topic routing."
+        },
+        {
+          "family_id": "FAM-T2-08",
+          "title": "Sliding Log Window Aggregator with Decay Weighting",
+          "archetype": "Time-Decayed Stream Metric Aggregator",
+          "nearest_neighbor": "p8e-calibration-08 (Telemetry Aggregator)",
+          "distinction_rationale": "Applies exponential decay half-life weights to event logs in real time across 4 files."
+        },
+        {
+          "family_id": "FAM-T2-09",
+          "title": "Software Transactional Memory (STM) Coordinator with Optimistic Validation",
+          "archetype": "In-Memory STM with Read/Write Sets and Commit Phase Validation",
+          "nearest_neighbor": "p8e-calibration-11 (Lock Arbiter)",
+          "distinction_rationale": "Lock-free transactional memory evaluating read/write sets at commit time with automatic retry on conflict."
+        },
+        {
+          "family_id": "FAM-T2-10",
+          "title": "Token Bucket Ingress Controller with Multi-Key Tenant Quota Pools",
+          "archetype": "Hierarchical Multi-Tenant Token Bucket",
+          "nearest_neighbor": "p8e-calibration-28 (Resource Pool)",
+          "distinction_rationale": "Hierarchical rate limiting enforcing global and per-tenant burst quotas across 4 files."
+        },
+        {
+          "family_id": "FAM-T2-11",
+          "title": "Event-Driven State Sieve with Deadlock Detection and Event Dedup",
+          "archetype": "Idempotent Event Filter with Sliding Dedup Window",
+          "nearest_neighbor": "p8e-calibration-07 (Event Filter)",
+          "distinction_rationale": "Deduplicates high-velocity event streams using rolling hash sets and timeout expirations across 4 files."
+        },
+        {
+          "family_id": "FAM-T2-12",
+          "title": "Asynchronous Future Barrier with Cancellation Token Propagation",
+          "archetype": "Task Composition Tree with Hierarchical Cancellation",
+          "nearest_neighbor": "p8e-calibration-24 (Workflow State Machine)",
+          "distinction_rationale": "Tree of async tasks where canceling a parent immediately triggers cooperative abort down child branches across 4 files."
+        },
+        {
+          "family_id": "FAM-T2-13",
+          "title": "Read-Copy-Update (RCU) Shared Pointer Registry with Grace Period Reclaimer",
+          "archetype": "RCU Memory Reclaimer with Epoch Tracking",
+          "nearest_neighbor": "p8e-calibration-28 (Resource Pool)",
+          "distinction_rationale": "Lockless reader access with background grace period synchronization before freeing obsolete pointers."
+        },
+        {
+          "family_id": "FAM-T2-14",
+          "title": "Distributed Multi-Resource Deadlock Detector with Wait-For Graph Serialization",
+          "archetype": "Distributed WFG Cycle Finder with Message Passing",
+          "nearest_neighbor": "p8e-calibration-11 (Lock Arbiter)",
+          "distinction_rationale": "Exchanges wait-for graph fragments across simulated nodes to detect cross-node distributed deadlock cycles."
+        },
+        {
+          "family_id": "FAM-T2-15",
+          "title": "Adaptive Bounded Queue with Flow-Controlled Backpressure Escalation",
+          "archetype": "Queue with CoDel (Controlled Delay) Drop Head Flow Control",
+          "nearest_neighbor": "p8e-calibration-26 (Ring Buffer)",
+          "distinction_rationale": "Monitors packet sojourn time in queue and drops early packets when queuing delay exceeds target time across 4 files."
+        },
+        {
+          "family_id": "FAM-T2-16",
+          "title": "Two-Phase Distributed Configuration Commit with Rollback Barrier",
+          "archetype": "Config Synchronization Engine with Atomic Commit/Abort",
+          "nearest_neighbor": "p8e-candidate-03 (2PC Coordinator)",
+          "distinction_rationale": "Applies new configuration profiles across cluster nodes atomically using 2PC with rollback on any single validation failure."
+        }
+      ]
+    },
+    "tier3": {
+      "current_eligible": 9,
+      "target_eligible": 20,
+      "remaining_required": 11,
+      "identified_candidate_opportunities": 15,
+      "structural_slack": 4,
+      "status": "TIER3_CAPACITY_SUPPORTED",
+      "families": [
+        {
+          "family_id": "FAM-T3-01",
+          "title": "Raft Consensus State Machine with AppendEntries RPC & Leader Heartbeats",
+          "archetype": "Distributed Consensus Engine with Leader Election & Replicated Log",
+          "nearest_neighbor": "p8e-candidate-03 (2PC Coordinator)",
+          "distinction_rationale": "Full Raft consensus protocol implementing leader election, randomized election timers, term tracking, log replication matching, and commit index advancement across 5 files."
+        },
+        {
+          "family_id": "FAM-T3-02",
+          "title": "Distributed Read-Repair Cache Mesh with Version Vectors & Quorum Invalidation",
+          "archetype": "Multi-Node Cache Mesh with Quorum Reads and Background Repair",
+          "nearest_neighbor": "p8e-calibration-22 (Write-Through Cache)",
+          "distinction_rationale": "Coordinated cache mesh across N nodes that sends quorum reads (R=2, W=2, N=3), detects stale data using version vectors, and triggers asynchronous read-repair writes across 5 files."
+        },
+        {
+          "family_id": "FAM-T3-03",
+          "title": "Multi-Raft Partition Rebalancer with Dynamic Range Splitting & Transfer",
+          "archetype": "Partition Sharding Engine with Range Splits and Lease Transfers",
+          "nearest_neighbor": "p8e-calibration-35 (Consistent Hash Ring)",
+          "distinction_rationale": "Manages partitioned storage ranges that dynamically split when size threshold is reached and migrate leadership across nodes."
+        },
+        {
+          "family_id": "FAM-T3-04",
+          "title": "Write-Ahead Log Segment Rollover with Checkpointing & Garbage Collection",
+          "archetype": "Segmented Disk WAL Engine with LSN Checkpoint Reclamation",
+          "nearest_neighbor": "p8e-calibration-23 (LSM Memtable Compaction)",
+          "distinction_rationale": "Focuses on segmented append logs on disk, CRC-32 integrity per record, segment rollover, log sequence number (LSN) tracking, and GC of retired segments."
+        },
+        {
+          "family_id": "FAM-T3-05",
+          "title": "Distributed Query Planner with Pushdown Predicates & Hash Join Operator",
+          "archetype": "Relational Query Engine with AST Optimization and Stream Joins",
+          "nearest_neighbor": "p8e-candidate-06 (ETL Stream Pipeline)",
+          "distinction_rationale": "Takes SQL-like query ASTs, optimizes execution plans by pushing down filter predicates, and executes in-memory hash joins across 5 files."
+        },
+        {
+          "family_id": "FAM-T3-06",
+          "title": "Distributed Rate Limiter with Sliding Log Window & Token Synchronization",
+          "archetype": "Cluster-Aware Rate Limiter with Gossip Token Sync",
+          "nearest_neighbor": "p8e-calibration-21 (Priority Queue)",
+          "distinction_rationale": "Multi-node rate limiting coordinator tracking sliding log timestamps with periodic peer delta sync across 5 files."
+        },
+        {
+          "family_id": "FAM-T3-07",
+          "title": "B-Tree Storage Engine with Page Latch Crabbing & Node Splitting",
+          "archetype": "Disk Page B+ Tree Index with Concurrency Latch Crabbing",
+          "nearest_neighbor": "p8e-calibration-23 (LSM Compaction)",
+          "distinction_rationale": "Fixed-size 4KB disk page B+ tree implementing parent-to-child latch crabbing, leaf key insertion, and page splitting."
+        },
+        {
+          "family_id": "FAM-T3-08",
+          "title": "Distributed Job Graph Scheduler with Dynamic Rescheduling & Fault Recovery",
+          "archetype": "DAG Computation Engine with Upstream Task Failure Re-execution",
+          "nearest_neighbor": "p8e-calibration-24 (Workflow State Machine)",
+          "distinction_rationale": "Distributed execution engine for large compute DAGs that handles worker loss by rescheduling failed subtrees with lineage replay."
+        },
+        {
+          "family_id": "FAM-T3-09",
+          "title": "Multi-Tenant Quota Enforcer with Sliding Cost Windows & Priority Throttling",
+          "archetype": "Multi-Dimensional Resource Governor with Priority Degradation",
+          "nearest_neighbor": "p8e-calibration-15 (Plugin Sandbox)",
+          "distinction_rationale": "Tracks CPU, memory, and IOPS consumption across tenants using sliding cost windows and throttles low-priority jobs when shared capacity saturates."
+        },
+        {
+          "family_id": "FAM-T3-10",
+          "title": "Vector Embedding Index with HNSW Graph Traversal & Pruning",
+          "archetype": "Hierarchical Navigable Small World Graph with Heuristic Edge Pruning",
+          "nearest_neighbor": "p8e-calibration-35 (Consistent Hash Ring)",
+          "distinction_rationale": "Multi-layer graph index for high-dimensional vector search with greedy neighbor search and heuristic connection pruning across 5 files."
+        },
+        {
+          "family_id": "FAM-T3-11",
+          "title": "Paxos Atomic Broadcast Engine with View Changes and Ballot Numbers",
+          "archetype": "Multi-Paxos Consensus with Leader Lease and View Evolution",
+          "nearest_neighbor": "p8e-candidate-03 (2PC Coordinator)",
+          "distinction_rationale": "Classic Multi-Paxos implementing prepare/promise phases, ballot numbers, leader view changes, and state machine log replication across 5 files."
+        },
+        {
+          "family_id": "FAM-T3-12",
+          "title": "Time-Series Chunk Compressor with Gorilla Delta-of-Delta Bit Packing",
+          "archetype": "Lossless Time-Series Chunk Storage with XOR Floating-Point Packing",
+          "nearest_neighbor": "p8e-calibration-08 (Telemetry Aggregator)",
+          "distinction_rationale": "Compresses timestamp and float streams using Gorilla delta-of-delta timestamp encoding and XOR floating point bit-packing into fixed chunks."
+        },
+        {
+          "family_id": "FAM-T3-13",
+          "title": "Strict Two-Phase Locking Transaction Engine with Wound-Wait Deadlock Prevention",
+          "archetype": "Strict 2PL Engine with Wound-Wait Preemption and Shared/Exclusive Locks",
+          "nearest_neighbor": "p8e-calibration-11 (Lock Arbiter)",
+          "distinction_rationale": "Implements strict 2PL where locks are held until commit, combined with transaction age-based wound-wait aborts to guarantee deadlock freedom across 5 files."
+        },
+        {
+          "family_id": "FAM-T3-14",
+          "title": "Distributed Event Log with Partition Rebalancing & Consumer Group Coordination",
+          "archetype": "Kafka-Style Partitioned Log with Heartbeat Rebalance Protocol",
+          "nearest_neighbor": "p8e-calibration-30 (Topic Tree)",
+          "distinction_rationale": "Consumer group coordinator that detects consumer failure via heartbeats and triggers partition reassignment across remaining active consumers."
+        },
+        {
+          "family_id": "FAM-T3-15",
+          "title": "Actor Model Runtime with Mailbox Maildrop & Supervision Hierarchies",
+          "archetype": "Erlang/Akka Style Actor System with One-For-One Supervision",
+          "nearest_neighbor": "p8e-calibration-24 (Workflow State Machine)",
+          "distinction_rationale": "Asynchronous message-passing actors with isolated mailboxes, actor lifecycle supervision strategies (Resume, Restart, Stop, Escalate), and dead-letter handling across 5 files."
+        }
+      ]
+    }
+  },
+  "overall_portfolio": {
+    "current_eligible": 30,
+    "target_eligible": 60,
+    "remaining_required": 30,
+    "total_candidate_opportunities": 43,
+    "overall_slack": 13,
+    "status": "N60_PORTFOLIO_CAPACITY_SUPPORTED"
+  }
+}

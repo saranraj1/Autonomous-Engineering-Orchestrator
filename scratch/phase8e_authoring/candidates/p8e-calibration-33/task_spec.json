@@ -1,0 +1,50 @@
+{
+  "task_id": "p8e-calibration-33",
+  "title": "Hierarchical Log Redaction Filter and Severity Threshold Cascade",
+  "tier": "Tier 1",
+  "domain_family": "Telemetry & Structural Observability",
+  "description": "Implement regex pattern masking, recursive dictionary sanitization, structured log record formatting, and hierarchical logger threshold propagation.",
+  "acceptance_criteria": [
+    "Sensitive tokens and configured dictionary keys are replaced with redaction masks",
+    "Nested dictionary structures are recursively sanitized without mutating original input payloads",
+    "Log records format correctly into structured JSON strings with timestamps and metadata",
+    "Parent logger records and child logger records propagate along the hierarchy respecting thresholds"
+  ],
+  "invariant_criteria": [
+    "Malformed log records with empty messages or invalid levels raise InvalidLogRecordError",
+    "Unknown log level strings raise InvalidLogLevelError",
+    "Sub-threshold records are discarded deterministically without invocation of redaction or emission handlers"
+  ],
+  "initial_file_hashes": {
+    "src/redaction_policy.py": "1e6578174c1ea9e23884cdc03cb240e8f4a8e966433121ceaacd1fb87ded0cd2",
+    "src/log_record_formatter.py": "bc2af78a3f96cc677f6297933005f05b70c24a9b0e5d1f035da494e8c559d0cb",
+    "src/cascade_logger.py": "df94b3feafb494f5e4330c4a025df57b2802f8212fc844083ae9d9ff9ca467ff"
+  },
+  "reference_file_hashes": {
+    "src/redaction_policy.py": "3ff240de58a6a87f5e806ca03476d893531b4448988ceb080927f2fc6a5aaa11",
+    "src/log_record_formatter.py": "7ac3a62c9f6d46949906a2b6bb5774b6166050d1ecd406e4cbc0a3b6c29668e9",
+    "src/cascade_logger.py": "fca619e2b196859d087ccd4296804317e4ccd9fc2997d2f843232174367640dd"
+  },
+  "test_acceptance_hash": "46a4489db41a97f8f0c4c322363acb2a0236c04a6e6a6b028242cb783feb8efd",
+  "test_invariants_hash": "266d850e15f36d87483ebbc514af2d2e09a421827205cbf8d1b9f71fc3cc5715",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/redaction_policy.py",
+    "src/log_record_formatter.py",
+    "src/cascade_logger.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-33",
+    "tier": "Tier 1",
+    "domain_family": "Telemetry & Structural Observability",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Hierarchical logger cascade: RedactionPolicy <- LogRecordFormatter <- CascadeLogger",
+    "cross_boundary_contracts": "Case-insensitive redaction matching, recursive JSON sanitization traversal, threshold level filtering",
+    "state_concurrency_requirements": "Synchronous log capture buffer and deterministic parent propagation",
+    "expected_reasoning_horizon": "Recursive tree traversal for data sanitization, regex substitution, multi-node logger threshold propagation",
+    "expected_non_local_failure_modes": "Fixing regex redaction without recursive JSON traversal leaves nested keys unmasked; fixing threshold in logger leaves formatter leaking sensitive strings",
+    "why_int5_alone_insufficient": "Requires simultaneous coordination across regex masking rules, JSON serializer traversal, and threshold cascade trees",
+    "why_not_merely_more_tokens": "Requires rigorous case-insensitive security redaction and hierarchical threshold guarantees across 3 coupled modules"
+  }
+}

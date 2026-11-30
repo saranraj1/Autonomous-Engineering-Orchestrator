@@ -1,0 +1,47 @@
+{
+  "task_id": "p8e-calibration-27",
+  "title": "Cascading Configuration Resolver with Multi-Source Layering and Immutability Freezing",
+  "tier": "Tier 1",
+  "domain_family": "Configuration Systems & Layered Inheritance",
+  "description": "Implement cascading configuration resolver with layer priority precedence, type coercion, and frozen immutable access.",
+  "acceptance_criteria": [
+    "Configurations resolve hierarchically with higher priority layers overriding lower priority defaults",
+    "Typed integer accessors coerce string representations accurately"
+  ],
+  "invariant_criteria": [
+    "Attempting to mutate resolved configuration raises ConfigFrozenError",
+    "Resolved configuration dictionaries are deeply isolated from subsequent caller mutations"
+  ],
+  "initial_file_hashes": {
+    "src/config_layer.py": "cdabfed17abcf1765390b07a41677dd4f7225548e08b6fafc056a80e0356ac78",
+    "src/inheritance_resolver.py": "943d2f48fbfc20f44bcefe93a2b4d6c1bde0a6ba11f7e9c87e8e2e49ab72d519",
+    "src/frozen_config_facade.py": "a33589c88db5fc37d64fc3eab3c69befd8fbfa15f16727d4635e82280f98cab7"
+  },
+  "reference_file_hashes": {
+    "src/config_layer.py": "5a0459ce85d9619b1c5bf26e8f6369ca5f8a3cd0039ec69b7938cea464461334",
+    "src/inheritance_resolver.py": "48967fd4a9716275196848177c80a9d49c546cf35136dc8a810ce60cade5c8e8",
+    "src/frozen_config_facade.py": "6befc47e7933ac288390d35375f85d4ccc3d8c67aab3f9184e98f575a5db74cd"
+  },
+  "test_acceptance_hash": "099b960bd1302dbe7236e483617de40c3f45a18ab262fbd502508a5f56c58e21",
+  "test_invariants_hash": "049d49eb130bde86ec0bde6fd20c1298cb653b80d4937bddcc998d3be07902af",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/config_layer.py",
+    "src/frozen_config_facade.py",
+    "src/inheritance_resolver.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-27",
+    "tier": "Tier 1",
+    "domain_family": "Configuration Systems & Layered Inheritance",
+    "affected_files_count": 3,
+    "relevant_modules_count": 3,
+    "dependency_graph_characteristics": "Layered config DAG: frozen_facade -> inheritance_resolver -> config_layer",
+    "cross_boundary_contracts": "ConfigFrozenError contract, layer priority weighting protocol, typed coercion schema",
+    "state_concurrency_requirements": "Multi-layer priority resolution with post-resolution immutable state freezing",
+    "expected_reasoning_horizon": "Reconciling layer precedence weights, type parsing, and immutable facade access across 3 files",
+    "expected_non_local_failure_modes": "Patching facade alone leaves precedence reversed; patching resolver alone leaves configuration mutable",
+    "why_int5_alone_insufficient": "INT-5 trace shows wrong value assertion on timeout, inducing hardcoded override in facade that violates multi-source inheritance",
+    "why_not_merely_more_tokens": "Requires coordinating priority layering, type coercion contracts, and frozen container immutability across 3 files"
+  }
+}

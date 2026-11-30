@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-candidate-02",
+  "tier": "Tier 1",
+  "domain_family": "Configuration Systems",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Layered config architecture: store depends on loader which validates via schema",
+  "cross_boundary_contracts": "ConfigSchema validation dict, migrate_legacy_keys dictionary mapping, dot-notation path accessor",
+  "state_concurrency_requirements": "Read-heavy runtime store with registered change watchers and atomic dictionary swapping",
+  "expected_reasoning_horizon": "Requires coordinated schema migration in loader and dot-notation lookup traversal in store",
+  "expected_non_local_failure_modes": "Modifying loader alone leaves store unable to resolve dot-notation paths, failing client queries",
+  "why_int5_alone_insufficient": "INT-5 localized traceback only shows KeyError in store, resulting in a local patch that fails schema validation in loader",
+  "why_not_merely_more_tokens": "Complexity comes from cross-module schema synchronization across loader, schema, and store modules"
+}

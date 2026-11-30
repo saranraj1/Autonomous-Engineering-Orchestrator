@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-20",
+  "tier": "Tier 1",
+  "domain_family": "Rate Limiting & Traffic Shaping",
+  "affected_files_count": 3,
+  "relevant_modules_count": 3,
+  "dependency_graph_characteristics": "Traffic control pipeline: rate_limiter_facade -> (sliding_log, token_reservoir)",
+  "cross_boundary_contracts": "RateLimitDecision dataclass, TokenReservoir replenishment contract, SlidingLog timestamp pruning",
+  "state_concurrency_requirements": "Time-sliding window history pruning coordinated with continuous token replenishment math",
+  "expected_reasoning_horizon": "Reconciling timestamp window pruning, dynamic burst token replenishment, and retry-after calculation across 3 files",
+  "expected_non_local_failure_modes": "Patching facade without timestamp pruning in sliding log causes memory bloat; patching reservoir without elapsed time logic leaks burst capacity",
+  "why_int5_alone_insufficient": "INT-5 localized trace only indicates assertion failure in RateLimitDecision.allowed, prompting naive bypass that breaks token reservoir mathematics",
+  "why_not_merely_more_tokens": "Requires coordinating sliding timestamp arrays, continuous token refill equations, and multi-tier throttle decisions across 3 files"
+}

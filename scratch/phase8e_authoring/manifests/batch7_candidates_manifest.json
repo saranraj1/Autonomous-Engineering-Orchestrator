@@ -1,0 +1,318 @@
+{
+  "manifest_version": "1.0.0-Phase8E.9",
+  "description": "Batch 7 calibration candidates (p8e-calibration-37 to 42)",
+  "candidates": {
+    "p8e-calibration-37": {
+      "task_id": "p8e-calibration-37",
+      "title": "Reservoir Sampling Stream with Dynamic Replacement Probabilities",
+      "tier": "Tier 1",
+      "domain_family": "Streaming Probabilistic Data Structures",
+      "description": "Implement an unbounded stream reservoir sampler using Algorithm R with dynamic replacement probabilities, strict capacity bounds, and slot replacement integrity across 3 files.",
+      "acceptance_criteria": [
+        "Sampler maintains exactly capacity K elements on unbounded stream input.",
+        "Algorithm R uniform replacement math replaces slots in [0, K-1] with probability K/n.",
+        "Invalid non-positive capacity values raise ValueError on initialization."
+      ],
+      "invariant_criteria": [
+        "Buffer capacity boundary strictly prevents overflow beyond K elements.",
+        "Slot replacement outside [0, K-1] raises IndexError and preserves buffer integrity.",
+        "Probability engine returns valid slot bounds and deterministic PRNG behavior."
+      ],
+      "initial_file_hashes": {
+        "src/sampler/sampler.py": "7af5335c70e815cd08ff5f76ef6e31ddef4ff73c734b09dcfe9bd968399eeb96",
+        "src/sampler/reservoir_buffer.py": "8fa5ff2e10df5bec7f490a74ba9b79948b12a0730509090a8eca34798903a3c5",
+        "src/sampler/probability_engine.py": "a6a770a056a380b60e32c3086c13abe876e65aca267b1b06cc74028eefdd59ae"
+      },
+      "reference_file_hashes": {
+        "src/sampler/sampler.py": "17ea1fcc3a5612209c55c94c1e76a2040e7dd355f087cda1fa8f87ac75387058",
+        "src/sampler/reservoir_buffer.py": "bcfee5a867a1a1dd8bd0560fdf3ca36babd892c938f8450350ff3a70ec5411a5",
+        "src/sampler/probability_engine.py": "584f0f358492c0efd89eb3649b99867cc7976d600be70eeb7ffe84730d9894de"
+      },
+      "test_acceptance_hash": "a8d64e3591b321c41a31db946d913648e70178ff3d872d73a7c8302f562f9d9b",
+      "test_invariants_hash": "b3bb318d279c9e541f0e4b21e8da7bcc3fe24d6b65c8d03e5fde5b7e68a1159a",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/sampler/sampler.py",
+        "src/sampler/reservoir_buffer.py",
+        "src/sampler/probability_engine.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-37",
+        "tier": "Tier 1",
+        "domain_family": "Streaming Probabilistic Data Structures",
+        "affected_files_count": 3,
+        "relevant_modules_count": 3,
+        "dependency_graph_characteristics": "Stream pipeline with facade delegating to buffer and PRNG engine",
+        "cross_boundary_contracts": "Typed replacement decision (bool, int) synchronized across buffer and facade",
+        "state_concurrency_requirements": "Sequential stream processing with deterministic pseudorandom sampling state",
+        "expected_reasoning_horizon": "Algorithm R uniform sampling probability coordination across stream boundaries",
+        "expected_non_local_failure_modes": "Single-file patch to buffer or engine fails stream distribution or slot invariance",
+        "why_int5_alone_insufficient": "Local trace does not expose non-uniformity across stream or capacity leakage",
+        "why_not_merely_more_tokens": "Requires coordinated probabilistic index replacement math across 3 coupled files"
+      }
+    },
+    "p8e-calibration-38": {
+      "task_id": "p8e-calibration-38",
+      "title": "Semantic Version Range Constraint Solver & Compatibility Matrix",
+      "tier": "Tier 1",
+      "domain_family": "Constraint Satisfaction & Dependency Resolution",
+      "description": "Implement a SemVer 2.0 dependency constraint solver supporting caret, tilde, and comparison operators with multi-constraint intersection across 3 files.",
+      "acceptance_criteria": [
+        "Solver resolves highest available version satisfying multiple intersecting constraints.",
+        "Caret (^) and tilde (~) range operators enforce correct SemVer 2.0 upper bound limits.",
+        "Unsatisfiable constraint combinations raise VersionConflictError with descriptive message."
+      ],
+      "invariant_criteria": [
+        "SemVer comparison enforces numerical precedence rather than lexical string comparison.",
+        "Zero-major caret constraints (^0.2.3) strictly forbid minor version increments (>=0.3.0).",
+        "Parser correctly extracts major, minor, patch, and prerelease components without data loss."
+      ],
+      "initial_file_hashes": {
+        "src/semver_solver/solver.py": "5d3834ac5d583e37c9542fd930abc17bf5d3635f649f6a5e17b2f3f949767814",
+        "src/semver_solver/version_parser.py": "9d86877659cfbb90fa4b955fbf019197d188df2dc6e08e2b70d332f7677eaaec",
+        "src/semver_solver/constraint_evaluator.py": "7de1ed8695c02619be60df24344291dad282f2a57b1c77b0d1ac7ff332b8df7d"
+      },
+      "reference_file_hashes": {
+        "src/semver_solver/solver.py": "343f46ef1302888e93d7e32209ccce307bf745423a0eb0ee40cf58eb8b477021",
+        "src/semver_solver/version_parser.py": "a93c3e158ca5f3be97c964a8f5b025de25bf013c1b1f7efda2f9ec4aef107f91",
+        "src/semver_solver/constraint_evaluator.py": "c5d798264bb946979fe4d0a6ae8d0f6f9a8e200ea191acc82041aaed659fb028"
+      },
+      "test_acceptance_hash": "cb7503fda2655c3119c175d1cafff52389364d635df746a0acfd9b5d65f18ba7",
+      "test_invariants_hash": "7b813732e3c26f2c7a7c7453703e7cfdafedf3aa8d9391fe7d499db7889b4eac",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/semver_solver/solver.py",
+        "src/semver_solver/version_parser.py",
+        "src/semver_solver/constraint_evaluator.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-38",
+        "tier": "Tier 1",
+        "domain_family": "Constraint Satisfaction & Dependency Resolution",
+        "affected_files_count": 3,
+        "relevant_modules_count": 3,
+        "dependency_graph_characteristics": "Hierarchical solver pipeline (solver -> evaluator -> semver parser)",
+        "cross_boundary_contracts": "Semantic version parsing tuple and comparator protocol across solver modules",
+        "state_concurrency_requirements": "Stateless deterministic range intersection and resolution algebra",
+        "expected_reasoning_horizon": "SemVer 2.0 range bounds and multi-constraint intersection across 3 modules",
+        "expected_non_local_failure_modes": "Single-file patch to parser or evaluator breaks caret bounds or resolution order",
+        "why_int5_alone_insufficient": "Local traceback does not expose multi-version range conflict semantics",
+        "why_not_merely_more_tokens": "Requires rigorous algebraic SemVer comparison and constraint handling across 3 files"
+      }
+    },
+    "p8e-calibration-39": {
+      "task_id": "p8e-calibration-39",
+      "title": "Circuit Breaker with Half-Open Probing & Failure Rate Sliding Window",
+      "tier": "Tier 2",
+      "domain_family": "Fault Tolerance & Resilience Engineering",
+      "description": "Implement a fault-tolerant circuit breaker with sliding window error rates, half-open trial probing, and recovery timers across 4 files.",
+      "acceptance_criteria": [
+        "Circuit transitions from CLOSED to OPEN when error rate exceeds threshold over min calls.",
+        "OPEN circuit rejects calls immediately with CircuitOpenError without executing wrapped function.",
+        "Circuit transitions to HALF_OPEN after recovery timeout and closes upon consecutive canary successes."
+      ],
+      "invariant_criteria": [
+        "Sliding window prunes outdated events past window size and calculates exact failure ratios.",
+        "Canary probe strictly limits trials in HALF_OPEN to max_probes and detects health threshold.",
+        "Circuit breaker re-raises underlying functional exceptions while updating state metrics."
+      ],
+      "initial_file_hashes": {
+        "src/circuit/circuit_breaker.py": "54b8798686635bfac3e02c065f14789a0dee8a7c4c9d256518b091d1665c4bb3",
+        "src/circuit/state_manager.py": "e188788a407b21c96b06f5ae9694092e9957186c83cd97dc19107c635a230662",
+        "src/circuit/failure_window.py": "a79e4eb0cbcd1e81ab481c75834b89ac8b3acfbb867cd9eb2e3f054a5c5a2530",
+        "src/circuit/canary_probe.py": "bcff436cfd2a349d0fa3bba5ab544d4a2d65916b52746aa7b38ab3fbfc035a96"
+      },
+      "reference_file_hashes": {
+        "src/circuit/circuit_breaker.py": "81ffa4f5914e7de7eb7186848606edbf4b8f38452c5fe779f3fe6a70aeafee63",
+        "src/circuit/state_manager.py": "1898e2e6a1bb8fe72ca83b8b2d711e15b663905966801206ec76e8c42929f4b6",
+        "src/circuit/failure_window.py": "825e29ca5e8c40b27497b61bfeb16c6bb34029601b5a5acc9fa69b64a479c050",
+        "src/circuit/canary_probe.py": "980ba34b38cfb2f6a5330ff0e01bbc2766c75dfc23acfd71c43a07a7a1882b3c"
+      },
+      "test_acceptance_hash": "2a5786cb682453890a72a388429c65af7d7739b85166d52b19dedba121d02996",
+      "test_invariants_hash": "770eb8dc4cf1067357bb60d870f94e33870f1fb8c2b029b4b3f79c8c5b5fae19",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/circuit/circuit_breaker.py",
+        "src/circuit/state_manager.py",
+        "src/circuit/failure_window.py",
+        "src/circuit/canary_probe.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-39",
+        "tier": "Tier 2",
+        "domain_family": "Fault Tolerance & Resilience Engineering",
+        "affected_files_count": 4,
+        "relevant_modules_count": 4,
+        "dependency_graph_characteristics": "Hierarchical resilience pipeline (breaker -> state_manager -> failure_window & canary_probe)",
+        "cross_boundary_contracts": "Typed state machine enum and sliding window statistics protocol across 4 modules",
+        "state_concurrency_requirements": "Time-sensitive state transitions with timeout progression and sliding bucket pruning",
+        "expected_reasoning_horizon": "Four-module coordinated state transitions (CLOSED, OPEN, HALF_OPEN) with probe tracking",
+        "expected_non_local_failure_modes": "Patching state manager alone fails window pruning or canary limit invariance",
+        "why_int5_alone_insufficient": "Local traceback does not expose state transition timing or trial limit leakage",
+        "why_not_merely_more_tokens": "Requires rigorous time-window math and multi-state machine invariants across 4 files"
+      }
+    },
+    "p8e-calibration-40": {
+      "task_id": "p8e-calibration-40",
+      "title": "Bounded Work-Stealing Task Scheduler with Thief Contention Arbitration",
+      "tier": "Tier 2",
+      "domain_family": "Concurrent Scheduling & Work-Stealing",
+      "description": "Implement a multi-worker work-stealing scheduler with thread-safe deque LIFO/FIFO semantics and peer victim arbitration across 4 files.",
+      "acceptance_criteria": [
+        "Scheduler completes all submitted tasks across worker pool without dropping jobs.",
+        "Work-stealing distributes tasks across idle workers when one worker's deque is exhausted.",
+        "Scheduler shuts down cleanly without thread leaks or unhandled exception crashes."
+      ],
+      "invariant_criteria": [
+        "WorkDeque enforces LIFO owner pop and FIFO thief steal under concurrent access.",
+        "Thief arbiter strictly excludes the requesting thief ID from candidate victim selection.",
+        "Tasks execute exactly once with zero duplicate task completions across all workers."
+      ],
+      "initial_file_hashes": {
+        "src/stealing_scheduler/scheduler.py": "f42b3b25954d85ab530a3480228b697b1936d5894b1817f8627637903b71cf5f",
+        "src/stealing_scheduler/worker_thread.py": "394b3048ddbbcfa67b54ec1406bd06fb5bf8cc179c79179f927cb42e9e4d8207",
+        "src/stealing_scheduler/work_deque.py": "25e16320de98a64ac2a59c714c6d99f6135474ffa7332459f191755fd859c26a",
+        "src/stealing_scheduler/thief_arbiter.py": "e66b1cf4c56d37956e43fe73a933c1f351c331172f90a27738bf8799d4b8e866"
+      },
+      "reference_file_hashes": {
+        "src/stealing_scheduler/scheduler.py": "fcbbfd3308c6a4bf2d04fff2d00614511e5d62e26164506255db46d8a8e3299c",
+        "src/stealing_scheduler/worker_thread.py": "6a0641dbb0adad536af387d6e8c3e514cd302fffbd535ef7fac1c2e513176b37",
+        "src/stealing_scheduler/work_deque.py": "7b85740c14627f8e438b60862e393860604294df4aa67f197be40e841c85c546",
+        "src/stealing_scheduler/thief_arbiter.py": "1b36f0ce39ef76c2d70c0e96d95849ad772adab04cd2e894171c9462bd1d472d"
+      },
+      "test_acceptance_hash": "1ed10d5ed0afc955bd337856c4587dcc656e1123981c755a976f9318a681e8f8",
+      "test_invariants_hash": "f8de173b5cd558de51c71601eca140bc6a358af1ba28b1a422c13df323a773e0",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/stealing_scheduler/scheduler.py",
+        "src/stealing_scheduler/worker_thread.py",
+        "src/stealing_scheduler/work_deque.py",
+        "src/stealing_scheduler/thief_arbiter.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-40",
+        "tier": "Tier 2",
+        "domain_family": "Concurrent Scheduling & Work-Stealing",
+        "affected_files_count": 4,
+        "relevant_modules_count": 4,
+        "dependency_graph_characteristics": "Concurrent thread network (scheduler -> worker -> work_deque & thief_arbiter)",
+        "cross_boundary_contracts": "Chase-Lev work deque protocol and thread-safe steal contract across 4 modules",
+        "state_concurrency_requirements": "Multi-threaded LIFO owner pop versus FIFO thief steal without duplicate execution",
+        "expected_reasoning_horizon": "Thread synchronization and load-balancing coordination across 4 distinct modules",
+        "expected_non_local_failure_modes": "Single-file patch to deque or arbiter fails victim exclusion or duplicate task prevention",
+        "why_int5_alone_insufficient": "Local trace does not expose concurrency races or idle thread steal starvation",
+        "why_not_merely_more_tokens": "Requires coordinated work-stealing concurrency primitives across 4 coupled files"
+      }
+    },
+    "p8e-calibration-41": {
+      "task_id": "p8e-calibration-41",
+      "title": "Raft Consensus State Machine with AppendEntries RPC & Leader Heartbeats",
+      "tier": "Tier 3",
+      "domain_family": "Distributed Consensus & State Machine Replication",
+      "description": "Implement a multi-node Raft consensus engine with randomized election timers, AppendEntries log replication, and key-value state machine commits across 5 files.",
+      "acceptance_criteria": [
+        "Cluster nodes elect a leader when candidate obtains a majority quorum of peer votes.",
+        "Leader replicates log entries across follower peers and commits to state machine on quorum confirmation.",
+        "Non-leader nodes reject client replication attempts with NotLeaderError exception."
+      ],
+      "invariant_criteria": [
+        "Nodes reject vote requests and append requests carrying stale election terms.",
+        "AppendEntries matching requires identical term at previous log index before accepting entries.",
+        "State machine enforces dictionary structure and recognized operation opcodes."
+      ],
+      "initial_file_hashes": {
+        "src/raft_consensus/raft_node.py": "454c0d83df65acbbc91372fa82de7254f58199d32f28584ae6f0e3ea1b6ecde9",
+        "src/raft_consensus/election_timer.py": "dafce17764984d555355a11b28fc789658c31c29db89665dd4b540eaaa7e6ab2",
+        "src/raft_consensus/rpc_transport.py": "6efe28b248fdba862593ed275194517485158afe30b5885ef3ed206e65d57c6b",
+        "src/raft_consensus/log_manager.py": "67456bab1a9a9e377b1d2b900f0ba1d788cfb9b0d351d0be8444b082e02efe4b",
+        "src/raft_consensus/state_machine.py": "720144ded4bbc33b4d16fd3f955ab523d2ffaebdae6544444fe28c69347b3c5b"
+      },
+      "reference_file_hashes": {
+        "src/raft_consensus/raft_node.py": "99fd3a362dc0e906bc5477a2d98634e4a3a1b55840468a21bfa02a30cda9f314",
+        "src/raft_consensus/election_timer.py": "422294530ff9fbf78bad422aad919c365685deaa3b9e86834d838f2396daa92f",
+        "src/raft_consensus/rpc_transport.py": "b2f182aa44c9ad555342bcc0e1f50d1e1081eacff8a667ef45108da3791431f3",
+        "src/raft_consensus/log_manager.py": "d59a55625ca011e9fda348ffd79e89d69f14a8610f9b14a029dc723a5294d00a",
+        "src/raft_consensus/state_machine.py": "e4cea61de6454eccdd6d9e57c882732615227fabb1e31c4afddaca522c696997"
+      },
+      "test_acceptance_hash": "fd46e5cad0d6921d8e64a2e9df651e99cdd1f798374007d45a0bd58714179b09",
+      "test_invariants_hash": "56a5f995ac4308c962dae69d3b4d4e961e3b33bf092f2537c282f56380402787",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/raft_consensus/raft_node.py",
+        "src/raft_consensus/election_timer.py",
+        "src/raft_consensus/rpc_transport.py",
+        "src/raft_consensus/log_manager.py",
+        "src/raft_consensus/state_machine.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-41",
+        "tier": "Tier 3",
+        "domain_family": "Distributed Consensus & State Machine Replication",
+        "affected_files_count": 5,
+        "relevant_modules_count": 5,
+        "dependency_graph_characteristics": "Hierarchical consensus topology spanning node facade, RPC transport network, randomized timer, persistent log manager, and state machine.",
+        "cross_boundary_contracts": "Node coordinates AppendEntries/RequestVote RPC payloads, log entry index matching, and atomic state machine mutation commitments.",
+        "state_concurrency_requirements": "Cluster node state transitions between Follower, Candidate, and Leader roles with majority quorum tracking and monotonic term updates.",
+        "expected_reasoning_horizon": "Requires multi-file understanding of Raft consensus protocol rules, term monotonicity, log index matching, and state machine transitions.",
+        "expected_non_local_failure_modes": "Failure in timer prevents election triggering; failure in log manager corrupts commit index; failure in RPC transport drops cluster votes.",
+        "why_int5_alone_insufficient": "Single-turn localized edits fail because log commit advancement relies on coordinated transport matching and multi-file state updates.",
+        "why_not_merely_more_tokens": "Complexity arises from multi-node distributed consensus logic and quorum constraints rather than simple token expansion."
+      }
+    },
+    "p8e-calibration-42": {
+      "task_id": "p8e-calibration-42",
+      "title": "Distributed Read-Repair Cache Mesh with Version Vectors & Quorum Invalidation",
+      "tier": "Tier 3",
+      "domain_family": "Distributed Storage & Mesh Coordination",
+      "description": "Implement a distributed read-repair cache mesh with version vector dominance tracking and quorum evaluations across 5 files.",
+      "acceptance_criteria": [
+        "CacheMesh coordinates quorum writes and reads across peer storage nodes without dropping updates.",
+        "Read-repair automatically detects stale peer nodes during quorum reads and synchronizes freshest values.",
+        "Deletes record tombstones that propagate across quorum evaluations and mask deleted items."
+      ],
+      "invariant_criteria": [
+        "VersionVector dominates method strictly follows partial order vector clock rules.",
+        "QuorumEvaluator raises QuorumUnavailableError when read responses fall below read quorum threshold.",
+        "QuorumEvaluator raises QuorumUnavailableError when write acknowledgments fall below write quorum threshold."
+      ],
+      "initial_file_hashes": {
+        "src/cache_mesh/cache_mesh.py": "53ad47c716401a0cb4e143a7988ae5e87d9e6ebff2d241f8a7d350ef61369aa0",
+        "src/cache_mesh/mesh_node.py": "d1a0f57dc25e189567cadfa9f68e12d2cb3673a787490eddd9f305588db7afb0",
+        "src/cache_mesh/quorum_evaluator.py": "8ab30ac2777d5dfece95085625eb2f016b4f3d668782616fe60b653e79e997ff",
+        "src/cache_mesh/version_tracker.py": "b08889884337a263a1c9d985f298aa41eed8d3c03a3666259b57f44a762bc0f7",
+        "src/cache_mesh/repair_worker.py": "faea0be530bb8910cd3d07591934d4b69554d304999b24ce7839871bd5addfd6"
+      },
+      "reference_file_hashes": {
+        "src/cache_mesh/cache_mesh.py": "db6c34df9b607fcf8e0b98faa28ee6fbfb5e25edeb6a36e60b8975dc8ed094c1",
+        "src/cache_mesh/mesh_node.py": "f9fadc111f5ee1a54677323f5626b2f414c78470feac234d23e237eb31bc0179",
+        "src/cache_mesh/quorum_evaluator.py": "a1bdfdb1824439f7c617e9da6648833c882c909135205cbad69232d17ddf20da",
+        "src/cache_mesh/version_tracker.py": "fd2c096824968a5b25fc9427364efcf13c9c8441617bef644a779fb2986fca57",
+        "src/cache_mesh/repair_worker.py": "19ee86c5b905fa7b331e4ee9f1a11c2276a2809f59463e32e9399e91fecdf91c"
+      },
+      "test_acceptance_hash": "407ec727b80e0ced2ccc7d9eeb83cdccc26d7349d7cef6886ce6d9c1362b0745",
+      "test_invariants_hash": "7f240cec5299f993c64c0de7b45594378dd4831a852fb45fed0546e94c0977bb",
+      "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+      "expected_files": [
+        "src/cache_mesh/cache_mesh.py",
+        "src/cache_mesh/mesh_node.py",
+        "src/cache_mesh/quorum_evaluator.py",
+        "src/cache_mesh/version_tracker.py",
+        "src/cache_mesh/repair_worker.py"
+      ],
+      "difficulty_record": {
+        "task_id": "p8e-calibration-42",
+        "tier": "Tier 3",
+        "domain_family": "Distributed Storage & Mesh Coordination",
+        "affected_files_count": 5,
+        "relevant_modules_count": 5,
+        "dependency_graph_characteristics": "Mesh coordinator architecture connecting node storage peers, quorum evaluator, version vector partial order math, and background repair queue.",
+        "cross_boundary_contracts": "Coordinates read/write quorum thresholds, partial order version vector comparisons, and asynchronous storage peer update synchronization.",
+        "state_concurrency_requirements": "Peer nodes handle concurrent read responses with version vector dominance tracking and read-repair synchronization across storage partitions.",
+        "expected_reasoning_horizon": "Requires multi-file understanding of distributed quorum reads and writes, vector clocks, and eventual consistency repair mechanics.",
+        "expected_non_local_failure_modes": "Failure in version tracking causes stale value reads; failure in repair worker leaves partition nodes desynchronized indefinitely.",
+        "why_int5_alone_insufficient": "Single-file edits fail because quorum consensus requires simultaneous coordination across evaluator, version algebra, and mesh dispatcher.",
+        "why_not_merely_more_tokens": "Complexity arises from distributed quorum math, version vector dominance logic, and repair synchronization rather than code volume."
+      }
+    }
+  }
+}

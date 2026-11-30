@@ -1,0 +1,14 @@
+{
+  "task_id": "p8e-calibration-11",
+  "tier": "Tier 2",
+  "domain_family": "Concurrency Control & Deadlock Prevention",
+  "affected_files_count": 4,
+  "relevant_modules_count": 4,
+  "dependency_graph_characteristics": "Lock arbitration graph: arbiter -> wait_for_detector -> lock_grant -> resource_graph",
+  "cross_boundary_contracts": "SHARED and EXCLUSIVE lock grant semantics, wait-for cycle graph detection, victim transaction abort",
+  "state_concurrency_requirements": "Concurrent multi-transaction lock acquisition, non-blocking shared reads, mutual exclusion on writes, and cycle abort",
+  "expected_reasoning_horizon": "Integrating shared/exclusive lock compatibility with dependency graph cycle detection in the arbiter",
+  "expected_non_local_failure_modes": "Granting lock without checking wait-for graph causes deadlock; patching arbiter without shared lock support in lock_grant causes read-read concurrency blocks",
+  "why_int5_alone_insufficient": "INT-5 localized traceback shows deadlock timeout; patching arbiter to simply grant all locks violates mutual exclusion invariants on shared/exclusive modes",
+  "why_not_merely_more_tokens": "Requires formal multi-resource concurrency coordinator with Tarjan/DFS cycle detection and grant mode tables"
+}

@@ -1,0 +1,57 @@
+{
+  "task_id": "p8e-calibration-36",
+  "title": "Multi-Version Concurrency Control (MVCC) Storage Engine with Snapshot Isolation and Undo Log",
+  "tier": "Tier 3",
+  "domain_family": "Database Internals & Transaction Isolation",
+  "description": "Implement multi-version concurrency control storage engine with transaction contexts, monotonic timestamps, undo log records, snapshot isolation visibility rules, and write-write conflict detection.",
+  "acceptance_criteria": [
+    "Transactions read consistent snapshots based on read timestamps without seeing uncommitted or later writes",
+    "Committed transactions update versions and write-ahead undo logs enabling rollback",
+    "Concurrent writes to the same key trigger write-write conflict exceptions",
+    "Aborted transactions roll back uncommitted changes cleanly restoration prior versions"
+  ],
+  "invariant_criteria": [
+    "Reading non-existent keys in a valid transaction raises KeyNotFoundError",
+    "Operations on already committed or aborted transactions raise TransactionClosedError",
+    "Writing to a key concurrently updated by another active transaction raises SerializationConflictError",
+    "Corrupt or non-positive transaction IDs raise InvalidTransactionError"
+  ],
+  "initial_file_hashes": {
+    "src/transaction_context.py": "eaf5194daef02e1730d344bf47e0d41423e8088efb597023e3ab2b95d53c4697",
+    "src/version_record.py": "d15c32bce500fefeb1d411967744f2e356932c14fcf11a5e6a92d4e7c1583938",
+    "src/undo_log.py": "21cd911f9eeb16c189dd3dbf64127583c63e0d0aff0f50b97a56acedfd568b0a",
+    "src/isolation_engine.py": "df50da86ba597dea59e73d137ccaff8f518c02c157b5a3cba1cb8233c8bc8af6",
+    "src/mvcc_store.py": "a60e29d9fff6ccd46462f89aa8210fc06f18a1645e06a86106e379eb8b892e3d"
+  },
+  "reference_file_hashes": {
+    "src/transaction_context.py": "628b527b57181f2dd0596f983f9ea465f7f4a4788645c63e0b80c00985e96e25",
+    "src/version_record.py": "57c53911d3842d6c8cca3dcfa8829612a7373cc3bc7e1008e34d24f15abb9ea3",
+    "src/undo_log.py": "b1c2355ea1e2afbb4b0a33a64f4ae154f0a81c765406464fa1545831db983863",
+    "src/isolation_engine.py": "4ea362511c597692299283b5f85c1eb51edbd212189ad579b236613e7c582b8e",
+    "src/mvcc_store.py": "f025f0d5fa29135f61fe7296c9a915af277c8b82164cedb94539622300b8d949"
+  },
+  "test_acceptance_hash": "5fe498145ede3c3c47ad6ef7d132dc21ff3502dd2e93f09d466d5c8db6fb816b",
+  "test_invariants_hash": "2991b66405768ec85ce82db8fa160d800ed57f51e37829c98c42d081f020e950",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/transaction_context.py",
+    "src/version_record.py",
+    "src/undo_log.py",
+    "src/isolation_engine.py",
+    "src/mvcc_store.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-calibration-36",
+    "tier": "Tier 3",
+    "domain_family": "Database Internals & Transaction Isolation",
+    "affected_files_count": 5,
+    "relevant_modules_count": 5,
+    "dependency_graph_characteristics": "Multi-layered storage engine: TransactionContext, VersionRecord, UndoLog, IsolationEngine, MVCCStore",
+    "cross_boundary_contracts": "Snapshot active transaction tables, undo chain pointer manipulation, first-committer-wins write-write conflict checks",
+    "state_concurrency_requirements": "Snapshot isolation, repeatable reads, atomic commit timestamps, vacuum version pruning",
+    "expected_reasoning_horizon": "Temporal visibility evaluation across 4-case matrix, undo log traversal, write set buffering, safe garbage collection",
+    "expected_non_local_failure_modes": "Fixing visibility without undo log chaining causes snapshot read corruption; fixing write conflict without rollback cleanup leaves abandoned version pointers",
+    "why_int5_alone_insufficient": "Demands simultaneous mastery of database isolation theory, temporal version graphs, conflict arbitration, and memory reclamation across 5 modules",
+    "why_not_merely_more_tokens": "Requires exact adherence to Postgres/InnoDB style MVCC snapshot isolation semantics across 5 tightly coupled modules"
+  }
+}

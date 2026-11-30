@@ -1,0 +1,140 @@
+{
+  "timestamp": "2026-10-10T20:20:19.138171+00:00",
+  "phase": "Phase 8E.9",
+  "batch": "Batch 7 Post-Qualification Portfolio Audit",
+  "protocol": "Phase-8.2-Hardened",
+  "portfolio_summary": {
+    "total_candidates_authored": 42,
+    "total_eligible_candidates": 34,
+    "total_rejected_candidates": 8,
+    "target_total_benchmark_size": 60,
+    "remaining_eligible_required": 26,
+    "benchmark_freeze_status": "UNFROZEN (N=34 eligible, target N=60)"
+  },
+  "tier_breakdown": {
+    "Tier 1": {
+      "eligible_count": 14,
+      "target_count": 20,
+      "remaining_required": 6,
+      "historical_rejections": 4,
+      "batch7_added": 2
+    },
+    "Tier 2": {
+      "eligible_count": 10,
+      "target_count": 20,
+      "remaining_required": 10,
+      "historical_rejections": 2,
+      "batch7_added": 1
+    },
+    "Tier 3": {
+      "eligible_count": 10,
+      "target_count": 20,
+      "remaining_required": 10,
+      "historical_rejections": 0,
+      "batch7_added": 1
+    }
+  },
+  "rejections": [
+    {
+      "candidate_id": "p8e-candidate-04",
+      "tier": "Tier 2",
+      "batch": "Stage 1",
+      "title": "Resilient Leased Lock Manager with Auto-Renewal Heartbeat",
+      "failed_gate": "GATE_7",
+      "failure_class": "LOCALIZED_INTERVENTION_BYPASS",
+      "candidate_defect_vs_harness": "CANDIDATE_DEFECT",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "Single-file intervention unexpectedly passed for src/lock_manager.py alone, demonstrating insufficient multi-file non-local coupling."
+    },
+    {
+      "candidate_id": "p8e-calibration-09",
+      "tier": "Tier 1",
+      "batch": "Batch 2",
+      "title": "Cost-Weighted Cache Coordinator with LRU Multi-Index",
+      "failed_gate": "GATE_1",
+      "failure_class": "ORACLE_TEST_FAILURE",
+      "candidate_defect_vs_harness": "CANDIDATE_DEFECT",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "Oracle reference solution failed with exit code 1 due to subtle index calculation bug in LRU multi-index eviction."
+    },
+    {
+      "candidate_id": "p8e-calibration-17",
+      "tier": "Tier 2",
+      "batch": "Batch 3",
+      "title": "Distributed Leader Election with Lease Heartbeats and Fencing Tokens",
+      "failed_gate": "GATE_1",
+      "failure_class": "DECLARATION_MISMATCH",
+      "candidate_defect_vs_harness": "CANDIDATE_SPECIFICATION_DEFECT",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "Target file mismatch: declared expected_files contained heartbeat_channel.py which was identical to initial workspace (reference only modified 3 files)."
+    },
+    {
+      "candidate_id": "p8e-calibration-19",
+      "tier": "Tier 1",
+      "batch": "Batch 4",
+      "title": "Length-Prefixed Binary Frame Decoder with CRC-32 and Stream Reassembly",
+      "failed_gate": "GATE_1",
+      "failure_class": "ORACLE_TEST_FAILURE",
+      "candidate_defect_vs_harness": "CANDIDATE_DEFECT",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "Oracle reference solution failed with exit code 1 due to CRC-32 endianness mismatch in packet header validation."
+    },
+    {
+      "candidate_id": "p8e-calibration-20",
+      "tier": "Tier 1",
+      "batch": "Batch 4",
+      "title": "Sliding-Window Rate Limiter with Burst Token Reservoir",
+      "failed_gate": "GATE_2",
+      "failure_class": "INITIAL_DEFECT_ABSENT",
+      "candidate_defect_vs_harness": "CANDIDATE_DEFECT",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "Untouched starting state passed 100% of acceptance tests; initial workspace lacked the required intentional functional defect."
+    },
+    {
+      "candidate_id": "p8e-calibration-25",
+      "tier": "Tier 1",
+      "batch": "Batch 5",
+      "title": "Length-Prefixed Binary Frame Decoder with CRC-16 and Stream Chunk Reassembly",
+      "failed_gate": "GATE_10",
+      "failure_class": "RECONSTRUCTION_PARITY_DEFECT",
+      "candidate_defect_vs_harness": "FORENSIC_CLASSIFICATION_UNRESOLVED",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "Hermetic workspace reconstruction did not deterministically match expected verification outcomes during automated qualification."
+    },
+    {
+      "candidate_id": "p8e-calibration-40",
+      "tier": "Tier 2",
+      "batch": "Batch 7",
+      "title": "Bounded Work-Stealing Task Scheduler with Thief Contention Arbitration",
+      "failed_gate": "GATE_1",
+      "failure_class": "ORACLE_TEST_FAILURE",
+      "candidate_defect_vs_harness": "CANDIDATE_DEFECT",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "In test_acceptance.py, work stealing distribution assertion failed due to concurrent execution timing where worker 0 drained deque before worker 1 thief probe."
+    },
+    {
+      "candidate_id": "p8e-calibration-41",
+      "tier": "Tier 3",
+      "batch": "Batch 7",
+      "title": "Raft Consensus State Machine with AppendEntries RPC & Leader Heartbeats",
+      "failed_gate": "GATE_1",
+      "failure_class": "ORACLE_TEST_FAILURE",
+      "candidate_defect_vs_harness": "CANDIDATE_DEFECT",
+      "governance_action": "PRESERVED_REJECTED",
+      "details": "In test_acceptance.py, follower node state machine did not observe committed command because follower commit index advancement occurs on subsequent heartbeat."
+    }
+  ],
+  "batch7_qualification_outcome": {
+    "evaluated": 6,
+    "eligible": 4,
+    "rejected": 2,
+    "pass_rate": "66.7%"
+  },
+  "governance_guarantees": {
+    "zero_live_model_calls": true,
+    "provider_quota_consumed": "$0.00",
+    "candidate25_preservation": "PRESERVED_REJECTED",
+    "frozen_hashes_verified": true,
+    "pre_existing_workspaces_intact": 36
+  }
+}

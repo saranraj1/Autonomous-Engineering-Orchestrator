@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-10-10T20:04:27.257484+00:00",
+  "qualification_runner": {
+    "file": "scratch/phase8e_authoring/qualification/runner.py",
+    "gates_verified": 11,
+    "gate_names": [
+      "Gate 1: Target Consistency & Non-Zero Delta",
+      "Gate 2: Acceptance Defect (Initial Failure)",
+      "Gate 3: Acceptance Invariant Separation",
+      "Gate 4: Reference Acceptance (Post-Fix Pass)",
+      "Gate 5: Invariant Preservation (Clean Pass)",
+      "Gate 6: Multi-File Coupling Constraint",
+      "Gate 7: Single-File Intervention (Non-Local Couplings)",
+      "Gate 8: Deterministic Execution",
+      "Gate 9: Strict File Count Bounds",
+      "Gate 10: Metadata Completeness (12 Fields)",
+      "Gate 11: Non-Inferential Execution Mode"
+    ],
+    "execution_environment": "Python 3.11.5 on Windows 11 (AMD64)",
+    "non_inferential_mode": "ENFORCED (PHASE8E_NONINFERENTIAL=1)",
+    "live_inference_calls": 0,
+    "quota_consumed_usd": 0.0
+  },
+  "reproducibility_harness": {
+    "file": "scratch/phase8e_authoring/run_reproducibility_audit.py",
+    "cycle_count": 2,
+    "total_candidates_verified": 30,
+    "results": {
+      "cycle1_pass_rate": "30/30 (100.0%)",
+      "cycle2_pass_rate": "30/30 (100.0%)",
+      "reproducibility_rate": "100.0%"
+    },
+    "hermetic_isolation": "Subprocess-level sys.path isolation and tempdir workspace reconstruction verified."
+  },
+  "gate7_intervention_audit": {
+    "mechanism": "Declared target files UNION actual modified files evaluated in complete isolation.",
+    "enforcement": "Zero single-file patches permitted to pass both acceptance and invariant test suites.",
+    "batch6_results": "All 22 single-file interventions across candidates 31-36 correctly resulted in gate failure (0 false-positives)."
+  }
+}

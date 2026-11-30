@@ -1,0 +1,51 @@
+{
+  "task_id": "p8e-candidate-05",
+  "title": "Extensible Middleware Hook Engine with Rollback Guard",
+  "tier": "Tier 3",
+  "domain_family": "Plugin Architectures & Hook Registries",
+  "description": "Coordinate middleware pipeline exception rollback with LIFO context undo and priority-ordered hook registry.",
+  "acceptance_criteria": [
+    "MiddlewarePipeline.process_request must execute hooks across phases",
+    "Pipeline exceptions must invoke context rollback and undo mutations"
+  ],
+  "invariant_criteria": [
+    "Context undo stack must execute in strict LIFO order",
+    "HookRegistry must sort hooks by numerical priority descending within each phase"
+  ],
+  "initial_file_hashes": {
+    "src/context.py": "d8f11c8fa0bb3b8540124f8f31140a80444de4edf0532b70a3abd912d65e2870",
+    "src/hook_registry.py": "e29f0b2685610475d651a3ec3071be3e2f42c5b52334777214e579b5bca46640",
+    "src/auth_plugin.py": "2e0aedf425cb719be911d0f62083aa3259f448266df915a3d0dd00f4cd589b2f",
+    "src/rate_limiter_plugin.py": "e25587a1ba33bfa22ffcce4fae58303186fdc7974f8360ecd62ba95daea5eb22",
+    "src/pipeline.py": "b4bf40747ab3707eaa804675ca836ed7116d60cb6e52a2822e92a60535f4644f"
+  },
+  "reference_file_hashes": {
+    "src/context.py": "e7a565149aafb684167f0e8d6978390985cd86dfc5625b621e961fc99f0a06af",
+    "src/hook_registry.py": "915ab7b6aaeedf96c2f283cc25bda6b3b3181382b5a5ea74403d70a364219915",
+    "src/auth_plugin.py": "2e0aedf425cb719be911d0f62083aa3259f448266df915a3d0dd00f4cd589b2f",
+    "src/rate_limiter_plugin.py": "e25587a1ba33bfa22ffcce4fae58303186fdc7974f8360ecd62ba95daea5eb22",
+    "src/pipeline.py": "54276377346ccd37d71cc55090c091628321c51ff59aa575e15ea71e7408277d"
+  },
+  "test_acceptance_hash": "31b1eb79317241d3bb9524b2d4d1e785d0174a9bf62e829111daa69e7bc2add6",
+  "test_invariants_hash": "887729c553b2cc4c205b1af92f0a5ac9feaa89e56ee089079301be0c6e9416e7",
+  "verification_command": "python -m pytest tests/test_acceptance.py tests/test_invariants.py",
+  "expected_files": [
+    "src/context.py",
+    "src/hook_registry.py",
+    "src/pipeline.py"
+  ],
+  "difficulty_record": {
+    "task_id": "p8e-candidate-05",
+    "tier": "Tier 3",
+    "domain_family": "Plugin Architectures & Hook Registries",
+    "affected_files_count": 5,
+    "relevant_modules_count": 5,
+    "dependency_graph_characteristics": "Middleware pipeline drives priority-ordered hook registry across 5 lifecycle stages with undo rollback",
+    "cross_boundary_contracts": "HookContext undo callback stack, HookRegistry priority-ordered dispatch, Plugin return signatures",
+    "state_concurrency_requirements": "Atomic request-scoped context rollback with LIFO undo order and exception re-raising",
+    "expected_reasoning_horizon": "Reconciling pipeline exception recovery with LIFO undo stack in context and priority ordering in hook registry",
+    "expected_non_local_failure_modes": "Failure in pipeline leaves dirty context; FIFO undo breaks dependent rollbacks; priority inversion breaks auth order",
+    "why_int5_alone_insufficient": "INT-5 localized traceback only shows error in pipeline, causing an edit that neglects LIFO undo order in context and registry priority sorting",
+    "why_not_merely_more_tokens": "High coupling across 5 components governing request lifecycle, plugin prioritization, and rollback safety"
+  }
+}
