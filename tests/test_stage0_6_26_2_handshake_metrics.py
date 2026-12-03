@@ -80,9 +80,9 @@ class TestStage06262HandshakeMetrics:
 
     def test_03_handshake_benchmark_results_validation(self) -> None:
         """Validate structure and strict ordering in scratch/stage_0_6_26_2_handshake_benchmark.json."""
-        benchmark_file = Path("scratch/stage_0_6_26_2_handshake_benchmark.json")
+        benchmark_file = Path("experiments/scratch/stage_0_6_26_2_handshake_benchmark.json")
         if not benchmark_file.exists():
-            pytest.skip("scratch/stage_0_6_26_2_handshake_benchmark.json not yet generated; run scratch/benchmark_stage_0_6_26_2_handshake.py first")
+            pytest.skip("experiments/scratch/stage_0_6_26_2_handshake_benchmark.json not yet generated; run experiments/scratch/benchmark_stage_0_6_26_2_handshake.py first")
 
         data = json.loads(benchmark_file.read_text(encoding="utf-8"))
         assert "benchmark_metadata" in data

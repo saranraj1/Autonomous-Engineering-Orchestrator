@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scratch.fuzz_stage_0_6_26_protocol import FUZZ_CLASSES, run_fuzzer
+from experiments.scratch.fuzz_stage_0_6_26_protocol import FUZZ_CLASSES, run_fuzzer
 from src.bridge.fault_injection import (
     FaultAction,
     FaultCheckpoint,

@@ -77,7 +77,7 @@ class TestStage06263MetricSemantics:
 
     def test_03_empirical_benchmark_ordering_not_universal_law(self) -> None:
         """Verify documentation distinguishing empirical benchmark ordering from universal invariant."""
-        benchmark_file = ROOT / "scratch" / "stage_0_6_26_2_handshake_benchmark.json"
+        benchmark_file = ROOT / "experiments" / "scratch" / "stage_0_6_26_2_handshake_benchmark.json"
         assert benchmark_file.exists(), "Handshake benchmark results file must exist"
 
         data = json.loads(benchmark_file.read_text(encoding="utf-8"))

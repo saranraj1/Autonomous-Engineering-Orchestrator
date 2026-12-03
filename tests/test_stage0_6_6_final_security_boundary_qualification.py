@@ -85,7 +85,7 @@ class TestStage0_6_6_ProvisioningAndRollbackAudit:
 
     def test_provisioning_preflight_dry_run_zero_modifications(self):
         """Verifies that running provision script with -PreflightOnly succeeds with zero changes."""
-        script_path = Path("scratch/provision_aeo_worker.ps1").resolve()
+        script_path = Path("experiments/scratch/provision_aeo_worker.ps1").resolve()
         assert script_path.exists(), "Provisioning script not found"
 
         cmd = [
@@ -103,12 +103,12 @@ class TestStage0_6_6_ProvisioningAndRollbackAudit:
         assert "Preflight check completed successfully." in res.stdout
 
         # Verify receipt file was NOT created
-        receipt_path = Path("scratch/provisioning_state/provisioning_receipt.json")
+        receipt_path = Path("experiments/scratch/provisioning_state/provisioning_receipt.json")
         assert not receipt_path.exists(), "Preflight must not create provisioning receipt"
 
     def test_rollback_preflight_dry_run_zero_modifications(self):
         """Verifies that running rollback script with -PreflightOnly succeeds with zero changes."""
-        script_path = Path("scratch/rollback_aeo_worker.ps1").resolve()
+        script_path = Path("experiments/scratch/rollback_aeo_worker.ps1").resolve()
         assert script_path.exists(), "Rollback script not found"
 
         cmd = [
@@ -126,7 +126,7 @@ class TestStage0_6_6_ProvisioningAndRollbackAudit:
 
     def test_provisioning_fails_safely_when_not_elevated(self):
         """Verifies that full provisioning execution aborts immediately when not run as Administrator."""
-        script_path = Path("scratch/provision_aeo_worker.ps1").resolve()
+        script_path = Path("experiments/scratch/provision_aeo_worker.ps1").resolve()
         # Run without -PreflightOnly from non-elevated test context
         cmd = [
             "powershell",

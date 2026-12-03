@@ -1,4 +1,4 @@
-"""
+﻿"""
 Stage 0.6.8 Worker Provisioning Script Remediation Test Suite.
 
 Verifies:
@@ -86,8 +86,8 @@ def _run_ps_command(script_block: str, timeout: int = 30) -> tuple[int, str, str
 
 
 def _run_provision_script(args: list[str], timeout: int = 30) -> tuple[int, str, str]:
-    """Runs scratch/provision_aeo_worker.ps1 with given arguments."""
-    script_path = Path("scratch/provision_aeo_worker.ps1").resolve()
+    """Runs experiments/scratch/provision_aeo_worker.ps1 with given arguments."""
+    script_path = Path("experiments/scratch/provision_aeo_worker.ps1").resolve()
     assert script_path.exists(), "provision_aeo_worker.ps1 not found"
     cmd = [
         "powershell",
@@ -102,8 +102,8 @@ def _run_provision_script(args: list[str], timeout: int = 30) -> tuple[int, str,
 
 
 def _run_rollback_script(args: list[str], timeout: int = 30) -> tuple[int, str, str]:
-    """Runs scratch/rollback_aeo_worker.ps1 with given arguments."""
-    script_path = Path("scratch/rollback_aeo_worker.ps1").resolve()
+    """Runs experiments/scratch/rollback_aeo_worker.ps1 with given arguments."""
+    script_path = Path("experiments/scratch/rollback_aeo_worker.ps1").resolve()
     assert script_path.exists(), "rollback_aeo_worker.ps1 not found"
     cmd = [
         "powershell",
@@ -191,7 +191,7 @@ class TestStage0_6_8_FailClosedNativeCommands:
         """Invoke-SecurityCommand treats non-zero exit code as fatal error."""
         ps_code = """
         $RepoRoot = (Get-Location).Path
-        . ./scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
+        . ./experiments/scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
         try {
             Invoke-SecurityCommand -FilePath "cmd.exe" -ArgumentList @("/c", "exit 42") -Description "Intentional Failure"
             Write-Output "UNEXPECTED_SUCCESS"
@@ -207,7 +207,7 @@ class TestStage0_6_8_FailClosedNativeCommands:
         """Invoke-SecurityCommand fails immediately when binary does not exist."""
         ps_code = """
         $RepoRoot = (Get-Location).Path
-        . ./scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
+        . ./experiments/scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
         try {
             Invoke-SecurityCommand -FilePath "non_existent_binary_xyz_123.exe" -ArgumentList @() -Description "Missing Binary"
             Write-Output "UNEXPECTED_SUCCESS"
@@ -223,7 +223,7 @@ class TestStage0_6_8_FailClosedNativeCommands:
         """Invoke-SecurityCommand kills hung process and fails on timeout."""
         ps_code = """
         $RepoRoot = (Get-Location).Path
-        . ./scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
+        . ./experiments/scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
         try {
             Invoke-SecurityCommand -FilePath "powershell.exe" -ArgumentList @("-NoProfile", "-Command", "Start-Sleep -Seconds 10") -Description "Timeout Test" -TimeoutSeconds 2
             Write-Output "UNEXPECTED_SUCCESS"
@@ -239,7 +239,7 @@ class TestStage0_6_8_FailClosedNativeCommands:
         """Invoke-SecurityCommand permits non-zero when -AllowNonZero is passed."""
         ps_code = """
         $RepoRoot = (Get-Location).Path
-        . ./scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
+        . ./experiments/scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
         $res = Invoke-SecurityCommand -FilePath "cmd.exe" -ArgumentList @("/c", "exit 1") -Description "Permitted Failure" -AllowNonZero
         Write-Output "EXIT_CODE:$($res.ExitCode)"
         """
@@ -258,7 +258,7 @@ class TestStage0_6_8_CredentialProvisioningIntegrity:
         """Python interpreter resolves to explicit valid executable and passes execution test."""
         ps_code = """
         $RepoRoot = (Get-Location).Path
-        . ./scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
+        . ./experiments/scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
         $py = Resolve-PythonInterpreter $RepoRoot
         if ($null -ne $py -and (Test-Path $py)) {
             Write-Output "PYTHON_RESOLVED:$py"
@@ -315,7 +315,7 @@ class TestStage0_6_8_DurablePartialProvisioningRecovery:
 
         ps_code = f"""
         $RepoRoot = (Get-Location).Path
-        . ./scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
+        . ./experiments/scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
         $jData = @{{
             run_id = [Guid]::NewGuid().ToString()
             schema_version = "2.1.0"
@@ -422,8 +422,8 @@ class TestStage0_6_8_PreflightSemantics:
 
     def test_preflight_performs_strictly_zero_system_modifications(self):
         """Preflight dry-run makes zero modifications to repository or filesystem."""
-        receipt_path = Path("scratch/provisioning_state/provisioning_receipt.json")
-        journal_path = Path("scratch/provisioning_state/provisioning_journal.json")
+        receipt_path = Path("experiments/scratch/provisioning_state/provisioning_receipt.json")
+        journal_path = Path("experiments/scratch/provisioning_state/provisioning_journal.json")
 
         had_receipt = receipt_path.exists()
         had_journal = journal_path.exists()
@@ -448,7 +448,7 @@ class TestStage0_6_8_WorkerPrivilegeVerification:
         # Inspect current user or simulate check
         ps_code = f"""
         $RepoRoot = (Get-Location).Path
-        . ./scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
+        . ./experiments/scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
         $u = Get-LocalUser -Name "{current_user}" -ErrorAction SilentlyContinue
         if ($u) {{
             try {{
@@ -467,7 +467,7 @@ class TestStage0_6_8_WorkerPrivilegeVerification:
 
     def test_privileged_groups_inventory_covers_all_sensitive_roles(self):
         """Verify list of inspected groups includes Administrators, Power Users, Backup Operators, etc."""
-        script_text = Path("scratch/provision_aeo_worker.ps1").read_text(encoding="utf-8")
+        script_text = Path("experiments/scratch/provision_aeo_worker.ps1").read_text(encoding="utf-8")
         assert "Administrators" in script_text
         assert "Power Users" in script_text
         assert "Backup Operators" in script_text
@@ -487,7 +487,7 @@ class TestStage0_6_8_ReparsePointAndRollbackSafety:
         """Test-SecurityPathNotReparse throws error on junctions or symlinks."""
         ps_code = """
         $RepoRoot = (Get-Location).Path
-        . ./scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
+        . ./experiments/scratch/provision_aeo_worker.ps1 -PreflightOnly | Out-Null
         # Test normal directory passes
         Test-SecurityPathNotReparse (Get-Location).Path "NormalPath"
         Write-Output "NORMAL_PATH_OK"

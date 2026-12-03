@@ -74,13 +74,15 @@ settings.local.json
 .claude/settings.local.json
 !.claude/settings.local.example.json
 
-# Scratch transient state & generated outputs (preserve scratch scripts & source templates)
-scratch/**/*.db
-scratch/*.db
-scratch/antigravity_state/
-scratch/app_data/
-scratch/spike_repo/
-scratch/*.json
+# Ephemeral scratch scripts, raw JSON dumps, and prompt logs (keep quarantined experiments/)
+scratch/
+*.raw.json
+*.prompt.log
+experiments/scratch/**/*.db
+experiments/scratch/*.db
+experiments/scratch/antigravity_state/
+experiments/scratch/app_data/
+experiments/scratch/spike_repo/
 
 # Archives & Temporary Zip bundles
 *.zip

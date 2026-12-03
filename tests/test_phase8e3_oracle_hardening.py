@@ -2,12 +2,12 @@
 
 import pytest
 import os
-from scratch.phase8e_authoring.qualification.models import (
+from experiments.scratch.phase8e_authoring.qualification.models import (
     CandidateTaskPackage,
     StructuredDifficultyRecord,
     GateStatus,
 )
-from scratch.phase8e_authoring.qualification.engine import QualificationEngine
+from experiments.scratch.phase8e_authoring.qualification.engine import QualificationEngine
 
 
 @pytest.fixture

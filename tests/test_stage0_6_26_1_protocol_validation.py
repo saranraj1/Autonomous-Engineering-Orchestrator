@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scratch.fuzz_stage_0_6_26_1_protocol import (
+from experiments.scratch.fuzz_stage_0_6_26_1_protocol import (
     ALL_INDIVIDUAL_CLASSES,
     NEW_10_MUTATION_CLASSES,
     ORIGINAL_25_CLASSES,
@@ -69,7 +69,7 @@ class TestStage06261ProtocolValidation:
 
     def test_03_persistent_corpus_manifest_and_samples_exist(self) -> None:
         """Verifies that the persistent regression corpus was generated and records all 45 classes."""
-        corpus_dir = ROOT / "scratch" / "fuzz_corpus" / "stage_0_6_26_1"
+        corpus_dir = ROOT / "experiments" / "scratch" / "fuzz_corpus" / "stage_0_6_26_1"
         manifest_file = corpus_dir / "corpus_manifest.json"
         assert manifest_file.exists(), "Corpus manifest does not exist on disk"
 

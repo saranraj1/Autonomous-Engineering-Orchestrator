@@ -32,7 +32,7 @@ class TestStage06263EvidenceRegistry:
 
     @pytest.fixture
     def registry(self) -> dict:
-        reg_file = ROOT / "scratch" / "stage_0_6_26_3_evidence_registry.json"
+        reg_file = ROOT / "experiments" / "scratch" / "stage_0_6_26_3_evidence_registry.json"
         assert reg_file.exists(), f"Evidence registry {reg_file} must exist"
         return json.loads(reg_file.read_text(encoding="utf-8"))
 
@@ -90,7 +90,10 @@ class TestStage06263EvidenceRegistry:
     def test_03_claim_source_files_exist(self, registry) -> None:
         """Verify every source_file referenced in claims exists in repository."""
         for c in registry["claims"]:
-            src = ROOT / c["source_file"]
+            rel = c["source_file"]
+            src = ROOT / rel
+            if not src.exists() and rel.startswith("scratch/"):
+                src = ROOT / "experiments" / rel
             assert src.exists(), f"Source file {src} for {c['claim_id']} does not exist"
 
     def test_04_reconciled_measurements_completeness(self, registry) -> None:

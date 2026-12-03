@@ -4,7 +4,7 @@ import glob
 import json
 import os
 import pytest
-from scratch.phase8e_authoring.qualification.models import (
+from experiments.scratch.phase8e_authoring.qualification.models import (
     STRUCTURED_DIFFICULTY_RECORD_REQUIRED_FIELDS,
     StructuredDifficultyRecord,
 )
@@ -58,7 +58,7 @@ def test_empty_string_fields_rejected():
 
 
 def test_all_stage1_candidates_contain_12_fields():
-    pattern = os.path.join("scratch", "phase8e_authoring", "candidates", "*", "difficulty_record.json")
+    pattern = os.path.join("experiments", "scratch", "phase8e_authoring", "candidates", "*", "difficulty_record.json")
     files = sorted(glob.glob(pattern))
     assert len(files) >= 6, f"Expected at least 6 Stage-1 difficulty records, found {len(files)}"
 

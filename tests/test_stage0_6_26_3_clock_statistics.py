@@ -21,7 +21,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from scratch.validate_stage_0_6_26_3_windows_clocks import calculate_detailed_statistics
+from experiments.scratch.validate_stage_0_6_26_3_windows_clocks import calculate_detailed_statistics
 
 
 class TestStage06263ClockStatistics:
@@ -109,8 +109,8 @@ class TestStage06263ClockStatistics:
         assert stats["all_sample_median_ms"] == 3.0
 
     def test_06_benchmark_artifact_validity_and_completeness(self) -> None:
-        """Verify that scratch/stage_0_6_26_3_clock_results.json exists and satisfies all schema rules."""
-        results_file = ROOT / "scratch" / "stage_0_6_26_3_clock_results.json"
+        """Verify that experiments/scratch/stage_0_6_26_3_clock_results.json exists and satisfies all schema rules."""
+        results_file = ROOT / "experiments" / "scratch" / "stage_0_6_26_3_clock_results.json"
         assert results_file.exists(), "Clock results JSON file must exist"
 
         data = json.loads(results_file.read_text(encoding="utf-8"))

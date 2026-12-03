@@ -119,9 +119,9 @@ class TestStage06262ClockMeasurement:
 
     def test_05_clock_benchmark_results_file_validation(self) -> None:
         """Validate structure and empirical constraints in generated scratch/stage_0_6_26_2_clock_results.json."""
-        results_file = Path("scratch/stage_0_6_26_2_clock_results.json")
+        results_file = Path("experiments/scratch/stage_0_6_26_2_clock_results.json")
         if not results_file.exists():
-            pytest.skip("scratch/stage_0_6_26_2_clock_results.json not yet generated; run scratch/validate_stage_0_6_26_2_windows_clocks.py first")
+            pytest.skip("experiments/scratch/stage_0_6_26_2_clock_results.json not yet generated; run experiments/scratch/validate_stage_0_6_26_2_windows_clocks.py first")
 
         data = json.loads(results_file.read_text(encoding="utf-8"))
         assert "metadata" in data

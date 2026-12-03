@@ -52,7 +52,7 @@ from src.policies.provisioning_preflight import (
 )
 
 REPO_ROOT = "c:/Production level projects/autonomous engineering orchestrator"
-SCRATCH_DIR = os.path.join(REPO_ROOT, "scratch")
+SCRATCH_DIR = os.path.join(REPO_ROOT, "experiments", "scratch")
 
 
 # ==============================================================================

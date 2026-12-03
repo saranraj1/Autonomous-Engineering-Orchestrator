@@ -135,8 +135,8 @@ async def test_verified_model_executor_blocked_before_reservation_or_dispatch(tm
 @pytest.mark.asyncio
 async def test_qualification_engine_completes_with_guard_active():
     os.environ["PHASE8E_NONINFERENTIAL"] = "1"
-    from scratch.phase8e_authoring.build_candidates import build_candidate_01
-    from scratch.phase8e_authoring.qualification.engine import QualificationEngine
+    from experiments.scratch.phase8e_authoring.build_candidates import build_candidate_01
+    from experiments.scratch.phase8e_authoring.qualification.engine import QualificationEngine
 
     pkg = build_candidate_01()
     engine = QualificationEngine()

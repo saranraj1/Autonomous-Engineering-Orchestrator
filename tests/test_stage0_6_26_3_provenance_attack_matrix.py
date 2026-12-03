@@ -352,7 +352,7 @@ class TestStage06263ProvenanceAttackMatrix:
 
     def test_P13_attack_results_artifact_schema_and_integrity(self) -> None:
         """Verify scratch/stage_0_6_26_3_provenance_attack_results.json schema and completeness."""
-        results_file = ROOT / "scratch" / "stage_0_6_26_3_provenance_attack_results.json"
+        results_file = ROOT / "experiments" / "scratch" / "stage_0_6_26_3_provenance_attack_results.json"
         assert results_file.exists(), "Provenance attack results JSON must exist"
 
         data = json.loads(results_file.read_text(encoding="utf-8"))

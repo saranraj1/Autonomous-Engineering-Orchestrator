@@ -194,7 +194,7 @@ def test_e_no_task_consumed_after_preflight_failure():
 
 def test_f_statistical_analyzer_rejects_provider_invalidation():
     """Test F: Statistical validator rejects datasets containing infrastructure failure records."""
-    from scratch.analyze_phase8d_corrected_pilot import (
+    from experiments.scratch.analyze_phase8d_corrected_pilot import (
         StatisticalAnalysisRejectedError,
         validate_dataset_integrity,
     )

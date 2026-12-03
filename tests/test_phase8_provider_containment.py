@@ -287,7 +287,7 @@ def test_simulation_3_healthy_provider_completes_normally():
 
 def test_statistical_analyzer_rejection_guard():
     """Requirement 9: Statistical analyzer rejects datasets with infrastructure failures."""
-    from scratch.analyze_phase8d_corrected_pilot import (
+    from experiments.scratch.analyze_phase8d_corrected_pilot import (
         StatisticalAnalysisRejectedError,
         validate_dataset_integrity,
     )
