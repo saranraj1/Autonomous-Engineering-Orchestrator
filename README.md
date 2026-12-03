@@ -2,7 +2,7 @@
 
 > A persistent engineering control plane that turns a software specification into verified Git commits through dependency-aware planning, cryptographic human review, isolated Git worktree execution, real subprocess verification, bounded self-repair, and a live Control-Plane Web Workbench.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-0ea5e9.svg)](CHANGELOG.md)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
 [![Backend: FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg)](src/ui_server/app.py)
@@ -140,7 +140,8 @@ See [HOW_TO_USE_AEO.md](HOW_TO_USE_AEO.md) for the complete operator walkthrough
 │   └── ui_server/       # FastAPI + SSE server, OAuth/RBAC & static UI bundle
 ├── frontend/            # React 19 + Vite + Tailwind + Mermaid UI source
 ├── tests/               # Unit, integration, STRIDE security & recovery suites
-└── docs/                # Architecture, audit & experimental protocol docs
+├── experiments/         # Quarantined Phase-0 & research/benchmark scripts
+└── docs/                # Living architecture docs, ADRs & archived phase reports
 ```
 
 ---
@@ -181,4 +182,4 @@ npm run build --prefix frontend
 - [Contributing](CONTRIBUTING.md) — Development workflow and PR standards
 - [Security Policy](SECURITY.md) — Threat boundaries and vulnerability reporting
 - [Code of Conduct](CODE_OF_CONDUCT.md) — Community standards
-- [License](LICENSE.md) — MIT License
+- [License](LICENSE) — MIT License

@@ -9,7 +9,6 @@
 ## Core architecture
 
 - `docs/architecture.md` — control-plane/execution-plane architecture.
-- `docs/phase-0.md` — Antigravity SDK/CLI feasibility tests.
 - `docs/task-graph.md` — automatic decomposition and scheduling.
 - `docs/verification.md` — evidence and completion.
 - `docs/persistence.md` — checkpoints and resume.
@@ -19,6 +18,12 @@
 - `docs/documentation-system.md` — documentation engineering.
 - `docs/roadmap.md` — product evolution.
 - `docs/PROJECT_PLAN.md` — concise project-level plan.
+
+## Archived Reports & Experiments
+
+- `docs/archive/phases/` — historical phase closeouts, pilot reports, and forensic audits (`phase-0.md`, `PHASE_7_5_*`, `PHASE_8D_*`, `PILOT_PROTOCOL.md`, `REAL_AGENT_BASELINE.md`).
+- `docs/archive/logs/` — historical session logs (`findings.md`, `progress.md`).
+- `experiments/` — quarantined Phase-0 notes (`experiments/phase-0/`) and research/benchmark harnesses (`experiments/scratch/`).
 
 ## Persistent agent context
 
